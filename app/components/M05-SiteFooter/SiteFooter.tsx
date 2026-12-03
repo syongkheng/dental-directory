@@ -1,4 +1,5 @@
 // M05 Footer
+import type { MouseEvent } from "react";
 import { Link } from "react-router";
 import { mainNav, ui } from "~/content/nav";
 import { site, socialLinks } from "~/content/site";
@@ -6,6 +7,17 @@ import { CopyBlock } from "~/components/Tbc/Tbc";
 import { Logo } from "~/components/M01-SiteHeader/Logo";
 import { CookieSettingsButton } from "~/components/M06-CookieBanner/CookieBanner";
 import styles from "./SiteFooter.module.css";
+
+// Without JS, href="#top" already goes to the top. With JS we scroll ourselves (no hash, no history
+// entry; smooth or instant follows base.css) and move focus to <body>, so the next Tab starts at the top.
+function backToTop(e: MouseEvent<HTMLAnchorElement>) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  window.scrollTo({ top: 0 });
+  document.body.tabIndex = -1;
+  document.body.focus({ preventScroll: true });
+  document.body.removeAttribute("tabindex");
+}
 
 export function SiteFooter() {
   const social = socialLinks();
@@ -77,6 +89,9 @@ export function SiteFooter() {
       </div>
       <div className={`container ${styles.fine}`}>
         © {new Date().getFullYear()} {site.legalName}
+        <a href="#top" className={styles.toTop} onClick={backToTop}>
+          {ui.footer.backToTop}
+        </a>
       </div>
     </footer>
   );
