@@ -8,14 +8,10 @@ export interface FaqItem {
 
 export const dentistFaq: FaqItem[] = [
   {
-    q: "How long does a case take?",
-    a: "7 working days for simple cases and 10 for complex ones, counted from the day we have complete instructions and all components. Collection and delivery days are not counted.",
-  },
-  {
     q: "How do I arrange a pickup?",
-    a: "WhatsApp or call us. Same-day pickup if it fits our courier's route, otherwise the next working day.",
+    a: "WhatsApp or call us. We aim for a same-day pickup if it fits our courier's route, otherwise usually the next working day.",
   },
-  { q: "Which scan files do you accept?", a: "STL files from any intraoral scanner." },
+  { q: "Which scan files do you accept?", a: "Digital files from your preferred intraoral scanner." },
   {
     q: "Which materials do you use?",
     a: "Amann Girrbach zirconia, Ivoclar IPS e.max lithium disilicate and VITA porcelain.",
@@ -32,10 +28,6 @@ export const patientFaq: FaqItem[] = [
   {
     q: "Can I order a crown from the lab directly?",
     a: "No. We make restorations to your dentist's prescription, so please speak to your dentist first.",
-  },
-  {
-    q: "How long does the lab take?",
-    a: "Usually 7 working days for simple cases and 10 for complex ones. Your dentist will confirm your appointment dates.",
   },
   {
     q: "Can I choose the material?",

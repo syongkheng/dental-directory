@@ -1,12 +1,11 @@
 import { services } from "~/content/pages/services";
-import { labels, materialsCopy, turnaroundCopy, workflowsServices } from "~/content/pages/shared";
+import { labels, materialsCopy, workflowsCopy } from "~/content/pages/shared";
 import { seo } from "~/content/seo";
 import { site } from "~/content/site";
 import { Seo } from "~/components/M29-Seo/Seo";
 import { ServiceSection } from "~/components/M09-Services/Services";
 import { Materials } from "~/components/M10-Materials/Materials";
 import { Workflows } from "~/components/M11-Workflows/Workflows";
-import { Turnaround } from "~/components/M12-Turnaround/Turnaround";
 import { Phone } from "~/components/icons";
 import { Actions, ButtonAnchor, WhatsAppButton } from "~/components/ui/Button";
 import { Section } from "~/components/ui/Section";
@@ -39,17 +38,13 @@ export default function Services() {
         <Materials />
       </Section>
 
-      <Section id="workflows" title={workflowsServices.title}>
-        <Workflows items={workflowsServices.items} />
+      <Section id="workflows" title={workflowsCopy.title}>
+        <Workflows items={workflowsCopy.items} />
       </Section>
 
-      <Section id="turnaround" tone="sand" title={turnaroundCopy.title}>
-        <Turnaround />
-      </Section>
-
-      <Section id="discuss" title={s.cta.title}>
+      <Section id="discuss" tone="sand" title={s.cta.title}>
         <Actions>
-          <WhatsAppButton waKey="prices" loc="cta">
+          <WhatsAppButton waKey="general" loc="cta">
             {labels.whatsappUs}
           </WhatsAppButton>
           <ButtonAnchor href={site.phone.href} variant="secondary" loc="cta" icon={<Phone width={20} height={20} />}>

@@ -1,4 +1,4 @@
-// Copy shared by several pages (visit invitation, turnaround, materials, workflows, CTA labels).
+// Copy shared by several pages (visit invitation, materials, workflows, CTA labels).
 import { site } from "../site";
 
 export const visitInvite =
@@ -16,31 +16,18 @@ export const labels = {
   forPatients: "For patients",
 } as const;
 
-export const turnaroundCopy = {
-  title: "Turnaround",
-} as const;
-
 export const materialsCopy = {
   title: "Materials we use",
   lead: "Authentic materials from reputable brands.",
 } as const;
 
-/** Workflows cards: Home wording and Services wording differ slightly in the approved wireframe. */
-export const workflowsHome = {
+/** Workflows cards (Services page). */
+export const workflowsCopy = {
   title: "Conventional or digital, your choice",
   items: [
     { title: "Physical impressions", text: "WhatsApp or call and we collect the case." },
-    { title: "Digital scans", text: "STL files from any intraoral scanner." },
-    { title: "Both", text: "We combine the two when you ask." },
-  ],
-} as const;
-
-export const workflowsServices = {
-  title: "Workflows",
-  items: [
-    { title: "Conventional", text: "Physical impressions, collected by our courier." },
-    { title: "Digital", text: "Intraoral scans as STL files, from any scanner." },
-    { title: "Both", text: "Combined in one case when the dentist asks." },
+    { title: "Digital scans", text: "Digital files from your preferred intraoral scanner." },
+    { title: "Both", text: "Not sure which is better? You can take both and we can discuss which to use." },
   ],
 } as const;
 

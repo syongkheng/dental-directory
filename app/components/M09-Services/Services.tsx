@@ -1,24 +1,19 @@
 // M09 Services catalogue: summary cards on Home; full sections on Services.
-import { Link } from "react-router";
 import type { ServiceItem } from "~/content/pages/services";
-import { Arrow } from "~/components/icons";
 import { CopyBlock, PhotoSlot } from "~/components/Tbc/Tbc";
 import styles from "./Services.module.css";
 
 export function ServicesSummary({
   cards,
 }: {
-  cards: readonly { title: string; text: string; anchor: string }[];
+  cards: readonly { title: string; text: string }[];
 }) {
   return (
     <ul className={styles.summary} role="list">
       {cards.map((c) => (
-        <li key={c.anchor}>
-          <Link to={`/services#${c.anchor}`} className={styles.summaryCard}>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
-            <Arrow className={styles.arrow} width={20} height={20} />
-          </Link>
+        <li key={c.title} className={styles.summaryCard}>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
         </li>
       ))}
     </ul>

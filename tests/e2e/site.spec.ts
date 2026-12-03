@@ -130,10 +130,10 @@ test.describe("consent and analytics (qindom collect)", () => {
     expect(first.properties.visitorId).toBeTruthy();
 
     await page.context().route("https://wa.me/**", (r) => r.abort());
-    await page.locator('a[data-loc="cta"][data-wa="prices"]').click();
+    await page.locator('a[data-loc="cta"][data-wa="general"]').click();
     await expect
       .poll(() => hits.map((h) => JSON.parse(h)).find((e) => e.event === "whatsapp_click"))
-      .toMatchObject({ properties: { location: "cta", message_key: "prices" } });
+      .toMatchObject({ properties: { location: "cta", message_key: "general" } });
     expect(thirdParty).toHaveLength(0);
   });
 
@@ -172,7 +172,7 @@ test.describe("contact links", () => {
     const wa = page.locator('a[data-loc="contact_card"][href^="https://wa.me/"]');
     await expect(wa).toHaveAttribute(
       "href",
-      `https://wa.me/6568423371?text=${encodeURIComponent("Hi PDCA, I'd like to find out more about your lab.")}`,
+      `https://wa.me/6568423371?text=${encodeURIComponent("Hi PDCA! I would like to find out more about your services.")}`,
     );
     await expect(page.locator('a[data-loc="contact_card"][href^="tel:"]')).toHaveAttribute("href", "tel:+6568423371");
     await expect(page.locator('a[data-loc="contact_card"][href^="mailto:"]')).toHaveAttribute(
@@ -184,9 +184,9 @@ test.describe("contact links", () => {
     const float = page.locator('a[data-loc="float"]');
     await expect(float).toHaveAttribute("data-wa", "general");
     await page.goto("/patients");
-    await expect(float).toHaveAttribute("data-wa", "patient");
+    await expect(float).toHaveAttribute("data-wa", "general");
     await page.goto("/dentists");
-    await expect(float).toHaveAttribute("data-wa", "dentistCase");
+    await expect(float).toHaveAttribute("data-wa", "general");
   });
 
   test("map loads only after Show map", async ({ page }) => {
@@ -223,5 +223,164 @@ test.describe("contact links", () => {
     await expect(page.getByText("Thanks. We aim to reply the same working day.")).toBeVisible();
     expect(body).toMatchObject({ name: "Dr Tan", email: "tan@example.com", message: "Hello", consent: true, website: "" });
     expect(page.url()).not.toContain("tan@example.com");
+  });
+});
+
+// Client feedback, Dec 2026 (see README.md, decision 10).
+test.describe("client feedback", () => {
+  const GENERAL = "Hi PDCA! I would like to find out more about your services.";
+  const waText = (href: string | null) => new URL(href ?? "").searchParams.get("text");
+
+  test.beforeEach(async ({ page }) => {
+    await dismissConsent(page);
+  });
+
+  test("Home shows only the hero, three facts and static service cards", async ({ page }) => {
+    await page.goto("/");
+    const main = page.locator("main");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+      "Dental restorations made with authentic high-quality materials",
+    );
+    await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Our Services"]);
+
+    const lists = main.getByRole("list");
+    await expect(lists).toHaveCount(2);
+    const facts = lists.first().getByRole("listitem");
+    await expect(facts).toHaveCount(3);
+    await expect(facts).toContainText(["Established", "Trusted by", "Materials"]);
+    await expect(main).not.toContainText(/founder|\bteam\b/i);
+
+    const services = page.locator("#our-services");
+    await expect(services.getByRole("heading", { level: 3 })).toHaveText([
+      "Crowns and bridges",
+      "Inlays, onlays and overlays",
+      "Veneers",
+      "Shade taking",
+    ]);
+    await expect(services.locator("a, button, svg")).toHaveCount(0);
+    await expect(services).not.toContainText(/[→›»]/);
+  });
+
+  test("no turnaround time appears on any public route", async ({ page, request }) => {
+    for (const path of ROUTES) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).not.toMatch(/turn-?\s?around/i);
+      await page.goto(path);
+      const text = (await page.locator("body").textContent()) ?? "";
+      expect(text, path).not.toMatch(/turn-?\s?around|\b(\d+|seven|ten)\s+(working |business |calendar )?(days?|weeks?)\b/i);
+    }
+  });
+
+  test("footer shows the new tagline on every route", async ({ page }) => {
+    for (const path of ROUTES) {
+      await page.goto(path);
+      await expect(page.getByRole("contentinfo"), path).toContainText(
+        "Dental laboratory in Singapore specialised in fixed restoration since 2004.",
+      );
+    }
+  });
+
+  test("workflows are only on Services, and reasons only on For Dentists", async ({ page }) => {
+    for (const path of ROUTES) {
+      await page.goto(path);
+      const main = page.locator("main");
+      await expect(main.getByRole("heading", { name: "Conventional or digital, your choice" }), path).toHaveCount(
+        path === "/services" ? 1 : 0,
+      );
+      await expect(main.getByRole("heading", { name: "Why dentists work with us" }), path).toHaveCount(
+        path === "/dentists" ? 1 : 0,
+      );
+    }
+    await page.goto("/services");
+    const cards = page.locator("#workflows").getByRole("listitem");
+    await expect(cards).toHaveCount(3);
+    await expect(cards.nth(1)).toContainText("Digital files from your preferred intraoral scanner.");
+    await expect(cards.nth(2)).toContainText(
+      "Not sure which is better? You can take both and we can discuss which to use.",
+    );
+    await page.goto("/dentists");
+    await expect(page.locator("#why-dentists").getByRole("heading", { level: 3 })).toHaveCount(3);
+  });
+
+  test("every in-page link on Services points to a section that exists", async ({ page }) => {
+    await page.goto("/services");
+    const hrefs = await page
+      .getByRole("navigation", { name: "On this page" })
+      .getByRole("link")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+    expect(hrefs).toContain("#workflows");
+    for (const href of hrefs) await expect(page.locator(href), href).toHaveCount(1);
+  });
+
+  test("the floating button and every WhatsApp us button send the neutral message", async ({ page }) => {
+    for (const path of ROUTES) {
+      await page.goto(path);
+      const general = page.locator('a[data-loc="float"], a[data-loc="header"][data-wa]');
+      await expect(general, path).toHaveCount(2);
+      const labelled = page.locator("a[data-wa]").filter({ hasText: "WhatsApp us" });
+      for (const link of [...(await general.all()), ...(await labelled.all())]) {
+        expect(waText(await link.getAttribute("href")), path).toBe(GENERAL);
+        await expect(link).toHaveAttribute("data-wa", "general");
+      }
+    }
+    for (const path of ["/", "/dentists"]) {
+      await page.goto(path);
+      await expect(page.locator('a[data-loc="hero"][data-wa]'), path).toHaveAttribute("data-wa", "general");
+    }
+  });
+
+  test("prices, pickup, visit and students buttons keep their own messages", async ({ page }) => {
+    await page.goto("/dentists");
+    const expected = {
+      "Ask for prices": "Hi PDCA, I'd like your price list. My clinic is",
+      "WhatsApp for a pickup": "Hi PDCA, I'd like to arrange a pickup for a case.",
+      "WhatsApp to arrange a visit": "Hi PDCA, I'd like to arrange a visit to the lab.",
+      "Arrange a student visit": "Hi PDCA, I'd like to arrange a lab visit for our students.",
+    };
+    for (const [name, message] of Object.entries(expected)) {
+      const link = page.locator("main").getByRole("link", { name });
+      expect(waText(await link.getAttribute("href")), name).toBe(message);
+    }
+  });
+
+  test("audience pages name themselves above the h1", async ({ page }) => {
+    for (const [path, label] of [
+      ["/dentists", "For Dentists"],
+      ["/patients", "For Patients"],
+    ]) {
+      await page.goto(path);
+      const eyebrow = page.locator("main p").filter({ hasText: new RegExp(`^${label}$`) });
+      await expect(eyebrow).toBeVisible();
+      await expect(eyebrow.locator("xpath=following-sibling::*[1]")).toHaveJSProperty("tagName", "H1");
+    }
+  });
+
+  test("only the current nav item is highlighted", async ({ page }) => {
+    const nav = page.getByRole("navigation", { name: "Main" });
+    const background = (name: string) =>
+      nav.getByRole("link", { name, exact: true }).evaluate((a) => getComputedStyle(a).backgroundColor);
+    await page.goto("/");
+    await expect(nav.locator('[aria-current="page"]')).toHaveCount(0);
+    for (const [path, label, other] of [
+      ["/services", "Services", "About"],
+      ["/dentists", "For Dentists", "About"],
+      ["/patients", "For Patients", "About"],
+      ["/about", "About", "Services"],
+      ["/contact", "Contact", "Services"],
+    ]) {
+      await page.goto(path);
+      await expect(nav.locator('[aria-current="page"]')).toHaveText([label]);
+      expect(await background(label), path).not.toBe(await background(other));
+    }
+  });
+
+  test("pickup is worded as an aim, not a promise", async ({ page }) => {
+    await page.goto("/dentists");
+    await expect(page.locator("#send-a-case")).toContainText(
+      "We aim to collect the same day if it fits our courier's route, otherwise usually the next working day.",
+    );
+    await expect(page.locator("#faq")).toContainText(
+      "We aim for a same-day pickup if it fits our courier's route, otherwise usually the next working day.",
+    );
   });
 });

@@ -23,6 +23,13 @@
   max-width: 44rem;
 }
 
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--clay);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
 .title {
   margin-bottom: 1.25rem;
 }
