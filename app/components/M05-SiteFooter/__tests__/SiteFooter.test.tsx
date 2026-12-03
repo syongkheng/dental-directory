@@ -76,7 +76,7 @@ describe("SiteFooter: Back to top", () => {
     focus.mockRestore();
   });
 
-  it("AC-5: sits in the strip directly after the copyright line", () => {
+  it("sits at the end of the copyright strip", () => {
     renderFooter();
     const strip = backToTop().parentElement!;
     expect(strip).toHaveTextContent(`© ${new Date().getFullYear()} ${site.legalName}`);

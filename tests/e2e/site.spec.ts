@@ -225,3 +225,80 @@ test.describe("contact links", () => {
     expect(page.url()).not.toContain("tan@example.com");
   });
 });
+
+test.describe("footer Back to top", () => {
+  const backToTop = (page: Page) => page.getByRole("contentinfo").getByRole("link", { name: "Back to top" });
+  const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
+
+  // Opens the page with the banner dismissed and waits at the very bottom.
+  async function openAtBottom(page: Page, path: string) {
+    await dismissConsent(page);
+    await page.goto(path);
+    // The Cookie settings button only works once the app has hydrated.
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight - window.scrollY))
+      .toBeLessThan(1);
+    expect(await scrollY(page)).toBeGreaterThan(0);
+  }
+
+  test("AC-1: every public page has one link, last in the footer", async ({ page }) => {
+    await dismissConsent(page);
+    for (const path of [...ROUTES, "/no-such-page"]) {
+      await page.goto(path);
+      await expect(backToTop(page), path).toHaveCount(1);
+      await expect(page.getByRole("contentinfo").locator("a[href], button").last(), path).toHaveAccessibleName("Back to top");
+    }
+  });
+
+  test("AC-2: clicking scrolls to the top without a reload or path change", async ({ page }) => {
+    await openAtBottom(page, "/about");
+    const url = page.url();
+    await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+    await backToTop(page).click();
+    await expect.poll(() => scrollY(page)).toBe(0);
+    expect(page.url()).toBe(url);
+    expect(await page.evaluate(() => "sameDocument" in window)).toBe(true);
+  });
+
+  test("AC-3: Tab from Cookie settings focuses the link with a visible outline", async ({ page }) => {
+    await openAtBottom(page, "/");
+    await page.getByRole("contentinfo").getByRole("button", { name: "Cookie settings" }).focus();
+    await page.keyboard.press("Tab");
+    const link = backToTop(page);
+    await expect(link).toBeFocused();
+    const outline = await link.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { style: s.outlineStyle, width: parseFloat(s.outlineWidth), color: s.outlineColor };
+    });
+    expect(outline.style).not.toBe("none");
+    expect(outline.width).toBeGreaterThan(0);
+    expect(outline.color).not.toBe("rgba(0, 0, 0, 0)");
+  });
+
+  test("AC-4: Enter goes to the top and the next Tab focuses Skip to content", async ({ page }) => {
+    await openAtBottom(page, "/services");
+    await backToTop(page).focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => scrollY(page)).toBe(0);
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  });
+
+  for (const width of [360, 1440]) {
+    test(`AC-5: does not overlap the WhatsApp button at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of [...ROUTES, "/no-such-page"]) {
+        await openAtBottom(page, path);
+        await expect(page.getByTestId("cookie-banner")).toBeHidden();
+        const float = page.locator('a[data-loc="float"]');
+        await expect(float, path).toBeVisible();
+        const a = (await backToTop(page).boundingBox())!;
+        const b = (await float.boundingBox())!;
+        const overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+        expect(overlap, `${path}: link ${JSON.stringify(a)}, button ${JSON.stringify(b)}`).toBe(false);
+      }
+    });
+  }
+});
