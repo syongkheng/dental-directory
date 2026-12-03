@@ -18,7 +18,7 @@ export const seo = {
   dentists: {
     title: "Working with PDCA | Dental Lab for Singapore Dentists",
     description:
-      "How to send a case, turnaround, the prescription form, payment and lab visits for dentists, institutions and students.",
+      "How to send a case, the prescription form, payment and lab visits for dentists, institutions and students.",
   },
   patients: {
     title: "What a Dental Lab Does | PDCA Singapore",

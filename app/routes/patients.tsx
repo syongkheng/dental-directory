@@ -18,6 +18,7 @@ export default function Patients() {
       <Seo page={seo.patients} path="/patients" />
       <Hero
         slim
+        eyebrow={p.hero.eyebrow}
         title={p.hero.title}
         lead={p.hero.lead}
         photo={p.hero.photo}

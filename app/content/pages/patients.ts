@@ -3,6 +3,7 @@ import { tbc } from "~/lib/tbc";
 
 export const patients = {
   hero: {
+    eyebrow: "For Patients",
     title: "Who makes your crown?",
     lead: "When your dentist takes an impression or a scan, a dental lab makes your crown, bridge or veneer. Here is what happens, and what you can ask.",
     howItWorks: "How it works",

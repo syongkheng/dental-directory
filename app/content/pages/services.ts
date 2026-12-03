@@ -11,7 +11,7 @@ export interface ServiceItem {
 }
 
 export const services = {
-  title: "Our services",
+  title: "Services and materials",
   lead: "Everything we fabricate, on one page. Prices on request.",
   onThisPage: "On this page",
   nav: [
@@ -20,8 +20,7 @@ export const services = {
     { id: "veneers", label: "Veneers" },
     { id: "shade-taking", label: "Shade taking" },
     { id: "materials", label: "Materials" },
-    { id: "workflows", label: "Workflows" },
-    { id: "turnaround", label: "Turnaround" },
+    { id: "workflows", label: "Conventional or digital" },
   ],
   items: [
     {
