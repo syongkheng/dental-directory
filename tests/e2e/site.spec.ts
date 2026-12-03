@@ -301,4 +301,100 @@ test.describe("footer Back to top", () => {
       }
     });
   }
+
+  const ALL_PAGES = [...ROUTES, "/no-such-page"];
+  const shot = (name: string) => `test-results/DEN-1/${name}.png`;
+  const cookieSettings = (page: Page) => page.getByRole("contentinfo").getByRole("button", { name: "Cookie settings" });
+
+  test("AC-1: the one link sits in the copyright strip, last in the footer's real tab order", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await openAtBottom(page, path);
+      await expect(page.getByRole("link", { name: "Back to top", exact: true }), path).toHaveCount(1);
+      await expect(backToTop(page), path).toBeVisible();
+      await expect(backToTop(page).locator(".."), path).toContainText(`© ${new Date().getFullYear()}`);
+      // Tab through the footer from its first control until focus leaves it.
+      await page.getByRole("contentinfo").locator("a[href], button").first().focus();
+      const visited: string[] = [];
+      for (let i = 0; i < 60; i++) {
+        const name = await page.evaluate(() => {
+          const el = document.activeElement;
+          return el?.closest("footer") ? (el.textContent ?? "").trim() : null;
+        });
+        if (name === null) break;
+        visited.push(name);
+        await page.keyboard.press("Tab");
+      }
+      expect(visited.at(-1), path).toBe("Back to top");
+      expect(visited.filter((n) => n === "Back to top"), path).toHaveLength(1);
+    }
+    await page.screenshot({ path: shot("AC-1-not-found-footer") });
+  });
+
+  test("AC-2: a real click on every public page ends at position 0 in the same document", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await openAtBottom(page, path);
+      const url = page.url();
+      await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+      await backToTop(page).click();
+      await expect.poll(() => scrollY(page), { message: path }).toBe(0);
+      expect(page.url(), path).toBe(url);
+      expect(await page.evaluate(() => "sameDocument" in window), path).toBe(true);
+    }
+    await page.screenshot({ path: shot("AC-2-after-click-at-top") });
+  });
+
+  for (const width of [360, 1440]) {
+    test(`AC-3: Tab from Cookie settings draws a solid 3px outline at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openAtBottom(page, "/contact");
+      await cookieSettings(page).focus();
+      await page.keyboard.press("Tab");
+      await expect(backToTop(page)).toBeFocused();
+      await expect(backToTop(page)).toBeInViewport();
+      await expect(backToTop(page)).toHaveCSS("outline-style", "solid");
+      await expect(backToTop(page)).toHaveCSS("outline-width", "3px");
+      await page.screenshot({ path: shot(`AC-3-focus-outline-${width}`) });
+    });
+  }
+
+  test("AC-4: keyboard only on every public page: Enter, reach the top, Tab to Skip to content", async ({ page }) => {
+    for (const path of ALL_PAGES) {
+      await openAtBottom(page, path);
+      await cookieSettings(page).focus();
+      await page.keyboard.press("Tab");
+      await expect(backToTop(page), path).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect.poll(() => scrollY(page), { message: path }).toBe(0);
+      await page.keyboard.press("Tab");
+      await expect(page.getByRole("link", { name: "Skip to content" }), path).toBeFocused();
+      expect(await scrollY(page), path).toBe(0);
+    }
+    await page.screenshot({ path: shot("AC-4-skip-link-focused") });
+  });
+
+  for (const width of [360, 1440]) {
+    test(`AC-5: after declining the banner by hand, the link is clear of WhatsApp at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto("/");
+      await page.getByRole("button", { name: "Decline" }).click();
+      await expect(page.getByTestId("cookie-banner")).toBeHidden();
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight - window.scrollY))
+        .toBeLessThan(1);
+      const float = page.locator('a[data-loc="float"]');
+      await expect(backToTop(page)).toBeInViewport();
+      await expect(float).toBeInViewport();
+      // The button slides down once the banner closes; measure it where it comes to rest.
+      await expect(float).toHaveCSS("bottom", "16px");
+      const a = (await backToTop(page).boundingBox())!;
+      const b = (await float.boundingBox())!;
+      const overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      console.log(`AC-5 ${width}px link=${JSON.stringify(a)} whatsapp=${JSON.stringify(b)} overlap=${overlap}`);
+      await page.screenshot({ path: shot(`AC-5-no-overlap-${width}`) });
+      expect(overlap).toBe(false);
+      // Nothing covers the link: it can actually be clicked.
+      await backToTop(page).click({ trial: true });
+    });
+  }
 });
