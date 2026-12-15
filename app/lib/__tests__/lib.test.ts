@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { floatKeyForPath, WHATSAPP_MESSAGES, whatsappHref, type WhatsAppKey } from "../whatsapp";
+import { WHATSAPP_MESSAGES, whatsappHref, type WhatsAppKey } from "../whatsapp";
 import { mapLinks } from "../maps";
 import { copyText, hasCopy, tbc } from "../tbc";
 import { readConsent, writeConsent, CONSENT_KEY } from "../consent";
@@ -14,19 +14,10 @@ describe("whatsappHref()", () => {
     expect(text).toBe(WHATSAPP_MESSAGES[key]);
     expect(href).not.toMatch(/ /);
   });
-  it("encodes apostrophes-safe text exactly", () => {
-    expect(whatsappHref("dentistCase")).toBe(
-      `https://wa.me/6568423371?text=${encodeURIComponent("Hi PDCA, I'm a dentist and I'd like to discuss a case.")}`,
+  it("encodes the general message exactly", () => {
+    expect(whatsappHref("general")).toBe(
+      `https://wa.me/6568423371?text=${encodeURIComponent("Hi PDCA! I would like to find out more about your services.")}`,
     );
-  });
-  it("picks the floating button message per page", () => {
-    expect(floatKeyForPath("/")).toBe("dentistCase");
-    expect(floatKeyForPath("/services")).toBe("dentistCase");
-    expect(floatKeyForPath("/dentists/")).toBe("dentistCase");
-    expect(floatKeyForPath("/patients")).toBe("patient");
-    expect(floatKeyForPath("/about")).toBe("general");
-    expect(floatKeyForPath("/contact")).toBe("general");
-    expect(floatKeyForPath("/privacy")).toBe("general");
   });
 });
 

@@ -1,22 +1,19 @@
 // M02 Floating WhatsApp button
-import { useLocation } from "react-router";
 import { ui } from "~/content/nav";
 import { WhatsAppIcon } from "~/components/icons";
-import { floatKeyForPath, whatsappHref } from "~/lib/whatsapp";
+import { whatsappHref } from "~/lib/whatsapp";
 import { useConsent } from "~/components/M06-CookieBanner/ConsentProvider";
 import styles from "./WhatsAppFloat.module.css";
 
 export function WhatsAppFloat() {
-  const { pathname } = useLocation();
   const { bannerOpen, bannerHeight } = useConsent();
-  const key = floatKeyForPath(pathname);
   return (
     <a
-      href={whatsappHref(key)}
+      href={whatsappHref("general")}
       className={`${styles.float} no-print`}
       style={{ bottom: bannerOpen ? `calc(${bannerHeight}px + 1.5rem)` : undefined }}
       data-loc="float"
-      data-wa={key}
+      data-wa="general"
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ui.whatsappFloatLabel}

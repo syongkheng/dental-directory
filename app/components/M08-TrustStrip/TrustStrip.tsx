@@ -1,15 +1,13 @@
 // M08 Trust strip and Reasons (facts from the confirmed business facts only).
 import type { ComponentType } from "react";
 import type { IconProps } from "~/components/icons/types";
-import { Award, Building, Calendar, Layers, Scan } from "~/components/icons/Extra";
+import { Building, Calendar, Layers } from "~/components/icons/Extra";
 import styles from "./TrustStrip.module.css";
 
 const icons = {
   since: Calendar,
   clients: Building,
   materials: Layers,
-  founder: Award,
-  team: Scan,
 } satisfies Record<string, ComponentType<IconProps>>;
 
 export interface TrustItem {

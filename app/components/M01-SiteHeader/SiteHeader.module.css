@@ -72,10 +72,9 @@
 }
 
 .link[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.5em;
-  text-decoration-color: var(--brand);
+  background: var(--brand-subtle);
+  color: var(--clay-dark);
+  font-weight: 600;
 }
 
 .end {
@@ -140,7 +139,7 @@
   .link {
     display: flex;
     width: 100%;
-    padding: 0.85rem 0;
+    padding: 0.85rem 0.75rem;
     border-radius: 0;
     border-bottom: 1px solid var(--stone);
     font-size: var(--text-base);

@@ -6,7 +6,7 @@ All the words on the website live in plain files in the `app/content/` folder. Y
 
 | What you want to change | File |
 |---|---|
-| Business facts used everywhere: name, address, phone, WhatsApp, email, founding date, materials and brands, turnaround (7 / 10 days and the counting rule), opening hours, social media links | `app/content/site.ts` |
+| Business facts used everywhere: name, address, phone, WhatsApp, email, founding date, materials and brands, opening hours, social media links | `app/content/site.ts` |
 | Page titles and Google descriptions (what shows in search results) | `app/content/seo.ts` |
 | Menu labels, footer headings, cookie banner text | `app/content/nav.ts` |
 | Home page | `app/content/pages/home.ts` |

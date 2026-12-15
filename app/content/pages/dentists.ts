@@ -10,9 +10,18 @@ export interface CardCopy {
 
 export const dentists = {
   hero: {
+    eyebrow: "For Dentists",
     title: "Working with PDCA",
     lead: "For dentists, specialists, institutions and clinic groups.",
     photo: "case box with prescription form",
+  },
+  reasons: {
+    title: "Why dentists work with us",
+    items: [
+      { title: "Authentic materials", text: "Materials from reputable brands, so you can trust what goes into your patient's mouth." },
+      { title: "We keep talking", text: "We stay in touch until the restoration is issued smoothly." },
+      { title: "An open lab", text: "You and your team can visit to work on a case with us, or to see how we fabricate." },
+    ],
   },
   sendCase: {
     title: "Send us a case",
@@ -20,16 +29,16 @@ export const dentists = {
       {
         title: "Physical impressions",
         text: [
-          "WhatsApp or call us to arrange a pickup. If it fits our courier's route we collect the same day; otherwise on the next working day.",
+          "WhatsApp or call us to arrange a pickup. We aim to collect the same day if it fits our courier's route, otherwise usually the next working day.",
         ],
         whatsapp: { key: "pickup", label: "WhatsApp for a pickup" },
       },
       {
         title: "Digital scans",
         text: [
-          "STL files from any intraoral scanner.",
+          "Digital files from your preferred intraoral scanner.",
           tbc(
-            "How to send STL files: email, transfer link or scanner portal",
+            "How to send digital files: email, transfer link or scanner portal",
             "WhatsApp us and we'll tell you how to send your files.",
           ),
         ],
@@ -41,9 +50,6 @@ export const dentists = {
     title: "Prescription form",
     text: "Print it, fill it in and send it with the case.",
     tbcLabel: "Rx form PDF (public/files/pdca-rx-form.pdf)",
-  },
-  turnaround: {
-    title: "Turnaround",
   },
   terms: {
     title: "Prices, remakes and payment",

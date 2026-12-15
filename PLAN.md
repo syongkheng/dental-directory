@@ -14,7 +14,7 @@ The source of truth is `reference/pdca-wireframes.html` together with the build 
 
 ## Component map
 
-M01 `SiteHeader` · M02 `WhatsAppFloat` · M03 `ContactCards` · M04 `MapAndDirections` · M05 `SiteFooter` · M06 `CookieBanner` + `ConsentProvider` · M07 `Hero` · M08 `TrustStrip`, `Reasons` · M09 `ServicesSummary`, `ServiceSection` · M10 `Materials` · M11 `Workflows` · M12 `Turnaround` · M13 `SendACase` · M14 `RxDownloadButton` · M15 `Terms` · M16 `Faq` · M17 `VisitTheLab` · M18 `Steps`, `QuestionsCard` · M19 `Team` · M20 `LabPhotos` · M21 `EnquiryForm` · M22 `CaseGallery` · M23 `CareersContent`, `CareersTeaser` · M24 `Testimonials` · M25 `PrivacyNotice` · M26 `InsightsDashboard` · M27 `app/analytics/*` · M28 `app/lib/track.ts` · M29 `Seo`, `JsonLd`, `scripts/postbuild.ts`
+M01 `SiteHeader` · M02 `WhatsAppFloat` · M03 `ContactCards` · M04 `MapAndDirections` · M05 `SiteFooter` · M06 `CookieBanner` + `ConsentProvider` · M07 `Hero` · M08 `TrustStrip`, `Reasons` · M09 `ServicesSummary`, `ServiceSection` · M10 `Materials` · M11 `Workflows` · M12 (Turnaround, removed) · M13 `SendACase` · M14 `RxDownloadButton` · M15 `Terms` · M16 `Faq` · M17 `VisitTheLab` · M18 `Steps`, `QuestionsCard` · M19 `Team` · M20 `LabPhotos` · M21 `EnquiryForm` · M22 `CaseGallery` · M23 `CareersContent`, `CareersTeaser` · M24 `Testimonials` · M25 `PrivacyNotice` · M26 `InsightsDashboard` · M27 `app/analytics/*` · M28 `app/lib/track.ts` · M29 `Seo`, `JsonLd`, `scripts/postbuild.ts`
 
 ## Ambiguities and how they were resolved
 

@@ -106,9 +106,9 @@ Places this build departs from the brief, or fills a gap the brief left open:
 5. **React Router 8.5.** The config and route APIs match the brief (`ssr:false` plus `prerender`, `clientLoader.hydrate`, `HydrateFallback`). The project was set up by hand rather than with `create-react-router`, so the old Vite SPA could be replaced in place.
 6. **Pre-render list.** Flagged pages (Our Work, Careers) are pre-rendered when their flag is on, but are never in the sitemap. `/insights` is always pre-rendered (as an empty shell) and is never in the sitemap. The `*` route is served by `__spa-fallback.html`.
 7. **TBC rendering.** `tbc()` returns a value. `CopyText`/`CopyBlock` render it as a chip in development, and as the fallback or nothing in production (a block with no copy is dropped). Photo slots are development-only placeholders. In production a slot without a real photo is removed, so heroes fall back to a single column and the About "Our lab" section disappears until photos exist.
-8. **Rx form.** The download button only appears in production builds when `public/files/pdca-rx-form.pdf` exists at build time (`__RX_FORM_AVAILABLE__`). When it is hidden, the For Dentists "Prescription form" block is dropped and Turnaround fills the row.
+8. **Rx form.** The download button only appears in production builds when `public/files/pdca-rx-form.pdf` exists at build time (`__RX_FORM_AVAILABLE__`). When it is hidden, the For Dentists "Prescription form" block is dropped.
 9. **Extra WhatsApp buttons** where brief §5.1 names a message but the wireframe shows no button: "WhatsApp for a pickup" (Send a case, `pickup`), "Ask for prices" (Prices on request, `prices`) and "Arrange a student visit" (Students and educators, `students`).
-10. **Turnaround on For Dentists** uses the shared M12 component in a compact layout, not the wireframe's single sentence. The brief asks for one component.
+10. **Client feedback (Dec 2026) overrides the wireframe.** Turnaround times are not shown anywhere on the site (PDCA's request; do not add them back). Pickup and reply times are worded as aims, never as promises. Home shows only the introduction and main services: workflows live on Services and "Why dentists work with us" on For Dentists. All "WhatsApp us" buttons and the floating button use one neutral message, because not everyone who writes is a dentist.
 11. **Palette, logo and favicon.** The brief's suggested earthy tokens were swapped for the PDCA logo palette used on the previous site (owner's request): logo orange `#F06522` on white with warm greys.
     - Because white text on `#F06522` is only 3.2:1, the bright orange is used for the logo, large numerals, rules, icons and chart dots. Buttons and links use a deeper `#C2410C` (5.2:1, AA).
     - The favicon is the previous site's tooth icon.
@@ -125,7 +125,7 @@ Run `npm run tbc` for the current list with files and lines. At the time of writ
 | TBC | Production fallback |
 |---|---|
 | Opening hours | hidden (and omitted from JSON-LD) |
-| How dentists send STL files | "WhatsApp us and we'll tell you how to send your files." |
+| How dentists send digital files | "WhatsApp us and we'll tell you how to send your files." |
 | Remake and warranty wording | "Ask us about our remake and warranty terms on WhatsApp." |
 | How patients book shade taking | "Your dentist's clinic will arrange the visit with us." |
 | Founder bio, technician bios, About text | hidden |

@@ -4,6 +4,7 @@ import { PhotoSlot } from "~/components/Tbc/Tbc";
 import styles from "./Hero.module.css";
 
 export function Hero({
+  eyebrow,
   title,
   lead,
   actions,
@@ -12,6 +13,8 @@ export function Hero({
   image,
   slim,
 }: {
+  /** Page name above the H1, for pages whose H1 does not say it. */
+  eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   actions?: ReactNode;
@@ -41,6 +44,7 @@ export function Hero({
     <div className={[styles.hero, slim ? styles.slim : ""].join(" ")}>
       <div className={["container", styles.inner, hasMedia ? styles.withMedia : ""].join(" ")}>
         <div className={styles.text}>
+          {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
           <h1 className={styles.title}>{title}</h1>
           {lead ? <p className={`lead ${styles.lead}`}>{lead}</p> : null}
           {actions}

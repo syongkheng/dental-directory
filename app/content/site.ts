@@ -6,7 +6,7 @@ export const site = {
   legalName: "Patrick Dental Ceramic Arts Pte Ltd",
   name: "Patrick Dental Ceramic Arts",
   shortName: "PDCA",
-  tagline: "Dental laboratory in Singapore since 2004",
+  tagline: "Dental laboratory in Singapore specialised in fixed restoration since 2004",
   founded: "4 May 2004",
   foundedIso: "2004-05-04",
   foundedYear: 2004,
@@ -57,14 +57,6 @@ export const site = {
     { material: "Lithium disilicate", brand: "Ivoclar IPS e.max" },
     { material: "Porcelain", brand: "VITA" },
   ],
-
-  turnaround: {
-    simpleDays: 7,
-    complexDays: 10,
-    simpleLabel: "working days for simple cases",
-    complexLabel: "working days for complex cases",
-    rule: "Counted from the day we receive complete instructions and all components. Collection and delivery days are not counted.",
-  },
 } as const;
 
 export const socialLinks = () => site.social.filter((s) => s.url.length > 0);

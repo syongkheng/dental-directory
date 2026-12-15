@@ -71,7 +71,7 @@ export function SiteHeader() {
         </nav>
 
         <div className={styles.end}>
-          <WhatsAppButton waKey="dentistCase" loc="header" className={styles.wa}>
+          <WhatsAppButton waKey="general" loc="header" className={styles.wa}>
             <span className={styles.waLong}>{ui.whatsappHeader}</span>
             <span className={styles.waShort}>{ui.whatsappHeaderShort}</span>
           </WhatsAppButton>
