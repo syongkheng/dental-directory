@@ -96,10 +96,21 @@
 }
 
 .fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* Both items stay on the left, clear of the floating WhatsApp button. */
+  column-gap: 2rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid rgb(255 255 255 / 0.14);
   color: #c9bfb2;
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 @media (max-width: 860px) {

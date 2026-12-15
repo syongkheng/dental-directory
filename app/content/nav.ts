@@ -23,6 +23,7 @@ export const ui = {
     legal: "Legal",
     privacy: "Privacy and cookies",
     cookieSettings: "Cookie settings",
+    backToTop: "Back to top",
   },
   cookie: {
     text: "We use cookies to count visits, only if you agree.",
