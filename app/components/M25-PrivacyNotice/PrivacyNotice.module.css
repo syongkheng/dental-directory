@@ -1,5 +1,5 @@
+/* The column starts on the site grid like every other page; only the text measure is capped (68ch below). */
 .wrap {
-  max-width: 48rem;
   padding-block: clamp(3rem, 8vw, 5.5rem);
 }
 
@@ -27,7 +27,7 @@
 }
 
 .section p {
-  color: var(--ink-soft);
+  color: var(--ink);
   max-width: 68ch;
 }
 
@@ -43,7 +43,7 @@
 .list {
   margin: 0.75rem 0;
   padding-left: 1.25rem;
-  color: var(--ink-soft);
+  color: var(--ink);
   max-width: 68ch;
 }
 

@@ -621,7 +621,10 @@ test.describe("UX iteration 1", () => {
     await expect(float).toHaveCSS("opacity", "0");
     // Mid-page: past the hero button and still above the footer (a short viewport makes that window exist).
     await page.setViewportSize({ width: 1280, height: 500 });
-    await page.evaluate(() => window.scrollTo({ top: 700, behavior: "instant" }));
+    await page.evaluate(() => {
+      const hero = document.querySelector<HTMLElement>('main a[data-loc="hero"][data-wa]')!;
+      window.scrollTo({ top: hero.getBoundingClientRect().bottom + window.scrollY + 8, behavior: "instant" });
+    });
     await expect(float).toHaveCSS("opacity", "1");
     await page.setViewportSize({ width: 1280, height: 700 });
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -804,15 +807,23 @@ test.describe("UX iteration 3", () => {
     }
   });
 
-  test("hero image is about half the width, 4:3, eager", async ({ page }) => {
+  test("hero image is about half the width, fills the text column height, eager", async ({ page }) => {
     await dismissConsent(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const img = page.locator("main img").first();
     await expect(img).toHaveAttribute("fetchpriority", "high");
     const box = (await img.boundingBox())!;
-    expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
+    expect(box.width / box.height).toBeGreaterThan(1.1);
+    expect(box.width / box.height).toBeLessThan(1.8);
     expect(box.width / 1440).toBeGreaterThan(0.36);
+    // Top and bottom line up with the text block (within a line of text).
+    const text = (await page.locator("main h1").evaluate((h) => {
+      const r = h.parentElement!.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom };
+    }));
+    expect(Math.abs(box.y - text.top)).toBeLessThan(40);
+    expect(Math.abs(box.y + box.height - text.bottom)).toBeLessThan(40);
   });
 
   test("footer headings are not top-level outline entries: one hidden h2, then h3 labels", async ({ page }) => {

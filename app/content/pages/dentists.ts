@@ -1,6 +1,7 @@
 // For Dentists page copy.
 import { images } from "../images";
 import { site } from "../site";
+import { labels } from "./shared";
 import { tbc, type Copy } from "~/lib/tbc";
 import type { WhatsAppKey } from "~/lib/whatsapp";
 
@@ -79,6 +80,7 @@ export const dentists = {
       {
         title: "Dentists and their teams",
         text: ["Visit the lab to work on a case together, or to see how we fabricate."],
+        whatsapp: { key: "visit", label: labels.whatsappVisit },
       },
       {
         title: "Students and educators",

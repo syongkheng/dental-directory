@@ -10,11 +10,11 @@
 
 .reasons li {
   border-top: 3px solid var(--brand);
-  padding-top: 1.1rem;
+  padding-top: var(--space-4);
 }
 
 .reasons h3 {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
 }
 
 .reasons p {

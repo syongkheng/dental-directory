@@ -61,6 +61,7 @@ export const privacy = {
   },
   dpo: {
     title: "Data Protection Officer",
-    text: tbc("DPO name and business contact", "Contact admin@pdcadental.com."),
+    text: tbc("DPO name and business contact"),
+    contact: "Contact",
   },
 };

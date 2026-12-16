@@ -54,7 +54,7 @@ export function MapAndDirections({ title, titleId, loc }: { title: string; title
             <p>{mapCopy.mapPlaceholder}</p>
             <button
               type="button"
-              className={buttonClass("primary")}
+              className={buttonClass("secondary")}
               onClick={() => {
                 setShowMap(true);
                 track("directions_click", { app: "embed", location: loc });

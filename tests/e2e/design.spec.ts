@@ -14,7 +14,7 @@ async function dismissConsent(page: Page) {
 test.describe("design invariants", () => {
   test.beforeEach(async ({ page }) => dismissConsent(page));
 
-  test.skip("no horizontal scroll, and no button sticks out of its card or section", async ({ page }) => {
+  test("no horizontal scroll, and no button sticks out of its card or section", async ({ page }) => {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       for (const path of ROUTES) {
@@ -97,6 +97,69 @@ test.describe("design invariants", () => {
       const fine = (await page.locator("footer [class*='fine']").boundingBox())!;
       const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector("footer .container")!).paddingLeft));
       expect(Math.abs(fine.x - (grid.x + pad)), `footer rule left @${width}`).toBeLessThan(1);
+    }
+  });
+
+  test("hero photo and text keep at least 24px apart from 768 to 1100px on For Dentists and For Patients", async ({ page }) => {
+    for (const width of [768, 820, 900, 901, 1000, 1100]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ["/dentists", "/patients"]) {
+        await page.goto(path);
+        const r = await page.evaluate(() => {
+          const img = document.querySelector("main img")!.getBoundingClientRect();
+          const text = document.querySelector("main h1")!.parentElement!;
+          let right = 0;
+          let bottom = 0;
+          for (const c of Array.from(text.querySelectorAll("*"))) {
+            const b = c.getBoundingClientRect();
+            if (b.width === 0) continue;
+            right = Math.max(right, b.right);
+            bottom = Math.max(bottom, b.bottom);
+          }
+          return { imgLeft: img.left, imgTop: img.top, textRight: right, textBottom: bottom };
+        });
+        const stacked = r.imgTop >= r.textBottom - 1;
+        if (!stacked) expect(r.imgLeft - r.textRight, `${path} @${width} gap`).toBeGreaterThanOrEqual(24);
+      }
+    }
+  });
+
+  test("For Dentists: the visit button is inside its card, and CTA buttons in a row of cards line up at the bottom", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/dentists");
+    const card = page.locator("li", { has: page.getByRole("heading", { name: "Dentists and their teams" }) });
+    await expect(card.locator('a[data-wa="visit"]')).toHaveCount(1);
+    await expect(page.locator('main a[data-wa="visit"]')).toHaveCount(1);
+    const bottoms = await page
+      .locator("#in-person li")
+      .evaluateAll((lis) => lis.map((li) => ({ card: li.getBoundingClientRect().bottom, btn: li.querySelector("a")?.getBoundingClientRect().bottom ?? null })));
+    for (const b of bottoms) if (b.btn !== null) expect(Math.abs(b.card - b.btn - 24 - 1.5)).toBeLessThan(4);
+  });
+
+  test("on phones, buttons in a row share equal widths and no button sits alone at half width", async ({ page }) => {
+    for (const width of [320, 390, 430]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ROUTES) {
+        await page.goto(path);
+        const bad = await page.evaluate(() => {
+          const out: string[] = [];
+          for (const group of document.querySelectorAll<HTMLElement>("main [class*='actions'], main [class*='links']")) {
+            const rows = new Map<number, DOMRect[]>();
+            for (const a of group.querySelectorAll("a, button")) {
+              const b = a.getBoundingClientRect();
+              const key = Math.round(b.top);
+              rows.set(key, [...(rows.get(key) ?? []), b]);
+            }
+            const parent = group.getBoundingClientRect();
+            for (const row of rows.values()) {
+              if (row.length > 1 && Math.max(...row.map((r) => r.width)) - Math.min(...row.map((r) => r.width)) > 2) out.push("unequal widths in " + group.className);
+              if (row.length === 1 && rows.size > 1 && row[0].width < parent.width * 0.9 && row[0].width > parent.width * 0.4) out.push("orphan button in " + group.className);
+            }
+          }
+          return out;
+        });
+        expect(bad, `${path} @${width}`).toEqual([]);
+      }
     }
   });
 });

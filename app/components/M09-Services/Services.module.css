@@ -7,11 +7,14 @@
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
+/* Each card spans two rows (title, text) of the shared grid, so the text starts at the same height in every card. */
 .summaryCard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.5rem;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
   background: var(--surface);
   border: 1px solid var(--stone);
   border-radius: var(--radius);
@@ -89,6 +92,20 @@
 .noPhoto {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
+}
+
+/* No photo: less padding, and the heading lines up with the first line of text. */
+.compact {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.noPhoto h2 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+.noPhoto .body {
+  padding-top: 0.2rem;
 }
 
 @media (max-width: 760px) {

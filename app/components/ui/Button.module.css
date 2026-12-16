@@ -14,6 +14,7 @@
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
+  max-width: 100%;
   transition:
     background-color 160ms var(--ease),
     border-color 160ms var(--ease),
@@ -62,5 +63,23 @@
   .btn {
     white-space: normal;
     text-align: center;
+  }
+}
+
+/* Phones: buttons share the row in equal widths; a lone last button takes the full row, never half of it. */
+@media (max-width: 480px) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 340px) {
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

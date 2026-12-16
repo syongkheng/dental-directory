@@ -43,7 +43,7 @@ export function ServiceSection({ item, tone }: { item: ServiceItem; tone: "paper
   return (
     <section
       id={item.id}
-      className={[styles.section, tone === "sand" ? styles.sand : ""].join(" ")}
+      className={[styles.section, tone === "sand" ? styles.sand : "", showPhoto ? "" : styles.compact].join(" ")}
       aria-labelledby={`${item.id}-title`}
     >
       {showPhoto ? (

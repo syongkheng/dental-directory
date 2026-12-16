@@ -1,4 +1,5 @@
 // M25 Privacy notice. The "draft wording" note is visible in development only.
+import { site } from "~/content/site";
 import { privacy } from "~/content/pages/privacy";
 import { CopyBlock } from "~/components/Tbc/Tbc";
 import { buttonClass } from "~/components/ui/Button";
@@ -36,6 +37,9 @@ export function PrivacyNotice() {
       <section className={styles.section}>
         <h2>{privacy.dpo.title}</h2>
         <CopyBlock value={privacy.dpo.text} />
+        <p>
+          {privacy.dpo.contact} <a href={site.email.href}>{site.email.address}</a>.
+        </p>
       </section>
     </div>
   );

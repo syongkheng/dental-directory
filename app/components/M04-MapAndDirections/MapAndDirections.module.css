@@ -9,27 +9,29 @@
 }
 
 .hours {
-  margin-top: 0.75rem;
+  margin-top: var(--space-4);
   color: var(--ink-soft);
 }
 
+/* Three equal directions buttons; full-width and stacked wherever the column is too narrow for three. */
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-5);
 }
 
-/* Phones: big full-width directions buttons. */
-@media (max-width: 520px) {
-  .links > a {
-    flex: 1 1 100%;
+@media (max-width: 900px) and (min-width: 761px), (max-width: 520px) {
+  .links {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
+/* The map fills the height of the text column beside it. */
 .map {
   position: relative;
-  aspect-ratio: 4 / 3;
+  align-self: stretch;
+  min-height: 18rem;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--stone);

@@ -9,6 +9,13 @@
   min-height: 7rem;
 }
 
+/* Narrow cards: the photo sits above the text, so the text keeps a readable width. */
+@media (max-width: 1000px) {
+  .person {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .body {
   display: grid;
   gap: 0.5rem;

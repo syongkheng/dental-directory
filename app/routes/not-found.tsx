@@ -16,9 +16,9 @@ export default function NotFound() {
         <h1>{notFound.title}</h1>
         <p className="lead">{notFound.lead}</p>
         <ul role="list">
-          {notFound.links.map((l, i) => (
+          {notFound.links.map((l) => (
             <li key={l.to}>
-              <Link to={l.to} className={buttonClass(i === 0 ? "primary" : "secondary")}>
+              <Link to={l.to} className={buttonClass("secondary")}>
                 {l.label}
               </Link>
             </li>
@@ -26,7 +26,7 @@ export default function NotFound() {
         </ul>
         <p className={styles.notFoundHelp}>{notFound.help}</p>
         <Actions className={styles.notFoundActions}>
-          <WhatsAppButton waKey="general" loc="not_found" variant="secondary">
+          <WhatsAppButton waKey="general" loc="not_found">
             {labels.whatsappUs}
           </WhatsAppButton>
           <ButtonAnchor href={site.phone.href} variant="secondary" loc="not_found" icon={<Phone width={20} height={20} />}>

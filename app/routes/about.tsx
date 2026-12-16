@@ -1,3 +1,4 @@
+import { images } from "~/content/images";
 import { about } from "~/content/pages/about";
 import { seo } from "~/content/seo";
 import { Seo } from "~/components/M29-Seo/Seo";
@@ -40,6 +41,7 @@ export default function About() {
         title={a.visit.title}
         lead={a.visit.lead}
         photo={a.visit.photo}
+        image={images.shadeTaking}
         tone={hasLabPhotos() ? "paper" : "sand"}
       />
       <CareersTeaser />

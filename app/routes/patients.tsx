@@ -76,7 +76,7 @@ export default function Patients() {
         <Faq items={patientFaq} />
       </Section>
 
-      <Section id="visit-us" title={p.closing.title}>
+      <Section id="visit-us" title={p.closing.title} lead={p.closing.lead}>
         <Actions>
           <WhatsAppButton waKey="general" loc="patients_cta">
             {labels.whatsappUs}

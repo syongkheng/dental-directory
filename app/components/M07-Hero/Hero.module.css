@@ -11,12 +11,19 @@
 
 .inner {
   display: grid;
+  /* At least 32 px between the text and the photo. */
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
 
 .withMedia {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  /* Text and photo share the same top and bottom edge. */
+  align-items: stretch;
+}
+
+.withMedia .text {
+  align-self: center;
 }
 
 .text {
@@ -34,9 +41,10 @@
   margin-bottom: 1.25rem;
 }
 
-/* The Home hero: a slightly smaller headline, so the buttons stay above the cookie bar on first paint. */
+/* The Home hero headline: about three balanced lines, so it does not stand as a tall ragged tower. */
 .hero:not(.slim) .title {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-size: clamp(2.25rem, 3.6vw, 2.75rem);
+  text-wrap: balance;
 }
 
 .slim .title {
@@ -48,12 +56,17 @@
 }
 
 .media {
+  position: relative;
   min-width: 0;
+  min-height: 16rem;
 }
 
+/* The photo fills its column, so its top and bottom line up with the text block. */
 .image {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   border-radius: calc(var(--radius) + 4px);
   object-fit: cover;
 }
@@ -62,19 +75,42 @@
   min-height: clamp(14rem, 30vw, 24rem);
 }
 
-/* Home hero: text first, photo below, until there is room for two columns. */
+/* One column below 900 px (Home: 1100 px): text first, a wide photo under it. The photo sits in the flow again. */
 @media (max-width: 1100px) {
   .hero:not(.slim) .withMedia {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero:not(.slim) .image {
-    aspect-ratio: 16 / 9;
+  .hero:not(.slim) .text {
+    max-width: none;
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .withMedia {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero:not(.slim) .media {
+    align-self: start;
+    min-height: 0;
+    aspect-ratio: 21 / 9;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero.slim .media {
+    align-self: start;
+    min-height: 0;
+    aspect-ratio: 21 / 9;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero:not(.slim) .media,
+  .hero.slim .media {
+    aspect-ratio: 16 / 9;
   }
 }

@@ -1,6 +1,7 @@
 // For Patients page copy (education only; patients reach PDCA through their dentist).
 import { images } from "../images";
 import { tbc } from "~/lib/tbc";
+import { visitInvite } from "./shared";
 
 export const patients = {
   hero: {
@@ -46,6 +47,7 @@ export const patients = {
   },
   closing: {
     title: "Come and see where it is made",
+    lead: visitInvite,
     visit: "Visit us",
   },
 };

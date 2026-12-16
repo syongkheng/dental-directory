@@ -58,7 +58,7 @@ export default function Dentists() {
         <Section id="rx" title={d.rx.title}>
           <p className={styles.muted}>{d.rx.text}</p>
           <Actions>
-            <RxDownloadButton loc="rx_section" />
+            <RxDownloadButton loc="rx_section" variant="primary" />
           </Actions>
         </Section>
       ) : null}
@@ -69,11 +69,6 @@ export default function Dentists() {
 
       <Section id="in-person" tone={bandB} title={d.inPerson.title}>
         <CopyCards cards={d.inPerson.cards} loc="in_person" />
-        <Actions>
-          <WhatsAppButton waKey="visit" loc="visit" variant="secondary">
-            {labels.whatsappVisit}
-          </WhatsAppButton>
-        </Actions>
       </Section>
 
       <Section id="faq" tone={bandA} title={d.faq.title}>

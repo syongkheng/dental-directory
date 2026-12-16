@@ -14,3 +14,14 @@
   margin-top: auto;
   padding-top: 0.75rem;
 }
+
+.action {
+  padding-top: var(--space-3);
+}
+
+/* Phones: the card button spans the card, like the directions buttons. */
+@media (max-width: 520px) {
+  .action a {
+    width: 100%;
+  }
+}

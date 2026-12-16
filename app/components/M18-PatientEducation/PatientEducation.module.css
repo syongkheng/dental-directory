@@ -8,8 +8,9 @@
 }
 
 .steps li {
-  border-top: 2px solid var(--ink);
-  padding-top: 1rem;
+  /* The same 3 px orange rule as the Reasons list on For Dentists. */
+  border-top: 3px solid var(--brand);
+  padding-top: var(--space-4);
 }
 
 .num {
@@ -24,7 +25,7 @@
 }
 
 .steps h3 {
-  margin-bottom: 0.35rem;
+  margin-bottom: var(--space-2);
 }
 
 .steps p {
