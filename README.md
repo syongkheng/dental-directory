@@ -121,7 +121,7 @@ Places this build departs from the brief, or fills a gap the brief left open:
 12. **Menu button** shows "Close" while the menu is open. Esc or a click outside closes it and returns focus.
 13. **Enquiry validation.** Required: name, message, consent, and at least one of phone or email. Formats are checked when given.
 14. **Env template** is `env.example` rather than `.env.example`: the tooling used for this build was not allowed to write dotfiles beginning with `.env`. Rename it if you prefer.
-15. **JS budget.** Public pages ship about 122 KB of gzipped JS (React plus React Router are about 100 KB of that). This is at the edge of the "aim ≤ 120 KB" target. The insights and analytics code is a separate chunk that never loads on public pages.
+15. **JS budget.** Public pages ship about 123 KB of gzipped JS (measured on Home, Dec 2026) (React plus React Router are about 100 KB of that). This is at the edge of the "aim ≤ 120 KB" target. The insights and analytics code is a separate chunk that never loads on public pages.
 
 ## Live TBC list
 
