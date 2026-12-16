@@ -1,5 +1,5 @@
 .hero {
-  padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(2rem, 4vw, 3.5rem);
   background:
     radial-gradient(60% 70% at 100% 0%, var(--brand-subtle) 0%, transparent 70%),
     radial-gradient(40% 50% at 0% 100%, #fff5ef 0%, transparent 70%);
@@ -34,6 +34,11 @@
   margin-bottom: 1.25rem;
 }
 
+/* The Home hero: a slightly smaller headline, so the buttons stay above the cookie bar on first paint. */
+.hero:not(.slim) .title {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
 .slim .title {
   font-size: clamp(2rem, 4.2vw, 3rem);
 }
@@ -55,6 +60,17 @@
 
 .slot {
   min-height: clamp(14rem, 30vw, 24rem);
+}
+
+/* Home hero: text first, photo below, until there is room for two columns. */
+@media (max-width: 1100px) {
+  .hero:not(.slim) .withMedia {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero:not(.slim) .image {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @media (max-width: 760px) {

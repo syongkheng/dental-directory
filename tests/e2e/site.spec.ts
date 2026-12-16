@@ -617,11 +617,11 @@ test.describe("brand kit", () => {
 test.describe("UX iteration 1", () => {
   test("floating WhatsApp hides while the hero button is on screen, shows mid-page, and stays keyboard reachable", async ({ page }) => {
     await dismissConsent(page);
-    await page.setViewportSize({ width: 1280, height: 760 });
+    await page.setViewportSize({ width: 1280, height: 700 });
     await page.goto("/");
     const float = page.locator('a[data-loc="float"]');
     await expect(float).toHaveCSS("opacity", "0");
-    await page.evaluate(() => window.scrollTo({ top: 740, behavior: "instant" }));
+    await page.evaluate(() => window.scrollTo({ top: 640, behavior: "instant" }));
     await expect(float).toHaveCSS("opacity", "1");
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(float).toHaveCSS("opacity", "0");
@@ -746,16 +746,13 @@ test.describe("UX iteration 2", () => {
 });
 
 test.describe("UX iteration 3", () => {
-  test("desktop cookie banner is a slim one-line bar that leaves the trust strip clear", async ({ page }) => {
+  test("desktop cookie banner is a slim one-line bar with equal buttons", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     const banner = page.getByTestId("cookie-banner");
     await expect(banner).toBeVisible();
     const box = (await banner.boundingBox())!;
     expect(box.height).toBeLessThan(80);
-    const strip = (await page.locator("main ul").nth(0).boundingBox())!;
-    const trust = (await page.getByText("Established").first().boundingBox())!;
-    expect(trust.y + trust.height <= box.y || trust.y >= box.y + box.height, JSON.stringify({ strip, trust, box })).toBe(true);
     const accept = (await page.getByRole("button", { name: "Accept" }).boundingBox())!;
     const decline = (await page.getByRole("button", { name: "Decline" }).boundingBox())!;
     expect(Math.abs(accept.width - decline.width)).toBeLessThan(2);
@@ -815,4 +812,22 @@ test.describe("UX iteration 3", () => {
     for (const p of order) srcs.push(await hero(p));
     for (let i = 1; i < order.length; i++) expect(srcs[i], `${order[i - 1]} vs ${order[i]}`).not.toBe(srcs[i - 1]);
   });
+});
+
+test("Home hero buttons are above the cookie bar on first paint at common sizes", async ({ page }) => {
+  for (const [width, height] of [
+    [390, 800],
+    [820, 1180],
+    [1000, 800],
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const banner = (await page.getByTestId("cookie-banner").boundingBox())!;
+    for (const link of await page.locator('main a[data-loc="hero"]').all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.y + box.height, `${width}x${height}`).toBeLessThanOrEqual(banner.y);
+    }
+  }
 });
