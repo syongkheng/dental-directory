@@ -11,14 +11,16 @@ export function hasLabPhotos(): boolean {
 export function LabPhotos() {
   const { images, placeholders } = about.photos;
   if (images.length > 0) {
+    // Two photos share the full width instead of leaving a third of the row empty.
+    const cols = Math.min(images.length, 3);
     return (
-      <ul className={styles.grid} role="list">
+      <ul className={styles.grid} role="list" data-cols={cols}>
         {images.map((img) => (
           <li key={img.src}>
             <img
               src={img.src}
               srcSet={img.srcSet}
-              sizes="(max-width: 440px) 100vw, (max-width: 760px) 50vw, 33vw"
+              sizes={cols === 3 ? "(max-width: 440px) 100vw, (max-width: 760px) 50vw, 33vw" : "(max-width: 440px) 100vw, 50vw"}
               alt={img.alt}
               width={img.width}
               height={img.height}

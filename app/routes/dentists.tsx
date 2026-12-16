@@ -41,7 +41,6 @@ export default function Dentists() {
             <ButtonAnchor href={site.phone.href} variant="secondary" loc="hero" icon={<Phone width={20} height={20} />}>
               {d.hero.call}
             </ButtonAnchor>
-            <RxDownloadButton loc="hero" />
           </Actions>
         }
         after={<OpeningHoursLine className={styles.hoursLine} />}

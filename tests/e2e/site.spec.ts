@@ -654,6 +654,14 @@ test.describe("UX iteration 1", () => {
     const call = hero.getByRole("link", { name: "Call 6842 3371" });
     await expect(call).toHaveAttribute("href", "tel:+6568423371");
     await expect(call).toHaveAttribute("data-loc", "hero");
+    // The hero shows exactly two buttons (WhatsApp, Call), side by side on one row at 1440 and 390.
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const buttons = hero.locator('a[data-loc="hero"]');
+      await expect(buttons).toHaveCount(2);
+      const [a, b] = await Promise.all([buttons.nth(0).boundingBox(), buttons.nth(1).boundingBox()]);
+      expect(Math.abs(a!.y - b!.y), `${width}px`).toBeLessThan(2);
+    }
     await expect(hero.getByText("Monday to Friday")).toBeVisible();
     await expect(hero.getByText("8:30 am to 5:30 pm")).toBeVisible();
     await expect(hero.getByText("8:30 am to 12:00 pm")).toBeVisible();
@@ -836,4 +844,31 @@ test("Home hero buttons are above the cookie bar on first paint at common sizes"
       expect(box.y + box.height, `${width}x${height}`).toBeLessThanOrEqual(banner.y);
     }
   }
+});
+
+test.describe("layout polish", () => {
+  test("footer hours never split a time range across lines, at 1440 and 390", async ({ page }) => {
+    await dismissConsent(page);
+    for (const width of [1440, 1000, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const footer = page.getByRole("contentinfo");
+      for (const t of ["8:30 am to 5:30 pm", "8:30 am to 12:00 pm"]) {
+        const box = (await footer.getByText(t).boundingBox())!;
+        expect(box.height, `${width}px ${t}`).toBeLessThan(30);
+      }
+    }
+  });
+
+  test("About lab photos fill the row instead of leaving an empty third", async ({ page }) => {
+    await dismissConsent(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/about");
+    const imgs = page.locator("main ul[data-cols] img");
+    const count = await imgs.count();
+    expect(count).toBeGreaterThan(0);
+    const container = (await page.locator("main ul[data-cols]").boundingBox())!;
+    const last = (await imgs.nth(count - 1).boundingBox())!;
+    expect(container.x + container.width - (last.x + last.width)).toBeLessThan(4);
+  });
 });

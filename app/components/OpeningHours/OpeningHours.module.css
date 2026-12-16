@@ -3,6 +3,22 @@
   margin-bottom: 0.25rem;
 }
 
+/* Each row is the day with its hours underneath, so rows look the same and a time range never splits. */
+.hours {
+  display: block;
+  white-space: nowrap;
+}
+
+.list li + li {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 260px) {
+  .hours {
+    white-space: normal;
+  }
+}
+
 .list {
   list-style: none;
   margin: 0;
@@ -29,6 +45,12 @@
 
 .row dd {
   white-space: nowrap;
+}
+
+@media (max-width: 260px) {
+  .row dd {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 420px) {

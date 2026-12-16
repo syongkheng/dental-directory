@@ -10,7 +10,7 @@ export function OpeningHours({ className }: { className?: string }) {
       <ul role="list" className={styles.list}>
         {rows.map((r) => (
           <li key={r.days}>
-            {r.days}: {r.hours}
+            {r.days}: <span className={styles.hours}>{r.hours}</span>
           </li>
         ))}
       </ul>
