@@ -567,11 +567,13 @@ test.describe("brand kit", () => {
       await expect(link, name).toHaveAttribute("rel", "noopener noreferrer");
     }
     await expect(footer.getByRole("link", { name: /^Google/ })).toHaveCount(0);
-    await expect(footer).toContainText("Monday to Friday: 8:30 am to 5:30 pm");
-    await expect(footer).toContainText("Saturday: 8:30 am to 12:00 pm");
-    await expect(footer).toContainText("Sunday and public holidays: Closed");
+    for (const t of ["Monday to Friday", "8:30 am to 5:30 pm", "Saturday", "8:30 am to 12:00 pm", "Sunday and public holidays", "Closed"]) {
+      await expect(footer.getByText(t, { exact: true })).toBeVisible();
+    }
+    await expect(footer).not.toContainText("Monday to Friday:");
     await page.goto("/contact");
-    await expect(page.locator("main")).toContainText("Monday to Friday: 8:30 am to 5:30 pm");
+    await expect(page.locator("main").getByText("Monday to Friday", { exact: true })).toBeVisible();
+    await expect(page.locator("main").getByText("8:30 am to 5:30 pm", { exact: true })).toBeVisible();
   });
 
   test("JSON-LD has a valid openingHoursSpecification without Sunday", async ({ request }) => {
@@ -785,15 +787,20 @@ test.describe("UX iteration 3", () => {
     }
   });
 
-  test("header does not wrap from 390 to 1440px, and the wordmark is 44px tall from 1101px", async ({ page }) => {
+  test("header does not wrap from 390 to 1440px, and the wordmark is 44px tall from 1101px, the name shows from 1360px with clear space before the nav", async ({ page }) => {
     await dismissConsent(page);
-    for (const width of [390, 820, 1000, 1100, 1101, 1180, 1440]) {
+    for (const width of [390, 820, 1000, 1100, 1101, 1180, 1280, 1360, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/");
       const header = (await page.locator("header").boundingBox())!;
       expect(header.height, `${width}px`).toBeLessThanOrEqual(73);
       const img = (await page.locator("header img").boundingBox())!;
       expect(Math.round(img.height), `${width}px`).toBe(width >= 1101 ? 44 : 36);
+      const navFirst = await page.locator("header nav a").first().boundingBox();
+      if (navFirst) {
+        const link = (await page.locator("header a").first().boundingBox())!;
+        expect(navFirst.x - (link.x + link.width), `${width}px gap to the nav`).toBeGreaterThanOrEqual(24);
+      }
     }
   });
 

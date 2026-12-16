@@ -147,7 +147,7 @@ textarea {
   padding: 0.75rem 1rem;
   background: var(--ink);
   color: var(--paper);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: 600;
 }
@@ -155,6 +155,12 @@ textarea {
 .skip-link:focus {
   top: 1rem;
   color: var(--paper);
+}
+
+/* The default dark ring would vanish on the dark button, so the ring sits inside it in the paper colour. */
+.skip-link:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -5px;
 }
 
 @media (prefers-reduced-motion: reduce) {

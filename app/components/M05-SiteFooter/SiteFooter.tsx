@@ -47,17 +47,26 @@ export function SiteFooter() {
         <div>
           <h3 className={styles.heading}>{ui.footer.contact}</h3>
           <address className={styles.address}>
-            <p>{site.address.full}</p>
+            <p className={styles.lines}>
+              <span>{site.address.footerLines.street}</span>
+              <span>
+                <span className={styles.unit}>{site.address.footerLines.unit}</span> {site.address.footerLines.building}
+              </span>
+              <span>{site.address.footerLines.locality}</span>
+            </p>
             <p>
               <a href={site.phone.href} data-loc="footer">
                 {site.phone.display}
               </a>
               <br />
               <a href={site.email.href} data-loc="footer">
-                {site.email.address}
+                <span>
+                  {site.email.address.split("@")[0]}
+                  <wbr />@{site.email.address.split("@")[1]}
+                </span>
               </a>
             </p>
-            <OpeningHours />
+            <OpeningHours variant="stacked" />
           </address>
         </div>
 
@@ -90,11 +99,15 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className={`container ${styles.fine}`}>
-        © {new Date().getFullYear()} {site.legalName}
-        <a href="#top" className={styles.toTop} onClick={backToTop}>
-          {ui.footer.backToTop}
-        </a>
+      <div className="container">
+        <div className={styles.fine}>
+          <span>
+            © {new Date().getFullYear()} {site.legalName}
+          </span>
+          <a href="#top" className={styles.toTop} onClick={backToTop}>
+            {ui.footer.backToTop}
+          </a>
+        </div>
       </div>
     </footer>
   );

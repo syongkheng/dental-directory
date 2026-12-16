@@ -16,6 +16,8 @@ export const site = {
     query: "Vertex Tower A, 33 Ubi Avenue 3, #08-52/53, Singapore 408868",
     /** Footer / JSON-LD order. */
     full: "33 Ubi Avenue 3, #08-52/53, Vertex Tower A, Singapore 408868",
+    /** Footer lines: the unit stays whole and is kept on one line. */
+    footerLines: { street: "33 Ubi Avenue 3,", unit: "#08-52/53,", building: "Vertex Tower A,", locality: "Singapore 408868" },
     street: "33 Ubi Avenue 3, #08-52/53, Vertex Tower A",
     locality: "Singapore",
     postalCode: "408868",

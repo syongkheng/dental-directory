@@ -1,6 +1,7 @@
 .float {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
+  /* Right edge on the content gutter, like the header pill. */
+  right: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)), env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 45;
   display: inline-flex;
@@ -15,7 +16,7 @@
   font-weight: 600;
   font-size: var(--text-sm);
   text-decoration: none;
-  box-shadow: 0 6px 20px rgb(42 36 32 / 0.22);
+  box-shadow: var(--shadow-float);
   transition:
     bottom 200ms var(--ease),
     opacity 160ms var(--ease),

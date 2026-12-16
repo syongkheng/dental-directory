@@ -105,8 +105,14 @@ describe("SiteFooter: social links and opening hours", () => {
     renderFooter();
     const footer = screen.getByRole("contentinfo");
     expect(footer).toHaveTextContent("Opening hours");
-    expect(footer).toHaveTextContent("Monday to Friday: 8:30 am to 5:30 pm");
-    expect(footer).toHaveTextContent("Saturday: 8:30 am to 12:00 pm");
-    expect(footer).toHaveTextContent("Sunday and public holidays: Closed");
+    // Day and hours are separate cells (no colon), paired by row.
+    for (const [days, hours] of [
+      ["Monday to Friday", "8:30 am to 5:30 pm"],
+      ["Saturday", "8:30 am to 12:00 pm"],
+      ["Sunday and public holidays", "Closed"],
+    ]) {
+      expect(screen.getByText(days).nextElementSibling).toHaveTextContent(hours);
+    }
+    expect(footer).not.toHaveTextContent("Monday to Friday:");
   });
 });

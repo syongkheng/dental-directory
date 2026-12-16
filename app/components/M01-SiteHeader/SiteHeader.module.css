@@ -26,6 +26,9 @@
   letter-spacing: -0.01em;
   line-height: 1.15;
   min-height: 44px;
+  flex-shrink: 0;
+  /* The focus ring wraps the wordmark and the name together. */
+  border-radius: var(--radius-sm);
 }
 
 .logo:hover {
@@ -40,6 +43,8 @@
   flex: none;
   height: 2.25rem;
   width: auto;
+  max-width: none;
+  object-fit: contain;
 }
 
 @media (min-width: 1101px) {
@@ -64,8 +69,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.8rem;
-  border-radius: 8px;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-sm);
   color: var(--ink);
   text-decoration: none;
   font-size: var(--text-sm);
@@ -89,7 +94,8 @@
   gap: 0.5rem;
 }
 
-.wa {
+/* Two classes so this beats .btn whatever order the CSS loads in: the pill and Menu are the same height. */
+.end .wa {
   min-height: 44px;
   padding-block: 0.55em;
 }
@@ -160,7 +166,7 @@
   }
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1359px) {
   /* Too narrow for wordmark, name and nav: the wordmark alone is shown and the name stays as the link's accessible name */
   .full {
     position: absolute;
@@ -177,9 +183,26 @@
     gap: 0.5rem;
   }
 
-  .wa,
+  .end .wa,
   .menuBtn {
     padding-inline: 0.85rem;
+  }
+}
+
+/* Phones: the pill is just the WhatsApp icon (its name stays for screen readers), so the wordmark is never squeezed. */
+@media (max-width: 400px) {
+  .end .wa {
+    padding-inline: 0;
+    width: 44px;
+  }
+
+  .waShort {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
@@ -187,6 +210,7 @@
 @media (max-width: 260px) {
   .logo {
     min-width: 0;
+    flex-shrink: 1;
   }
 
   .mark {

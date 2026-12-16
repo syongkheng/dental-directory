@@ -21,8 +21,9 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: var(--space-6);
+  align-items: start;
 }
 
 .logo {
@@ -93,7 +94,20 @@
 .address {
   font-style: normal;
   display: grid;
-  gap: 0.75rem;
+  gap: var(--space-4);
+}
+
+.address p {
+  margin: 0;
+}
+
+.lines {
+  display: grid;
+}
+
+/* The unit number is never split. */
+.unit {
+  white-space: nowrap;
 }
 
 .address a {
@@ -106,10 +120,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  /* Both items stay on the left, clear of the floating WhatsApp button. */
-  column-gap: 2rem;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+  /* Back to top sits on the right edge of the grid; the floating button hides while the footer is on screen. */
+  justify-content: space-between;
+  column-gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
   border-top: 1px solid rgb(255 255 255 / 0.14);
   color: #c9bfb2;
 }
@@ -136,8 +151,8 @@
     grid-column: 1 / -1;
   }
 
-  .address a {
-    font-size: 0.8125rem;
+  .unit {
+    display: block;
   }
 
   .more {
@@ -149,10 +164,17 @@
   }
 }
 
-/* Narrow phones and zoom: the email may break rather than push the column wider. */
+/* Narrow phones: one column, so the email and address never break mid-word. */
 @media (max-width: 360px) {
-  .address a,
-  .list a {
-    overflow-wrap: anywhere;
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .more {
+    display: block;
+  }
+
+  .spaced {
+    margin-top: var(--space-4);
   }
 }

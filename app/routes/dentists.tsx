@@ -10,7 +10,7 @@ import { SendACase } from "~/components/M13-SendACase/SendACase";
 import { RxDownloadButton, rxFormAvailable } from "~/components/M14-RxDownload/RxDownload";
 import { Terms } from "~/components/M15-Terms/Terms";
 import { Faq } from "~/components/M16-Faq/Faq";
-import { OpeningHoursLine } from "~/components/OpeningHours/OpeningHours";
+import { OpeningHours } from "~/components/OpeningHours/OpeningHours";
 import { Phone } from "~/components/icons";
 import { Actions, ButtonAnchor, WhatsAppButton } from "~/components/ui/Button";
 import { CopyCards } from "~/components/ui/Card";
@@ -43,7 +43,7 @@ export default function Dentists() {
             </ButtonAnchor>
           </Actions>
         }
-        after={<OpeningHoursLine className={styles.hoursLine} />}
+        after={<OpeningHours className={styles.hoursLine} />}
       />
 
       <Section id="why-dentists" title={d.reasons.title}>

@@ -1,41 +1,10 @@
 .label {
   font-weight: 650;
-  margin-bottom: 0.25rem;
-}
-
-/* Each row is the day with its hours underneath, so rows look the same and a time range never splits. */
-.hours {
-  display: block;
-  white-space: nowrap;
-}
-
-.list li + li {
-  margin-top: var(--space-2);
-}
-
-@media (max-width: 260px) {
-  .hours {
-    white-space: normal;
-  }
+  margin-bottom: var(--space-2);
 }
 
 .list {
-  list-style: none;
   margin: 0;
-  padding: 0;
-}
-
-/* Hours table: one grid so the day and hours columns line up across rows; each value stays on one line. */
-.table {
-  margin: 0;
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  column-gap: var(--space-4);
-  row-gap: var(--space-1);
-}
-
-.row {
-  display: contents;
 }
 
 .row dt,
@@ -43,23 +12,53 @@
   margin: 0;
 }
 
+/* Every time range stays on one line. */
 .row dd {
   white-space: nowrap;
+}
+
+/* Table: day on the left, hours on the right, columns aligned across rows. */
+.tabular .list {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+
+.tabular .row {
+  display: contents;
+}
+
+/* Stacked: the same for every row, the day with its hours directly under it. */
+.stacked .row + .row {
+  margin-top: var(--space-3);
+}
+
+.stacked .row dt {
+  font-weight: 500;
+}
+
+@media (max-width: 420px) {
+  /* Tables fall back to stacked on the narrowest screens. */
+  .tabular .list {
+    display: block;
+  }
+
+  .tabular .row {
+    display: block;
+  }
+
+  .tabular .row + .row {
+    margin-top: var(--space-3);
+  }
+
+  .tabular .row dt {
+    font-weight: 500;
+  }
 }
 
 @media (max-width: 260px) {
   .row dd {
     white-space: normal;
-  }
-}
-
-@media (max-width: 420px) {
-  .table {
-    grid-template-columns: 1fr;
-    row-gap: 0;
-  }
-  .row dt {
-    font-weight: 600;
-    margin-top: var(--space-2);
   }
 }
