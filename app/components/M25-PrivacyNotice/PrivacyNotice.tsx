@@ -11,6 +11,7 @@ export function PrivacyNotice() {
     <div className={`container ${styles.wrap}`}>
       <h1 className={styles.title}>{privacy.title}</h1>
       {import.meta.env.DEV ? <p className={styles.draft}>{privacy.draftNote}</p> : null}
+      <div className={styles.sections}>
       {privacy.sections.map((s) => (
         <section key={s.title} className={styles.section}>
           <h2>{s.title}</h2>
@@ -41,6 +42,7 @@ export function PrivacyNotice() {
           {privacy.dpo.contact} <a href={site.email.href}>{site.email.address}</a>.
         </p>
       </section>
+      </div>
     </div>
   );
 }

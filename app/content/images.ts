@@ -29,6 +29,6 @@ export const images = {
 export const logo = {
   src: "/images/patrick-wordmark.webp",
   srcSet: "/images/patrick-wordmark.webp 280w, /images/patrick-wordmark-560.webp 560w",
-  width: 141,
+  width: 142,
   height: 36,
 };

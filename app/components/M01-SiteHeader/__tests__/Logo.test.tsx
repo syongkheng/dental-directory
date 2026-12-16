@@ -18,7 +18,7 @@ describe("header logo", () => {
     const img = link.querySelector("img")!;
     expect(img).toHaveAttribute("src", "/images/patrick-wordmark.webp");
     expect(img).toHaveAttribute("alt", "");
-    expect(img).toHaveAttribute("width", "141");
+    expect(img).toHaveAttribute("width", "142");
     expect(img).toHaveAttribute("height", "36");
     expect(img.getAttribute("srcset")).toContain("patrick-wordmark-560.webp 560w");
     expect(link).toHaveTextContent(site.name);

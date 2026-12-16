@@ -26,7 +26,7 @@ export function MapAndDirections({ title, titleId, loc }: { title: string; title
           {site.address.line2}
         </address>
         <OpeningHours className={styles.hours} />
-        <div className={styles.links} role="group" aria-label={mapCopy.directionsLabel}>
+        <div className={styles.links} data-float-avoid role="group" aria-label={mapCopy.directionsLabel}>
           <ButtonAnchor href={mapLinks.google} variant="primary" app="google" loc={loc} newTab>
             {mapCopy.google}
           </ButtonAnchor>
@@ -38,7 +38,7 @@ export function MapAndDirections({ title, titleId, loc }: { title: string; title
           </ButtonAnchor>
         </div>
       </div>
-      <div className={styles.map}>
+      <div className={styles.map} data-float-avoid>
         {showMap ? (
           <iframe
             className={styles.frame}

@@ -2,9 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
-  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  /* Fully opaque: content never shows through the header. */
+  background: var(--paper);
   border-bottom: 1px solid var(--stone);
 }
 
@@ -135,6 +134,7 @@
     top: 100%;
     margin: 0;
     background: var(--paper);
+    border-top: 1px solid var(--stone);
     border-bottom: 1px solid var(--stone);
     box-shadow: 0 12px 24px rgb(42 36 32 / 0.08);
   }
@@ -145,13 +145,14 @@
 
   .nav ul {
     flex-direction: column;
-    padding: 0.5rem var(--gutter) 1rem;
+    padding: 0;
   }
 
+  /* Text on the page edge (the gutter), hairlines edge to edge. */
   .link {
     display: flex;
     width: 100%;
-    padding: 0.85rem 0.75rem;
+    padding: 0.85rem var(--gutter);
     border-radius: 0;
     border-bottom: 1px solid var(--stone);
     font-size: var(--text-base);

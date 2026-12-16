@@ -1,3 +1,7 @@
+.root {
+  container-type: inline-size;
+}
+
 .label {
   font-weight: 650;
   margin-bottom: var(--space-2);
@@ -20,7 +24,7 @@
 /* Table: day on the left, hours on the right, columns aligned across rows. */
 .tabular .list {
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, max-content);
   column-gap: var(--space-4);
   row-gap: var(--space-1);
 }
@@ -38,8 +42,8 @@
   font-weight: 500;
 }
 
-@media (max-width: 420px) {
-  /* Tables fall back to stacked on the narrowest screens. */
+/* Where the column is too narrow for day and hours side by side, the table becomes the stacked list. */
+@container (max-width: 26rem) {
   .tabular .list {
     display: block;
   }

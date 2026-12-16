@@ -30,7 +30,7 @@ export function ServiceSection({ item, tone }: { item: ServiceItem; tone: "paper
         </p>
       ))}
       {item.tags?.length ? (
-        <ul className={styles.tags} role="list">
+        <ul className={styles.tags} role="list" data-float-avoid>
           {item.tags.map((t) => (
             <li key={t}>{t}</li>
           ))}

@@ -57,9 +57,13 @@ h3 {
   line-height: 1.25;
 }
 
+p,
+li {
+  text-wrap: pretty;
+}
+
 p {
   margin: 0;
-  text-wrap: pretty;
 }
 
 a {

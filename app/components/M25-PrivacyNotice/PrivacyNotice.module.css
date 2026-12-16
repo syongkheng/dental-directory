@@ -17,8 +17,21 @@
   font-size: var(--text-sm);
 }
 
-.section {
+.sections {
   margin-top: 2.5rem;
+}
+
+/* Wide screens: the sections flow into two columns, so there is no wide empty strip beside one narrow column. */
+@media (min-width: 1100px) {
+  .sections {
+    column-count: 2;
+    column-gap: var(--space-7);
+  }
+}
+
+.section {
+  margin: 0 0 2.5rem;
+  break-inside: avoid;
 }
 
 .section h2 {

@@ -1,13 +1,9 @@
 .value {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: 650;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
-}
-
-.small {
-  font-size: var(--text-lg);
 }
 
 .action {
@@ -15,13 +11,7 @@
   padding-top: 0.75rem;
 }
 
-.action {
-  padding-top: var(--space-3);
-}
-
-/* Phones: the card button spans the card, like the directions buttons. */
-@media (max-width: 520px) {
-  .action a {
-    width: 100%;
-  }
+/* Every card button spans its card, so the three are the same width. */
+.action a {
+  width: 100%;
 }

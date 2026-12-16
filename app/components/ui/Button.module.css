@@ -59,27 +59,25 @@
   margin-top: 1.75rem;
 }
 
-@media (max-width: 400px) {
+/* Labels stay on one line and every button in a row is the same height; only extreme zoom lets a label wrap. */
+@media (max-width: 260px) {
   .btn {
     white-space: normal;
     text-align: center;
   }
 }
 
-/* Phones: buttons share the row in equal widths; a lone last button takes the full row, never half of it. */
-@media (max-width: 480px) {
+/* Phones: two buttons that cannot fit side by side stack, each full width. */
+@media (max-width: 430px) {
   .actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .actions > :last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 340px) {
-  .actions {
-    grid-template-columns: minmax(0, 1fr);
+/* Wider: the buttons of a row share one minimum width, so a pair looks equal. */
+@media (min-width: 431px) {
+  .actions > .btn {
+    min-width: 12rem;
   }
 }

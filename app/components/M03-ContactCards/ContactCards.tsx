@@ -10,7 +10,7 @@ import styles from "./ContactCards.module.css";
 export function ContactCards() {
   return (
     <CardGrid cols={3}>
-      <Card as="li" title={contact.cards.whatsapp} emphasis>
+      <Card as="li" floatAvoid title={contact.cards.whatsapp} emphasis>
         <p className={styles.value}>{site.whatsapp.display}</p>
         <div className={styles.action}>
           <WhatsAppButton waKey="general" loc="contact_card">
@@ -18,7 +18,7 @@ export function ContactCards() {
           </WhatsAppButton>
         </div>
       </Card>
-      <Card as="li" title={contact.cards.call}>
+      <Card as="li" floatAvoid title={contact.cards.call}>
         <p className={styles.value}>{site.phone.display}</p>
         <div className={styles.action}>
           <ButtonAnchor href={site.phone.href} variant="secondary" loc="contact_card" icon={<Phone width={20} height={20} />}>
@@ -26,8 +26,8 @@ export function ContactCards() {
           </ButtonAnchor>
         </div>
       </Card>
-      <Card as="li" title={contact.cards.email}>
-        <p className={`${styles.value} ${styles.small}`}>{site.email.address}</p>
+      <Card as="li" floatAvoid title={contact.cards.email}>
+        <p className={`${styles.value}`}>{site.email.address}</p>
         <div className={styles.action}>
           <ButtonAnchor href={site.email.href} variant="secondary" loc="contact_card" icon={<Mail width={20} height={20} />}>
             {labels.emailUs}

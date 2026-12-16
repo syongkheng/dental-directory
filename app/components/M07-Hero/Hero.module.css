@@ -84,6 +84,11 @@
   .hero:not(.slim) .text {
     max-width: none;
   }
+
+  /* One column: the lead may use more of the container width. */
+  .hero:not(.slim) .lead {
+    max-width: 52em;
+  }
 }
 
 @media (max-width: 900px) {
@@ -96,7 +101,7 @@
   .hero:not(.slim) .media {
     align-self: start;
     min-height: 0;
-    aspect-ratio: 21 / 9;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -104,13 +109,6 @@
   .hero.slim .media {
     align-self: start;
     min-height: 0;
-    aspect-ratio: 21 / 9;
-  }
-}
-
-@media (max-width: 520px) {
-  .hero:not(.slim) .media,
-  .hero.slim .media {
     aspect-ratio: 16 / 9;
   }
 }

@@ -19,7 +19,11 @@ export function RxDownloadButton({ loc, variant = "secondary" }: { loc: string; 
       <ButtonAnchor href={RX_FORM_PATH} download variant={variant} loc={loc} icon={<Download width={20} height={20} />}>
         {labels.downloadRx}
       </ButtonAnchor>
-      {import.meta.env.DEV && !__RX_FORM_AVAILABLE__ ? <TbcChip label={dentists.rx.tbcLabel} /> : null}
+      {import.meta.env.DEV && !__RX_FORM_AVAILABLE__ ? (
+        <span style={{ gridColumn: "1 / -1" }}>
+          <TbcChip label={dentists.rx.tbcLabel} />
+        </span>
+      ) : null}
     </>
   );
 }

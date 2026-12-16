@@ -11,6 +11,7 @@ export function Section({
   className,
   titleId,
   narrow,
+  compact,
 }: {
   id?: string;
   tone?: "paper" | "sand";
@@ -20,12 +21,14 @@ export function Section({
   className?: string;
   titleId?: string;
   narrow?: boolean;
+  /** Less vertical padding, for bands with only a short row of content. */
+  compact?: boolean;
 }) {
   const headingId = titleId ?? (id ? `${id}-title` : undefined);
   return (
     <section
       id={id}
-      className={[styles.section, tone === "sand" ? styles.sand : "", className].filter(Boolean).join(" ")}
+      className={[styles.section, tone === "sand" ? styles.sand : "", compact ? styles.compact : "", className].filter(Boolean).join(" ")}
       aria-labelledby={title || titleId ? headingId : undefined}
     >
       <div className={["container", narrow ? styles.narrow : ""].join(" ")}>

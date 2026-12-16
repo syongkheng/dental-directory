@@ -60,13 +60,10 @@ export function SiteFooter() {
               </a>
               <br />
               <a href={site.email.href} data-loc="footer">
-                <span>
-                  {site.email.address.split("@")[0]}
-                  <wbr />@{site.email.address.split("@")[1]}
-                </span>
+                {site.email.address}
               </a>
             </p>
-            <OpeningHours variant="stacked" />
+            <OpeningHours variant="stacked" className={styles.hours} />
           </address>
         </div>
 

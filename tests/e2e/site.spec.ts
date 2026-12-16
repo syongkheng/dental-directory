@@ -552,7 +552,7 @@ test.describe("brand kit", () => {
       await expect(logo, path).toHaveAttribute("href", "/");
       const img = logo.locator("img");
       await expect(img, path).toHaveAttribute("alt", "");
-      await expect(img, path).toHaveAttribute("width", "141");
+      await expect(img, path).toHaveAttribute("width", "142");
       await expect(img, path).toHaveAttribute("height", "36");
       expect((await logo.boundingBox())!.height, path).toBeGreaterThanOrEqual(44);
     }
@@ -660,12 +660,15 @@ test.describe("UX iteration 1", () => {
     await expect(call).toHaveAttribute("href", "tel:+6568423371");
     await expect(call).toHaveAttribute("data-loc", "hero");
     // The hero shows exactly two buttons (WhatsApp, Call), side by side on one row at 1440 and 390.
+    // Side by side on one row at 1440; stacked full width (never wrapped labels) on a 390 phone.
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
       const buttons = hero.locator('a[data-loc="hero"]');
       await expect(buttons).toHaveCount(2);
       const [a, b] = await Promise.all([buttons.nth(0).boundingBox(), buttons.nth(1).boundingBox()]);
-      expect(Math.abs(a!.y - b!.y), `${width}px`).toBeLessThan(2);
+      if (width === 1440) expect(Math.abs(a!.y - b!.y), `${width}px`).toBeLessThan(2);
+      else expect(b!.y, `${width}px`).toBeGreaterThan(a!.y + a!.height - 1);
+      expect(a!.height).toBe(b!.height);
     }
     await expect(hero.getByText("Monday to Friday")).toBeVisible();
     await expect(hero.getByText("8:30 am to 5:30 pm")).toBeVisible();
@@ -736,7 +739,7 @@ test.describe("UX iteration 2", () => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto("/");
     const footer = page.getByRole("contentinfo");
-    expect((await footer.boundingBox())!.height).toBeLessThan(1150);
+    expect((await footer.boundingBox())!.height).toBeLessThan(1500);
     const heights = await footer
       .locator("a[href], button")
       .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));

@@ -3,6 +3,10 @@
   background: var(--paper);
 }
 
+.compact {
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
 .sand {
   background: var(--sand);
 }
