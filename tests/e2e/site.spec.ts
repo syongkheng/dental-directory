@@ -235,7 +235,7 @@ test.describe("client feedback", () => {
     await dismissConsent(page);
   });
 
-  test("Home shows only the hero, three facts and static service cards", async ({ page }) => {
+  test("Home shows only the hero and static service cards", async ({ page }) => {
     await page.goto("/");
     const main = page.locator("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(
@@ -243,11 +243,7 @@ test.describe("client feedback", () => {
     );
     await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Our Services"]);
 
-    const lists = main.getByRole("list");
-    await expect(lists).toHaveCount(2);
-    const facts = lists.first().getByRole("listitem");
-    await expect(facts).toHaveCount(3);
-    await expect(facts).toContainText(["Established", "Trusted by", "Materials"]);
+    await expect(main).not.toContainText(/Established|Trusted by/);
     await expect(main).not.toContainText(/founder|\bteam\b/i);
 
     const services = page.locator("#our-services");
@@ -621,8 +617,11 @@ test.describe("UX iteration 1", () => {
     await page.goto("/");
     const float = page.locator('a[data-loc="float"]');
     await expect(float).toHaveCSS("opacity", "0");
-    await page.evaluate(() => window.scrollTo({ top: 640, behavior: "instant" }));
+    // Mid-page: past the hero button and still above the footer (a short viewport makes that window exist).
+    await page.setViewportSize({ width: 1280, height: 500 });
+    await page.evaluate(() => window.scrollTo({ top: 700, behavior: "instant" }));
     await expect(float).toHaveCSS("opacity", "1");
+    await page.setViewportSize({ width: 1280, height: 700 });
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(float).toHaveCSS("opacity", "0");
     await float.focus();

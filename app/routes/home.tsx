@@ -4,7 +4,6 @@ import { labels } from "~/content/pages/shared";
 import { seo } from "~/content/seo";
 import { Seo } from "~/components/M29-Seo/Seo";
 import { Hero } from "~/components/M07-Hero/Hero";
-import { TrustStrip } from "~/components/M08-TrustStrip/TrustStrip";
 import { ServicesSummary } from "~/components/M09-Services/Services";
 import { Testimonials } from "~/components/M24-Testimonials/Testimonials";
 import { Actions, ButtonLink, WhatsAppButton } from "~/components/ui/Button";
@@ -49,7 +48,6 @@ export default function Home() {
           </p>
         }
       />
-      <TrustStrip items={h.trust} />
 
       <Section id="our-services" title={h.services.title} lead={h.services.lead}>
         <ServicesSummary cards={h.services.cards} />

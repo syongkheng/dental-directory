@@ -10,12 +10,6 @@ export const home = {
     image: images.labOpen,
     photo: "technician finishing a crown at the bench",
   },
-  // Trust strip (M08): a short label above each confirmed fact. `icon` picks the strip's icon.
-  trust: [
-    { icon: "since", label: "Established", value: "Since 4 May 2004" },
-    { icon: "clients", label: "Trusted by", value: "Private clinics and government institutions" },
-    { icon: "materials", label: "Materials", value: "Amann Girrbach\u00a0· Ivoclar IPS\u00a0e.max\u00a0· VITA" },
-  ] as const,
   services: {
     title: "Our Services",
     lead: "Implant and tooth-supported restorations.",
