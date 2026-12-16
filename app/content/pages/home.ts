@@ -1,10 +1,13 @@
 // Home page copy: introduction and main services only. Details live on the other pages.
+import { images } from "../images";
+
 export const home = {
   hero: {
     title: "Dental restorations made with authentic high-quality materials",
     lead: "Patrick Dental Ceramic Arts has worked with dentists from private clinics and government institutions since 2004. We fabricate crowns, bridges, inlays, onlays, overlays and veneers from conventional impressions or digital scans.",
     asidePrefix: "A patient?",
     asideLink: "See what a dental lab does",
+    image: images.labOpen,
     photo: "technician finishing a crown at the bench",
   },
   // Trust strip (M08): a short label above each confirmed fact. `icon` picks the strip's icon.

@@ -6,7 +6,7 @@ import { MapAndDirections } from "~/components/M04-MapAndDirections/MapAndDirect
 import { Hero } from "~/components/M07-Hero/Hero";
 import { Faq } from "~/components/M16-Faq/Faq";
 import { QuestionsCard, Steps } from "~/components/M18-PatientEducation/PatientEducation";
-import { CopyBlock, PhotoSlot } from "~/components/Tbc/Tbc";
+import { CopyBlock, PhotoImage, PhotoSlot } from "~/components/Tbc/Tbc";
 import { Actions, buttonClass } from "~/components/ui/Button";
 import { Section, Split } from "~/components/ui/Section";
 import styles from "./pages.module.css";
@@ -52,7 +52,11 @@ export default function Patients() {
 
       <Section id="shade-taking" tone="sand" titleId="shade-taking-title">
         <Split reverse>
-          {import.meta.env.DEV ? <PhotoSlot label={p.shade.photo} /> : null}
+          {p.shade.image ? (
+            <PhotoImage photo={p.shade.image} sizes="(max-width: 760px) 100vw, 45vw" />
+          ) : import.meta.env.DEV ? (
+            <PhotoSlot label={p.shade.photo} />
+          ) : null}
           <div className={styles.stack}>
             <h2 id="shade-taking-title">{p.shade.title}</h2>
             <p className="lead">{p.shade.text}</p>

@@ -48,9 +48,6 @@ export function SiteHeader() {
         <Link to="/" className={styles.logo}>
           <Logo className={styles.mark} />
           <span className={styles.full}>{site.name}</span>
-          <span className={styles.short} aria-hidden="true">
-            {site.shortName}
-          </span>
         </Link>
 
         <nav

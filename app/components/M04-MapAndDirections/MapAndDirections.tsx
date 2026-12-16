@@ -1,4 +1,4 @@
-// M04 Map and directions: address, hours (TBC), Google / Apple / Waze links, click-to-load map.
+// M04 Map and directions: address, hours, Google / Apple / Waze links, click-to-load map.
 // The Google embed loads only after "Show map" (performance, and no third-party cookies before the visitor asks).
 import { useState } from "react";
 import { mapCopy } from "~/content/pages/shared";
@@ -6,7 +6,7 @@ import { site } from "~/content/site";
 import { mapLinks } from "~/lib/maps";
 import { track } from "~/lib/track";
 import { Pin } from "~/components/icons";
-import { CopyBlock } from "~/components/Tbc/Tbc";
+import { OpeningHours } from "~/components/OpeningHours/OpeningHours";
 import { ButtonAnchor, buttonClass } from "~/components/ui/Button";
 import { Split } from "~/components/ui/Section";
 import styles from "./MapAndDirections.module.css";
@@ -25,7 +25,7 @@ export function MapAndDirections({ title, titleId, loc }: { title: string; title
           <br />
           {site.address.line2}
         </address>
-        <CopyBlock value={mapCopy.hours} className={styles.hours} />
+        <OpeningHours className={styles.hours} />
         <div className={styles.links} role="group" aria-label={mapCopy.directionsLabel}>
           <ButtonAnchor href={mapLinks.google} variant="secondary" app="google" loc={loc} newTab>
             {mapCopy.google}

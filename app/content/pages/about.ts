@@ -1,4 +1,5 @@
 // About page copy.
+import { images } from "../images";
 import { tbc } from "~/lib/tbc";
 import { visitInvite } from "./shared";
 
@@ -7,6 +8,7 @@ export const about = {
     title: "About PDCA",
     lead: "Patrick Dental Ceramic Arts Pte Ltd was founded on 4 May 2004. We are dedicated to the dentists we work with and the patients they treat.",
     more: tbc("About text from earlier projects"),
+    image: images.labMilling,
     photo: "the lab at work (team photos optional)",
   },
   values: {
@@ -29,8 +31,8 @@ export const about = {
   },
   photos: {
     title: "Our lab",
-    /** Real photos from PDCA's Google Business Profile (TBC). Empty in production = section removed. */
-    images: [] as { src: string; alt: string; width: number; height: number }[],
+    /** Real photos. Empty in production = section removed. */
+    images: [images.labOpen, images.labOffice],
     placeholders: ["Lab photo 1", "Lab photo 2", "Lab photo 3", "Lab photo 4", "Lab photo 5", "Lab photo 6"],
   },
   visit: {

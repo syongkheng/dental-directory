@@ -1,5 +1,6 @@
 // M07 Hero: H1, lead, up to two actions, image slot.
 import type { ReactNode } from "react";
+import type { Photo } from "~/content/images";
 import { PhotoSlot } from "~/components/Tbc/Tbc";
 import styles from "./Hero.module.css";
 
@@ -22,13 +23,15 @@ export function Hero({
   /** Label for the development-only photo placeholder. */
   photo?: string;
   /** A real photo (eager, high priority — the only image not lazy-loaded). */
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: Photo;
   slim?: boolean;
 }) {
   const media = image ? (
     <img
       className={styles.image}
       src={image.src}
+      srcSet={image.srcSet}
+      sizes="(max-width: 760px) 100vw, 45vw"
       alt={image.alt}
       width={image.width}
       height={image.height}

@@ -1,5 +1,4 @@
 // Copy shared by several pages (visit invitation, materials, workflows, CTA labels).
-import { site } from "../site";
 
 export const visitInvite =
   "Dentists, student groups and patients sent for shade taking are welcome by arrangement.";
@@ -39,5 +38,4 @@ export const mapCopy = {
   showMap: "Show map",
   mapTitle: "Map showing PDCA at Vertex Tower A, Ubi",
   mapPlaceholder: "Map of Vertex Tower A, Ubi. The map loads from Google only when you ask.",
-  hours: site.openingHours,
 } as const;

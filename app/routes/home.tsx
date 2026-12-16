@@ -20,6 +20,7 @@ export default function Home() {
         title={h.hero.title}
         lead={h.hero.lead}
         photo={h.hero.photo}
+        image={h.hero.image}
         actions={
           <Actions>
             <WhatsAppButton waKey="general" loc="hero">

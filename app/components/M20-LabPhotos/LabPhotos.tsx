@@ -1,4 +1,4 @@
-// M20 Lab photos: responsive grid. Real photos from PDCA's Google Business Profile (TBC).
+// M20 Lab photos: responsive grid of real photos.
 // Development: placeholders. Production: real photos, or the whole section is removed.
 import { about } from "~/content/pages/about";
 import { PhotoSlot } from "~/components/Tbc/Tbc";
@@ -15,7 +15,16 @@ export function LabPhotos() {
       <ul className={styles.grid} role="list">
         {images.map((img) => (
           <li key={img.src}>
-            <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+            <img
+              src={img.src}
+              srcSet={img.srcSet}
+              sizes="(max-width: 440px) 100vw, (max-width: 760px) 50vw, 33vw"
+              alt={img.alt}
+              width={img.width}
+              height={img.height}
+              loading="lazy"
+              decoding="async"
+            />
           </li>
         ))}
       </ul>

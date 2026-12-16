@@ -1,4 +1,5 @@
 import { flags } from "~/config/flags";
+import { images } from "~/content/images";
 import { contact } from "~/content/pages/contact";
 import { seo } from "~/content/seo";
 import { Seo } from "~/components/M29-Seo/Seo";
@@ -29,7 +30,7 @@ export default function Contact() {
         <MapAndDirections title={c.visitOrSend.title} titleId="visit-or-send-title" loc="contact_map" />
       </Section>
 
-      <VisitTheLab id="visit" title={c.arrangeVisit.title} lead={c.arrangeVisit.lead} tone="sand" />
+      <VisitTheLab id="visit" title={c.arrangeVisit.title} lead={c.arrangeVisit.lead} image={images.labOffice} tone="sand" />
 
       {flags.enquiryForm ? (
         <Section id="message" title={c.form.title}>

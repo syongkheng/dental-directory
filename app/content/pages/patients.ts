@@ -1,4 +1,5 @@
 // For Patients page copy (education only; patients reach PDCA through their dentist).
+import { images } from "../images";
 import { tbc } from "~/lib/tbc";
 
 export const patients = {
@@ -33,6 +34,7 @@ export const patients = {
     text: "If your dentist advises it, you can visit us so our technicians match the colour of your teeth in person.",
     booking: tbc("How patients book: through the clinic or by WhatsApp", "Your dentist's clinic will arrange the visit with us."),
     note: "We don't treat patients or take orders directly. Your dentist is always your first contact.",
+    image: images.shadeTaking,
     photo: "shade-taking area",
   },
   findUs: {

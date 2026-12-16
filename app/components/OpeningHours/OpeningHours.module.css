@@ -1,0 +1,10 @@
+.label {
+  font-weight: 650;
+  margin-bottom: 0.25rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

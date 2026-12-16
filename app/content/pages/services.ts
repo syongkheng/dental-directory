@@ -1,4 +1,5 @@
 // Services page copy. Everything on one page with in-page anchors; prices on request.
+import { images, type Photo } from "../images";
 import { tbc, type Copy } from "~/lib/tbc";
 
 export interface ServiceItem {
@@ -8,6 +9,8 @@ export interface ServiceItem {
   tags?: string[];
   extra?: Copy;
   photo: string;
+  /** A real photo; the section shows no photo when there is none (development shows the placeholder). */
+  image?: Photo;
 }
 
 export const services = {
@@ -49,6 +52,7 @@ export const services = {
         "When a dentist advises it, the patient visits our lab and our technicians match the shade in person.",
       ],
       extra: tbc("How patients book a shade-taking visit", "Your dentist's clinic will arrange the visit with us."),
+      image: images.shadeTaking,
       photo: "shade taking at the lab",
     },
   ] satisfies ServiceItem[],

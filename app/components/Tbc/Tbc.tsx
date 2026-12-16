@@ -1,5 +1,6 @@
 // M29-adjacent helper: renders Copy values and TBC chips (see app/lib/tbc.ts).
 import type { ElementType, ReactNode } from "react";
+import type { Photo } from "~/content/images";
 import { hasCopy, isTbc, type Copy } from "~/lib/tbc";
 import styles from "./Tbc.module.css";
 
@@ -40,5 +41,22 @@ export function PhotoSlot({ label, className }: { label: string; className?: str
     <div className={`${styles.photo} ${className ?? ""}`} role="img" aria-label={`Placeholder: ${label}`}>
       <TbcChip label={`Photo: ${label}`} />
     </div>
+  );
+}
+
+/** A real photo below the fold: lazy-loaded, with its size so the page never jumps. (The hero uses its own eager image.) */
+export function PhotoImage({ photo, sizes, className }: { photo: Photo; sizes: string; className?: string }) {
+  return (
+    <img
+      className={`${styles.image} ${className ?? ""}`}
+      src={photo.src}
+      srcSet={photo.srcSet}
+      sizes={sizes}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading="lazy"
+      decoding="async"
+    />
   );
 }

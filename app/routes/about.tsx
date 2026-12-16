@@ -15,7 +15,7 @@ export default function About() {
   return (
     <>
       <Seo page={seo.about} path="/about" />
-      <Hero slim title={a.hero.title} lead={a.hero.lead} photo={a.hero.photo} after={<CopyBlock value={a.hero.more} />} />
+      <Hero slim title={a.hero.title} lead={a.hero.lead} photo={a.hero.photo} image={a.hero.image} after={<CopyBlock value={a.hero.more} />} />
 
       <Section id="values" tone="sand" title={a.values.title}>
         <CardGrid cols={4}>

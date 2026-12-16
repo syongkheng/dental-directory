@@ -3,7 +3,7 @@ import type { MouseEvent } from "react";
 import { Link } from "react-router";
 import { mainNav, ui } from "~/content/nav";
 import { site, socialLinks } from "~/content/site";
-import { CopyBlock } from "~/components/Tbc/Tbc";
+import { OpeningHours } from "~/components/OpeningHours/OpeningHours";
 import { Logo } from "~/components/M01-SiteHeader/Logo";
 import { CookieSettingsButton } from "~/components/M06-CookieBanner/CookieBanner";
 import styles from "./SiteFooter.module.css";
@@ -56,7 +56,7 @@ export function SiteFooter() {
                 {site.email.address}
               </a>
             </p>
-            <CopyBlock value={site.openingHours} />
+            <OpeningHours />
           </address>
         </div>
 

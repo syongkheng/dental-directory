@@ -21,3 +21,10 @@
     linear-gradient(160deg, #efebe9, #e2dcd9);
   text-align: center;
 }
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}

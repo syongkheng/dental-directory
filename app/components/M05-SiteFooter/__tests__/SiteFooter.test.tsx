@@ -83,3 +83,30 @@ describe("SiteFooter: Back to top", () => {
     expect(strip.lastElementChild).toBe(backToTop());
   });
 });
+
+describe("SiteFooter: social links and opening hours", () => {
+  afterEach(cleanup);
+
+  it("links every published profile in a new tab with rel noopener noreferrer, and skips unset ones", () => {
+    renderFooter();
+    const footer = screen.getByRole("contentinfo");
+    const published = site.social.filter((s) => s.url);
+    expect(published.map((s) => s.label)).toEqual(["Instagram", "Facebook", "LinkedIn", "TikTok", "Telegram"]);
+    for (const s of published) {
+      const link = within(footer).getByRole("link", { name: new RegExp(`^${s.label}`) });
+      expect(link).toHaveAttribute("href", s.url);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    expect(within(footer).queryByRole("link", { name: /^Google/ })).toBeNull();
+  });
+
+  it("shows the opening hours", () => {
+    renderFooter();
+    const footer = screen.getByRole("contentinfo");
+    expect(footer).toHaveTextContent("Opening hours");
+    expect(footer).toHaveTextContent("Monday to Friday: 8:30 am to 5:30 pm");
+    expect(footer).toHaveTextContent("Saturday: 8:30 am to 12:00 pm");
+    expect(footer).toHaveTextContent("Sunday and public holidays: Closed");
+  });
+});

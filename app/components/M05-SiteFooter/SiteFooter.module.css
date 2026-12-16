@@ -34,9 +34,14 @@
   min-height: 44px;
 }
 
+/* The wordmark is designed for white, so it sits on a white tile on the dark footer. */
 .mark {
-  width: 2.25rem;
   height: 2.25rem;
+  width: auto;
+  padding: 0.35rem 0.6rem;
+  box-sizing: content-box;
+  border-radius: var(--radius);
+  background: #fff;
 }
 
 .muted {

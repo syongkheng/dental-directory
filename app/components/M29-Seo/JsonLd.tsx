@@ -1,7 +1,6 @@
 // M29 LocalBusiness structured data on every public page.
 import { SITE_URL } from "~/config/flags";
 import { site, socialLinks } from "~/content/site";
-import { isTbc } from "~/lib/tbc";
 
 export function localBusiness() {
   const sameAs = socialLinks().map((s) => s.url);
@@ -22,8 +21,12 @@ export function localBusiness() {
       addressCountry: site.address.country,
     },
     ...(sameAs.length ? { sameAs } : {}),
-    // openingHours omitted until PDCA confirms them.
-    ...(!isTbc(site.openingHours) ? { openingHours: site.openingHours } : {}),
+    // Closed days (Sunday and public holidays) are left out, as schema.org expects.
+    openingHoursSpecification: site.openingHours.rows.flatMap((r) =>
+      r.dayOfWeek && r.opens && r.closes
+        ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: r.dayOfWeek, opens: r.opens, closes: r.closes }]
+        : [],
+    ),
   };
 }
 
