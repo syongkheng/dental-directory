@@ -9,6 +9,7 @@ export const patients = {
     lead: "When your dentist takes an impression or a scan, a dental lab makes your crown, bridge or veneer. Here is what happens, and what you can ask.",
     howItWorks: "How it works",
     findLab: "Find our lab",
+    image: images.labMilling,
     photo: "from impression to crown",
   },
   steps: {
@@ -42,5 +43,9 @@ export const patients = {
   },
   faq: {
     title: "Questions patients ask",
+  },
+  closing: {
+    title: "Come and see where it is made",
+    visit: "Visit us",
   },
 };

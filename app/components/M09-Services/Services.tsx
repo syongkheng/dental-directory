@@ -22,35 +22,49 @@ export function ServicesSummary({
 
 export function ServiceSection({ item, tone }: { item: ServiceItem; tone: "paper" | "sand" }) {
   const showPhoto = Boolean(item.image) || import.meta.env.DEV;
+  const body = (
+    <>
+      {item.text.map((t) => (
+        <p key={t} className={styles.text}>
+          {t}
+        </p>
+      ))}
+      {item.tags?.length ? (
+        <ul className={styles.tags} role="list">
+          {item.tags.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      ) : null}
+      <CopyBlock value={item.extra} className={styles.text} />
+    </>
+  );
+  const heading = <h2 id={`${item.id}-title`}>{item.title}</h2>;
   return (
     <section
       id={item.id}
       className={[styles.section, tone === "sand" ? styles.sand : ""].join(" ")}
       aria-labelledby={`${item.id}-title`}
     >
-      <div className={["container", styles.row, showPhoto ? styles.withPhoto : ""].join(" ")}>
-        {item.image ? (
-          <PhotoImage photo={item.image} sizes="(max-width: 760px) 100vw, 45vw" />
-        ) : showPhoto ? (
-          <PhotoSlot label={item.photo} className={styles.photo} />
-        ) : null}
-        <div className={styles.body}>
-          <h2 id={`${item.id}-title`}>{item.title}</h2>
-          {item.text.map((t) => (
-            <p key={t} className={styles.text}>
-              {t}
-            </p>
-          ))}
-          {item.tags?.length ? (
-            <ul className={styles.tags} role="list">
-              {item.tags.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          ) : null}
-          <CopyBlock value={item.extra} className={styles.text} />
+      {showPhoto ? (
+        <div className={["container", styles.row, styles.withPhoto].join(" ")}>
+          {item.image ? (
+            <PhotoImage photo={item.image} sizes="(max-width: 760px) 100vw, 45vw" />
+          ) : (
+            <PhotoSlot label={item.photo} className={styles.photo} />
+          )}
+          <div className={styles.body}>
+            {heading}
+            {body}
+          </div>
         </div>
-      </div>
+      ) : (
+        // No photo: heading on the left, text on the right, so wide screens are not half empty.
+        <div className={["container", styles.row, styles.noPhoto].join(" ")}>
+          {heading}
+          <div className={styles.body}>{body}</div>
+        </div>
+      )}
     </section>
   );
 }

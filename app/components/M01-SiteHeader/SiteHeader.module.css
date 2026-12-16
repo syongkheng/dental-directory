@@ -172,3 +172,21 @@
     padding-inline: 0.85rem;
   }
 }
+
+/* Extreme zoom (about 600%): the floating button already offers WhatsApp, so the header gives its room to the wordmark and Menu. */
+@media (max-width: 260px) {
+  .logo {
+    min-width: 0;
+  }
+
+  .mark {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: auto;
+    max-width: 100%;
+  }
+
+  .end .wa {
+    display: none;
+  }
+}

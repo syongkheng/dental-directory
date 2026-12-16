@@ -40,6 +40,9 @@ export const notFound = {
   links: [
     { to: "/", label: "Home" },
     { to: "/services", label: "Services" },
+    { to: "/dentists", label: "For Dentists" },
+    { to: "/patients", label: "For Patients" },
     { to: "/contact", label: "Contact" },
   ],
+  help: "Need a hand? Message or call us.",
 };

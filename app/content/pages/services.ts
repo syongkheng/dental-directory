@@ -52,7 +52,7 @@ export const services = {
         "When a dentist advises it, the patient visits our lab and our technicians match the shade in person.",
       ],
       extra: tbc("How patients book a shade-taking visit", "Your dentist's clinic will arrange the visit with us."),
-      image: images.shadeTaking,
+      image: images.labOpen,
       photo: "shade taking at the lab",
     },
   ] satisfies ServiceItem[],

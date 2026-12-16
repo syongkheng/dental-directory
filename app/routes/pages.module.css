@@ -70,6 +70,19 @@
   padding-block: clamp(4rem, 12vw, 8rem);
 }
 
+.notFound h1 {
+  margin-bottom: 1rem;
+}
+
+.notFoundHelp {
+  margin-top: 2.5rem;
+  color: var(--ink-soft);
+}
+
+.notFoundActions {
+  margin-top: 0.75rem;
+}
+
 .notFound ul {
   list-style: none;
   padding: 0;
@@ -87,4 +100,25 @@
 
 .blockTitle {
   margin-bottom: 1.5rem;
+}
+
+/* Short values with no description: a compact list of chips rather than empty cards. */
+.values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.values li {
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }

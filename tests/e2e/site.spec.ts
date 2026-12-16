@@ -671,3 +671,75 @@ test.describe("UX iteration 1", () => {
     await expect(main.locator("iframe")).toHaveCount(0);
   });
 });
+
+test.describe("UX iteration 2", () => {
+  test("/patients hero has a photo and 'Find our lab' is the filled button; a closing block follows the FAQ", async ({ page }) => {
+    await dismissConsent(page);
+    await page.goto("/patients");
+    const main = page.locator("main");
+    await expect(main.locator("img").first()).toHaveAttribute("fetchpriority", "high");
+    const find = main.getByRole("link", { name: "Find our lab" });
+    const how = main.getByRole("link", { name: "How it works" });
+    expect(await find.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
+    expect(await how.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    const closing = main.locator("#visit-us");
+    await expect(closing.locator("a[data-wa='general']")).toHaveCount(1);
+    await expect(closing.getByRole("link", { name: "Visit us" })).toHaveAttribute("href", "/contact");
+    const order = await main.locator("section").evaluateAll((els) => els.map((e) => e.id));
+    expect(order.indexOf("visit-us")).toBeGreaterThan(order.indexOf("faq"));
+  });
+
+  test("no photo is shared between /patients and /services", async ({ page }) => {
+    const srcs = async (path: string) => {
+      await page.goto(path);
+      return page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src")));
+    };
+    const a = await srcs("/patients");
+    const b = await srcs("/services");
+    expect(a.length).toBeGreaterThan(0);
+    expect(b.length).toBeGreaterThan(0);
+    expect(a.filter((s) => b.includes(s))).toEqual([]);
+  });
+
+  test("/about values are a compact list; 404 offers audience links and a WhatsApp and call line", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page.locator("#values li")).toHaveText(["Teamwork", "Commitment", "Professionalism", "Growing our technicians"]);
+    await page.goto("/no-such-page");
+    const main = page.locator("main");
+    for (const name of ["For Dentists", "For Patients"]) await expect(main.getByRole("link", { name })).toBeVisible();
+    await expect(main.locator("a[data-wa='general']")).toHaveCount(1);
+    await expect(main.getByRole("link", { name: "Call 6842 3371" })).toHaveAttribute("href", "tel:+6568423371");
+  });
+
+  test("mobile footer is compact with 44px targets, and nothing overflows sideways at 320px", async ({ page }) => {
+    await dismissConsent(page);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto("/");
+    const footer = page.getByRole("contentinfo");
+    expect((await footer.boundingBox())!.height).toBeLessThan(1150);
+    const heights = await footer
+      .locator("a[href], button")
+      .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+    await page.setViewportSize({ width: 320, height: 700 });
+    for (const path of [...ROUTES, "/no-such-page"]) {
+      await page.goto(path);
+      const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      expect(sw, path).toBeLessThanOrEqual(cw);
+    }
+    await page.setViewportSize({ width: 195, height: 700 });
+    for (const path of ["/", "/about", "/privacy"]) {
+      await page.goto(path);
+      const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      expect(sw, `195px ${path}`).toBeLessThanOrEqual(cw);
+    }
+  });
+
+  test("/services sections without a photo put heading and text side by side on desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/services");
+    const h = (await page.locator("#veneers h2").boundingBox())!;
+    const t = (await page.locator("#veneers p").first().boundingBox())!;
+    expect(t.x).toBeGreaterThan(h.x + h.width - 1);
+  });
+});

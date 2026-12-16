@@ -2,7 +2,10 @@ import { Link } from "react-router";
 import { notFound } from "~/content/pages/misc";
 import { seo } from "~/content/seo";
 import { Seo } from "~/components/M29-Seo/Seo";
-import { buttonClass } from "~/components/ui/Button";
+import { labels } from "~/content/pages/shared";
+import { site } from "~/content/site";
+import { Phone } from "~/components/icons";
+import { Actions, ButtonAnchor, buttonClass, WhatsAppButton } from "~/components/ui/Button";
 import styles from "./pages.module.css";
 
 export default function NotFound() {
@@ -21,6 +24,15 @@ export default function NotFound() {
             </li>
           ))}
         </ul>
+        <p className={styles.notFoundHelp}>{notFound.help}</p>
+        <Actions className={styles.notFoundActions}>
+          <WhatsAppButton waKey="general" loc="not_found" variant="secondary">
+            {labels.whatsappUs}
+          </WhatsAppButton>
+          <ButtonAnchor href={site.phone.href} variant="secondary" loc="not_found" icon={<Phone width={20} height={20} />}>
+            {labels.callNumber}
+          </ButtonAnchor>
+        </Actions>
       </div>
     </>
   );

@@ -7,7 +7,8 @@ import { Hero } from "~/components/M07-Hero/Hero";
 import { Faq } from "~/components/M16-Faq/Faq";
 import { QuestionsCard, Steps } from "~/components/M18-PatientEducation/PatientEducation";
 import { CopyBlock, PhotoImage, PhotoSlot } from "~/components/Tbc/Tbc";
-import { Actions, buttonClass } from "~/components/ui/Button";
+import { labels } from "~/content/pages/shared";
+import { Actions, buttonClass, ButtonLink, WhatsAppButton } from "~/components/ui/Button";
 import { Section, Split } from "~/components/ui/Section";
 import styles from "./pages.module.css";
 
@@ -22,13 +23,14 @@ export default function Patients() {
         title={p.hero.title}
         lead={p.hero.lead}
         photo={p.hero.photo}
+        image={p.hero.image}
         actions={
           <Actions>
+            <a href="#find-us" className={buttonClass("primary")}>
+              {p.hero.findLab}
+            </a>
             <a href="#how-it-works" className={buttonClass("secondary")}>
               {p.hero.howItWorks}
-            </a>
-            <a href="#find-us" className={buttonClass("secondary")}>
-              {p.hero.findLab}
             </a>
           </Actions>
         }
@@ -72,6 +74,17 @@ export default function Patients() {
 
       <Section id="faq" tone="sand" title={p.faq.title}>
         <Faq items={patientFaq} />
+      </Section>
+
+      <Section id="visit-us" title={p.closing.title}>
+        <Actions>
+          <WhatsAppButton waKey="general" loc="patients_cta">
+            {labels.whatsappUs}
+          </WhatsAppButton>
+          <ButtonLink to="/contact" variant="secondary">
+            {p.closing.visit}
+          </ButtonLink>
+        </Actions>
       </Section>
     </>
   );

@@ -127,7 +127,32 @@
 }
 
 @media (max-width: 520px) {
+  /* Two columns even on phones, so the footer is not a long single column. The brand spans both. */
   .grid {
-    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4) var(--space-4);
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .address a {
+    font-size: 0.8125rem;
+  }
+
+  .more {
+    display: contents;
+  }
+
+  .spaced {
+    margin-top: 0;
+  }
+}
+
+/* Narrow phones and zoom: the email may break rather than push the column wider. */
+@media (max-width: 360px) {
+  .address a,
+  .list a {
+    overflow-wrap: anywhere;
   }
 }

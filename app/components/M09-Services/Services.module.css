@@ -86,7 +86,17 @@
   font-weight: 500;
 }
 
+.noPhoto {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+}
+
 @media (max-width: 760px) {
+  .noPhoto {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
   .withPhoto {
     grid-template-columns: minmax(0, 1fr);
   }

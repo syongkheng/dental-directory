@@ -7,8 +7,8 @@ import { Team } from "~/components/M19-Team/Team";
 import { hasLabPhotos, LabPhotos } from "~/components/M20-LabPhotos/LabPhotos";
 import { CareersTeaser } from "~/components/M23-Careers/Careers";
 import { CopyBlock } from "~/components/Tbc/Tbc";
-import { Card, CardGrid } from "~/components/ui/Card";
 import { Section } from "~/components/ui/Section";
+import styles from "./pages.module.css";
 
 export default function About() {
   const a = about;
@@ -18,11 +18,11 @@ export default function About() {
       <Hero slim title={a.hero.title} lead={a.hero.lead} photo={a.hero.photo} image={a.hero.image} after={<CopyBlock value={a.hero.more} />} />
 
       <Section id="values" tone="sand" title={a.values.title}>
-        <CardGrid cols={4}>
+        <ul className={styles.values} role="list">
           {a.values.items.map((v) => (
-            <Card as="li" key={v} title={v} />
+            <li key={v}>{v}</li>
           ))}
-        </CardGrid>
+        </ul>
       </Section>
 
       <Section id="team" title={a.team.title}>

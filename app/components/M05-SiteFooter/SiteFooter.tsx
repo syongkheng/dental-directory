@@ -60,9 +60,9 @@ export function SiteFooter() {
           </address>
         </div>
 
-        <div>
+        <div className={styles.more}>
           {social.length > 0 ? (
-            <>
+            <div>
               <h2 className={styles.heading}>{ui.footer.follow}</h2>
               <ul role="list" className={styles.list}>
                 {social.map((s) => (
@@ -74,17 +74,19 @@ export function SiteFooter() {
                   </li>
                 ))}
               </ul>
-            </>
+            </div>
           ) : null}
-          <h2 className={`${styles.heading} ${social.length > 0 ? styles.spaced : ""}`}>{ui.footer.legal}</h2>
-          <ul role="list" className={styles.list}>
-            <li>
-              <Link to="/privacy">{ui.footer.privacy}</Link>
-            </li>
-            <li>
-              <CookieSettingsButton className={styles.linkButton} />
-            </li>
-          </ul>
+          <div>
+            <h2 className={`${styles.heading} ${social.length > 0 ? styles.spaced : ""}`}>{ui.footer.legal}</h2>
+            <ul role="list" className={styles.list}>
+              <li>
+                <Link to="/privacy">{ui.footer.privacy}</Link>
+              </li>
+              <li>
+                <CookieSettingsButton className={styles.linkButton} />
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
       <div className={`container ${styles.fine}`}>

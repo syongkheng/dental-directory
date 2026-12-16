@@ -24,6 +24,8 @@ body {
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: 1.6;
+  /* Very long words (at 400%+ zoom) wrap instead of forcing sideways scrolling. */
+  overflow-wrap: break-word;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
