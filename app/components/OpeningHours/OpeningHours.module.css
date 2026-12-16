@@ -8,3 +8,36 @@
   margin: 0;
   padding: 0;
 }
+
+/* Hours table: one grid so the day and hours columns line up across rows; each value stays on one line. */
+.table {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+
+.row {
+  display: contents;
+}
+
+.row dt,
+.row dd {
+  margin: 0;
+}
+
+.row dd {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .table {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .row dt {
+    font-weight: 600;
+    margin-top: var(--space-2);
+  }
+}

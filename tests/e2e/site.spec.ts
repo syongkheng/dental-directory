@@ -654,7 +654,14 @@ test.describe("UX iteration 1", () => {
     const call = hero.getByRole("link", { name: "Call 6842 3371" });
     await expect(call).toHaveAttribute("href", "tel:+6568423371");
     await expect(call).toHaveAttribute("data-loc", "hero");
-    await expect(hero).toContainText("Monday to Friday: 8:30 am to 5:30 pm · Saturday: 8:30 am to 12:00 pm");
+    await expect(hero.getByText("Monday to Friday")).toBeVisible();
+    await expect(hero.getByText("8:30 am to 5:30 pm")).toBeVisible();
+    await expect(hero.getByText("8:30 am to 12:00 pm")).toBeVisible();
+    // Each time range stays on one line (no "12:00 / pm" split).
+    for (const t of ["8:30 am to 5:30 pm", "8:30 am to 12:00 pm"]) {
+      const box = (await hero.getByText(t).boundingBox())!;
+      expect(box.height, t).toBeLessThan(30);
+    }
     const wa = hero.locator("a[data-wa]");
     const backgrounds = await wa.evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
     expect(backgrounds.filter((b) => b !== "rgba(0, 0, 0, 0)")).toHaveLength(1);

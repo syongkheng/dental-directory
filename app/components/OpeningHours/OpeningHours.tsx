@@ -18,7 +18,20 @@ export function OpeningHours({ className }: { className?: string }) {
   );
 }
 
-/** All the hours on one line, for places with no room for the list. */
+/** Compact hours table for tight spots such as a hero: days on the left, hours on the right, times never split. */
 export function OpeningHoursLine({ className }: { className?: string }) {
-  return <p className={className}>{site.openingHours.rows.map((r) => `${r.days}: ${r.hours}`).join(" · ")}</p>;
+  const { label, rows } = site.openingHours;
+  return (
+    <div className={className}>
+      <p className={styles.label}>{label}</p>
+      <dl className={styles.table}>
+        {rows.map((r) => (
+          <div key={r.days} className={styles.row}>
+            <dt>{r.days}</dt>
+            <dd>{r.hours}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
 }
