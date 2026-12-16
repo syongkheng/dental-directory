@@ -9,9 +9,8 @@ for (const h of hits) {
 // Non-text TBC items that are not tbc() calls:
 const extra = [
   "public/files/pdca-rx-form.pdf (Rx form PDF; download button hidden until it exists)",
-  "Social profile URLs (app/content/site.ts → social; links hidden until set)",
-  "Lab, team and case photos (app/content/pages/about.ts, misc.ts; slots removed until set)",
-  "Logo files and Open Graph image (public/og-default.png is a neutral placeholder)",
+  "Google Business Profile URL (app/content/site.ts → social; link hidden until set)",
+  "Photos for crowns, inlays, veneers, founder, team and case gallery (slots removed until set; lab photos are in app/content/images.ts)",
   "Canonical domain (VITE_SITE_URL; pdcadental.com assumed)",
 ];
 for (const e of extra) console.log(`(other)  TBC: ${e}`);

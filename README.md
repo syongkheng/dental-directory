@@ -105,14 +105,19 @@ Places this build departs from the brief, or fills a gap the brief left open:
 4. **Enquiry form posts to qindom** (`/pdca/enquiry`) instead of a hosted form service (owner's decision). qindom sends the notification to admin@pdcadental.com and the auto-reply, and stores nothing.
 5. **React Router 8.5.** The config and route APIs match the brief (`ssr:false` plus `prerender`, `clientLoader.hydrate`, `HydrateFallback`). The project was set up by hand rather than with `create-react-router`, so the old Vite SPA could be replaced in place.
 6. **Pre-render list.** Flagged pages (Our Work, Careers) are pre-rendered when their flag is on, but are never in the sitemap. `/insights` is always pre-rendered (as an empty shell) and is never in the sitemap. The `*` route is served by `__spa-fallback.html`.
-7. **TBC rendering.** `tbc()` returns a value. `CopyText`/`CopyBlock` render it as a chip in development, and as the fallback or nothing in production (a block with no copy is dropped). Photo slots are development-only placeholders. In production a slot without a real photo is removed, so heroes fall back to a single column and the About "Our lab" section disappears until photos exist.
+7. **TBC rendering.** `tbc()` returns a value. `CopyText`/`CopyBlock` render it as a chip in development, and as the fallback or nothing in production (a block with no copy is dropped). Photo slots without a real photo are development-only placeholders. In production they are removed, so a hero falls back to a single column. Slots with a photo in `app/content/images.ts` show it (see decision 11).
 8. **Rx form.** The download button only appears in production builds when `public/files/pdca-rx-form.pdf` exists at build time (`__RX_FORM_AVAILABLE__`). When it is hidden, the For Dentists "Prescription form" block is dropped.
 9. **Extra WhatsApp buttons** where brief §5.1 names a message but the wireframe shows no button: "WhatsApp for a pickup" (Send a case, `pickup`), "Ask for prices" (Prices on request, `prices`) and "Arrange a student visit" (Students and educators, `students`).
 10. **Client feedback (Dec 2026) overrides the wireframe.** Turnaround times are not shown anywhere on the site (PDCA's request; do not add them back). Pickup and reply times are worded as aims, never as promises. Home shows only the introduction and main services: workflows live on Services and "Why dentists work with us" on For Dentists. All "WhatsApp us" buttons and the floating button use one neutral message, because not everyone who writes is a dentist.
 11. **Palette, logo and favicon.** The brief's suggested earthy tokens were swapped for the PDCA logo palette used on the previous site (owner's request): logo orange `#F06522` on white with warm greys.
     - Because white text on `#F06522` is only 3.2:1, the bright orange is used for the logo, large numerals, rules, icons and chart dots. Buttons and links use a deeper `#C2410C` (5.2:1, AA).
     - The favicon is the previous site's tooth icon.
-    - An orange "P" monogram stands in for the header logo until PDCA supplies logo files. `public/og-default.png` is a branded placeholder.
+    - **Brand kit (Dec 2026).** The owner confirmed: keep the logo-orange palette and Inter (the brand kit's `#CC4331` is not used), show the real wordmark (`public/images/patrick-wordmark.webp`) with the text company name beside it, use the lab photos, and publish the social links and opening hours.
+    - The header and footer show the wordmark with the company name beside it as text (the image has an empty alt). Below 1100 px the name is visually hidden and stays as the link's accessible name. The footer puts the wordmark on a white tile.
+    - Photos are empty-interior lab shots only, converted to 800 and 1200 px WebP in `public/images/` and listed in `app/content/images.ts`. The shade-taking photo is cropped to remove a CCTV dome. The hero image is eager with high priority; every other image is lazy. Slots with no matching photo (crowns, inlays, veneers, founder, team, case gallery) stay development placeholders. The careers photos and blank banners are not used. The careers personal email is not published.
+    - `public/og-default.png` is 1200 x 630: the wordmark and the tagline on white.
+    - Opening hours are structured in `site.ts` (Mon to Fri 8:30 am to 5:30 pm, Sat 8:30 am to 12:00 pm, Sun and public holidays closed). The footer and Find us show them, and the JSON-LD has an `openingHoursSpecification` without the closed days. No turnaround or pickup times (decision 10).
+    - Social links (Instagram, Facebook, LinkedIn, TikTok, Telegram) are text links in the footer. Google Business Profile is still empty, so its link stays hidden.
 12. **Menu button** shows "Close" while the menu is open. Esc or a click outside closes it and returns focus.
 13. **Enquiry validation.** Required: name, message, consent, and at least one of phone or email. Formats are checked when given.
 14. **Env template** is `env.example` rather than `.env.example`: the tooling used for this build was not allowed to write dotfiles beginning with `.env`. Rename it if you prefer.
@@ -124,19 +129,17 @@ Run `npm run tbc` for the current list with files and lines. At the time of writ
 
 | TBC | Production fallback |
 |---|---|
-| Opening hours | hidden (and omitted from JSON-LD) |
 | How dentists send digital files | "WhatsApp us and we'll tell you how to send your files." |
 | Remake and warranty wording | "Ask us about our remake and warranty terms on WhatsApp." |
 | How patients book shade taking | "Your dentist's clinic will arrange the visit with us." |
 | Founder bio, technician bios, About text | hidden |
 | Data Protection Officer | "Contact admin@pdcadental.com." **This must be replaced before launch: PDPA requires a named DPO with public contact details.** |
-| Social profile URLs | links hidden |
+| Google Business Profile URL | link hidden |
 | Offers for students, institutions, groups, partner labs | hidden |
 | Rx form PDF | download hidden |
-| Photos: lab, team, cases | slots removed |
+| Photos: crowns, inlays, veneers, founder, team, cases (lab photos are in) | slots removed |
 | Canonical domain | `VITE_SITE_URL` |
 | Careers: openings, workplace, training | page stays off |
-| Logo files and OG image | placeholders |
 
 ## Project layout
 
@@ -146,12 +149,12 @@ app/
   routes.ts              route config (flagged routes included only when on)
   config/                flags.ts (browser), paths.ts + node-env.ts (Node: pre-render, sitemap)
   routes/                _site.tsx layout + one file per page, insights.tsx
-  components/Mxx-Name/   one folder per wireframe module (M01–M29)
-  content/               all copy and facts (see CONTENT.md)
+  components/Mxx-Name/   one folder per wireframe module (M01–M29); OpeningHours/ is shared by footer and Find us
+  content/               all copy and facts (see CONTENT.md); images.ts lists the photos and logo
   analytics/             contract, mock + qindom adapters, request, format, tests
   lib/                   whatsapp, maps, consent, track, tbc, breakpoints
   styles/                tokens.css, base.css, print.css
-public/                  favicon, og-default.png, files/ (Rx form, TBC), images/
+public/                  favicon, og-default.png, files/ (Rx form, TBC), images/ (logo, lab photos)
 scripts/                 postbuild.ts, tbc-report.ts
 reference/               the wireframe (not shipped)
 tests/e2e/               Playwright

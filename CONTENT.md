@@ -37,7 +37,6 @@ If your text contains a double quotation mark, ask the developer to add it.
 Unknown facts are written like this:
 
 ```ts
-openingHours: tbc("Opening hours"),
 text: tbc("PDCA's remake and warranty wording", "Ask us about our remake and warranty terms on WhatsApp."),
 ```
 
@@ -47,8 +46,10 @@ text: tbc("PDCA's remake and warranty wording", "Ask us about our remake and war
 When PDCA confirms the real text, replace the whole `tbc(…)` with the text in quotation marks, for example:
 
 ```ts
-openingHours: "Monday to Friday, 9 am to 6 pm",
+text: "Ask us about our remake and warranty terms on WhatsApp.",
 ```
+
+Opening hours are already filled in (`openingHours.rows` in `site.ts`). To change them, edit the `days`/`hours` text and the `dayOfWeek`/`opens`/`closes` values that feed Google's structured data (a closed row has neither).
 
 `npm run tbc` lists everything that is still TBC.
 
@@ -56,14 +57,14 @@ openingHours: "Monday to Friday, 9 am to 6 pm",
 
 Use real photos only. Don't use stock photos of people presented as the team, or AI-generated teeth or people.
 
-1. Put the image files in `public/images/`, ideally as `.webp` or `.avif` at about 1600 px wide.
-2. Add them to the right content file with a short description for people who can't see them, plus the width and height. Lab photos go in `about.ts` → `photos.images`, for example:
+1. Put the image files in `public/images/` as `.webp`, at 800 and 1200 px wide (aim for 100 KB or less each).
+2. Add them to `app/content/images.ts` with a short description for people who can't see them and the height of the 1200 px file, for example:
 
 ```ts
-images: [
-  { src: "/images/lab-1.webp", alt: "Technicians at work at the lab benches", width: 1600, height: 1200 },
-],
+labBench: photo("lab-bench", 800, "Technicians at work at the lab benches"),
 ```
+
+3. Use them in the page's content file (`about.ts` → `photos.images`, a page's `hero.image`, and so on). The lab, office and shade-taking photos are already in place; the logo is `public/images/patrick-wordmark.webp`.
 
 Case photos (Our Work) need both the dentist's and the patient's permission.
 
@@ -73,4 +74,4 @@ Save the prescription form as `public/files/pdca-rx-form.pdf`. The "Download Rx 
 
 ## Social media links
 
-In `app/content/site.ts`, fill in each `url: ""`. A profile without a URL is hidden.
+In `app/content/site.ts`, `social` holds the profile links. Instagram, Facebook, LinkedIn, TikTok and Telegram are filled in. A profile without a URL (Google Business Profile for now) is hidden.

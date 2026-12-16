@@ -557,3 +557,69 @@ test.describe("footer Back to top", () => {
     });
   }
 });
+
+test.describe("brand kit", () => {
+  test("header logo is the wordmark beside the company name, one home link on every route", async ({ page }) => {
+    for (const path of ROUTES) {
+      await page.goto(path);
+      const logo = page.locator("header").getByRole("link", { name: "Patrick Dental Ceramic Arts" });
+      await expect(logo, path).toHaveAttribute("href", "/");
+      const img = logo.locator("img");
+      await expect(img, path).toHaveAttribute("alt", "");
+      await expect(img, path).toHaveAttribute("width", "142");
+      await expect(img, path).toHaveAttribute("height", "36");
+      expect((await logo.boundingBox())!.height, path).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  test("footer shows the published social links (new tab, noopener noreferrer) and the opening hours", async ({ page }) => {
+    await page.goto("/");
+    const footer = page.getByRole("contentinfo");
+    for (const name of ["Instagram", "Facebook", "LinkedIn", "TikTok", "Telegram"]) {
+      const link = footer.getByRole("link", { name: new RegExp(`^${name}`) });
+      await expect(link, name).toHaveAttribute("target", "_blank");
+      await expect(link, name).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    await expect(footer.getByRole("link", { name: /^Google/ })).toHaveCount(0);
+    await expect(footer).toContainText("Monday to Friday: 8:30 am to 5:30 pm");
+    await expect(footer).toContainText("Saturday: 8:30 am to 12:00 pm");
+    await expect(footer).toContainText("Sunday and public holidays: Closed");
+    await page.goto("/contact");
+    await expect(page.locator("main")).toContainText("Monday to Friday: 8:30 am to 5:30 pm");
+  });
+
+  test("JSON-LD has a valid openingHoursSpecification without Sunday", async ({ request }) => {
+    const html = await (await request.get("/")).text();
+    const raw = html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)?.[1] ?? "";
+    const ld = JSON.parse(raw);
+    expect(ld["@type"]).toBe("LocalBusiness");
+    expect(ld.openingHoursSpecification).toHaveLength(2);
+    expect(JSON.stringify(ld.openingHoursSpecification)).not.toContain("Sunday");
+    expect(ld.openingHours).toBeUndefined();
+    expect(ld.sameAs).toHaveLength(5);
+  });
+
+  test("content images have width and height; only the hero is eager", async ({ page }) => {
+    for (const path of ["/", "/about", "/patients", "/services", "/contact"]) {
+      await page.goto(path);
+      const imgs = page.locator("main img");
+      const count = await imgs.count();
+      expect(count, path).toBeGreaterThan(0);
+      for (let i = 0; i < count; i++) {
+        const img = imgs.nth(i);
+        await expect(img, path).toHaveAttribute("width", /^\d+$/);
+        await expect(img, path).toHaveAttribute("height", /^\d+$/);
+        expect((await img.getAttribute("alt")) ?? "", path).not.toBe("");
+        const inHero = (await img.locator("xpath=ancestor::*[contains(@class,'hero')]").count()) > 0;
+        if (inHero) await expect(img, path).toHaveAttribute("fetchpriority", "high");
+        else await expect(img, path).toHaveAttribute("loading", "lazy");
+      }
+    }
+  });
+
+  test("og-default.png is 1200 by 630", async ({ request }) => {
+    const buf = await (await request.get("/og-default.png")).body();
+    expect(buf.readUInt32BE(16)).toBe(1200);
+    expect(buf.readUInt32BE(20)).toBe(630);
+  });
+});
