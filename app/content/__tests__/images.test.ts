@@ -14,7 +14,8 @@ describe("images", () => {
     for (const f of files) expect(existsSync(resolve("public", f.slice(1))), f).toBe(true);
   });
 
-  it("has the logo file", () => {
-    expect(existsSync(resolve("public", logo.src.slice(1)))).toBe(true);
+  it("has the logo files", () => {
+    const files = [logo.src, ...logo.srcSet.split(",").map((s) => s.trim().split(" ")[0])];
+    for (const f of files) expect(existsSync(resolve("public", f.slice(1))), f).toBe(true);
   });
 });

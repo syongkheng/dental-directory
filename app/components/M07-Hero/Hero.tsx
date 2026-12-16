@@ -31,7 +31,7 @@ export function Hero({
       className={styles.image}
       src={image.src}
       srcSet={image.srcSet}
-      sizes="(max-width: 760px) 100vw, 45vw"
+      sizes="(max-width: 760px) 100vw, 52vw"
       alt={image.alt}
       width={image.width}
       height={image.height}

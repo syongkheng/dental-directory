@@ -25,5 +25,10 @@ export const images = {
   shadeTaking: photo("shade-taking", 619, "The room where shade taking is done, with daylight from a large window"),
 };
 
-/** The PDCA wordmark (2x file for a 36 px display height). */
-export const logo = { src: "/images/patrick-wordmark.webp", width: 142, height: 36 };
+/** The PDCA wordmark: 280 and 560 px wide files, for display heights of 36 to 44 px. */
+export const logo = {
+  src: "/images/patrick-wordmark.webp",
+  srcSet: "/images/patrick-wordmark.webp 280w, /images/patrick-wordmark-560.webp 560w",
+  width: 141,
+  height: 36,
+};

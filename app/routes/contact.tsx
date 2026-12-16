@@ -30,7 +30,7 @@ export default function Contact() {
         <MapAndDirections title={c.visitOrSend.title} titleId="visit-or-send-title" loc="contact_map" />
       </Section>
 
-      <VisitTheLab id="visit" title={c.arrangeVisit.title} lead={c.arrangeVisit.lead} image={images.labOffice} tone="sand" />
+      <VisitTheLab id="visit" title={c.arrangeVisit.title} lead={c.arrangeVisit.lead} image={images.shadeTaking} tone="sand" />
 
       {flags.enquiryForm ? (
         <Section id="message" title={c.form.title}>

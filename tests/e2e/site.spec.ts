@@ -556,7 +556,7 @@ test.describe("brand kit", () => {
       await expect(logo, path).toHaveAttribute("href", "/");
       const img = logo.locator("img");
       await expect(img, path).toHaveAttribute("alt", "");
-      await expect(img, path).toHaveAttribute("width", "142");
+      await expect(img, path).toHaveAttribute("width", "141");
       await expect(img, path).toHaveAttribute("height", "36");
       expect((await logo.boundingBox())!.height, path).toBeGreaterThanOrEqual(44);
     }
@@ -617,10 +617,11 @@ test.describe("brand kit", () => {
 test.describe("UX iteration 1", () => {
   test("floating WhatsApp hides while the hero button is on screen, shows mid-page, and stays keyboard reachable", async ({ page }) => {
     await dismissConsent(page);
+    await page.setViewportSize({ width: 1280, height: 760 });
     await page.goto("/");
     const float = page.locator('a[data-loc="float"]');
     await expect(float).toHaveCSS("opacity", "0");
-    await page.evaluate(() => window.scrollTo({ top: 700, behavior: "instant" }));
+    await page.evaluate(() => window.scrollTo({ top: 740, behavior: "instant" }));
     await expect(float).toHaveCSS("opacity", "1");
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(float).toHaveCSS("opacity", "0");
@@ -741,5 +742,77 @@ test.describe("UX iteration 2", () => {
     const h = (await page.locator("#veneers h2").boundingBox())!;
     const t = (await page.locator("#veneers p").first().boundingBox())!;
     expect(t.x).toBeGreaterThan(h.x + h.width - 1);
+  });
+});
+
+test.describe("UX iteration 3", () => {
+  test("desktop cookie banner is a slim one-line bar that leaves the trust strip clear", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const banner = page.getByTestId("cookie-banner");
+    await expect(banner).toBeVisible();
+    const box = (await banner.boundingBox())!;
+    expect(box.height).toBeLessThan(80);
+    const strip = (await page.locator("main ul").nth(0).boundingBox())!;
+    const trust = (await page.getByText("Established").first().boundingBox())!;
+    expect(trust.y + trust.height <= box.y || trust.y >= box.y + box.height, JSON.stringify({ strip, trust, box })).toBe(true);
+    const accept = (await page.getByRole("button", { name: "Accept" }).boundingBox())!;
+    const decline = (await page.getByRole("button", { name: "Decline" }).boundingBox())!;
+    expect(Math.abs(accept.width - decline.width)).toBeLessThan(2);
+  });
+
+  test("Home h1 keeps 'high-quality' on one line and its text is unchanged", async ({ page }) => {
+    await dismissConsent(page);
+    for (const width of [390, 1000, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const h1 = page.locator("h1");
+      await expect(h1).toHaveText("Dental restorations made with authentic high-quality materials");
+      const span = h1.locator("span");
+      const lines = await span.evaluate((e) => e.getClientRects().length);
+      expect(lines, `${width}px`).toBe(1);
+    }
+  });
+
+  test("header does not wrap from 390 to 1440px, and the wordmark is 44px tall from 1101px", async ({ page }) => {
+    await dismissConsent(page);
+    for (const width of [390, 820, 1000, 1100, 1101, 1180, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const header = (await page.locator("header").boundingBox())!;
+      expect(header.height, `${width}px`).toBeLessThanOrEqual(73);
+      const img = (await page.locator("header img").boundingBox())!;
+      expect(Math.round(img.height), `${width}px`).toBe(width >= 1101 ? 44 : 36);
+    }
+  });
+
+  test("hero image is about half the width, 4:3, eager", async ({ page }) => {
+    await dismissConsent(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const img = page.locator("main img").first();
+    await expect(img).toHaveAttribute("fetchpriority", "high");
+    const box = (await img.boundingBox())!;
+    expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
+    expect(box.width / 1440).toBeGreaterThan(0.36);
+  });
+
+  test("footer headings are not top-level outline entries: one hidden h2, then h3 labels", async ({ page }) => {
+    await page.goto("/contact");
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByRole("heading", { level: 2 })).toHaveText(["Site footer"]);
+    await expect(footer.getByRole("heading", { level: 3 })).toHaveText(["Pages", "Contact", "Follow", "Legal"]);
+    await expect(page.getByRole("heading", { name: "Contact", exact: true, level: 2 })).toHaveCount(0);
+  });
+
+  test("hero photos differ on adjacent pages", async ({ page }) => {
+    const hero = async (path: string) => {
+      await page.goto(path);
+      return page.locator("main img").first().getAttribute("src");
+    };
+    const order = ["/", "/services", "/dentists", "/patients", "/about", "/contact"];
+    const srcs: (string | null)[] = [];
+    for (const p of order) srcs.push(await hero(p));
+    for (let i = 1; i < order.length; i++) expect(srcs[i], `${order[i - 1]} vs ${order[i]}`).not.toBe(srcs[i - 1]);
   });
 });

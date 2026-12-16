@@ -2,5 +2,16 @@
 import { logo } from "~/content/images";
 
 export function Logo({ className }: { className?: string }) {
-  return <img className={className} src={logo.src} alt="" width={logo.width} height={logo.height} decoding="async" />;
+  return (
+    <img
+      className={className}
+      src={logo.src}
+      srcSet={logo.srcSet}
+      sizes="176px"
+      alt=""
+      width={logo.width}
+      height={logo.height}
+      decoding="async"
+    />
+  );
 }

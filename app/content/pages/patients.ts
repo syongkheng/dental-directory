@@ -9,7 +9,7 @@ export const patients = {
     lead: "When your dentist takes an impression or a scan, a dental lab makes your crown, bridge or veneer. Here is what happens, and what you can ask.",
     howItWorks: "How it works",
     findLab: "Find our lab",
-    image: images.labMilling,
+    image: images.labOffice,
     photo: "from impression to crown",
   },
   steps: {
@@ -35,7 +35,7 @@ export const patients = {
     text: "If your dentist advises it, you can visit us so our technicians match the colour of your teeth in person.",
     booking: tbc("How patients book: through the clinic or by WhatsApp", "Your dentist's clinic will arrange the visit with us."),
     note: "We don't treat patients or take orders directly. Your dentist is always your first contact.",
-    image: images.shadeTaking,
+    image: images.labMilling,
     photo: "shade-taking area",
   },
   findUs: {

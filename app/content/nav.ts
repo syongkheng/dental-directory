@@ -17,6 +17,7 @@ export const ui = {
   whatsappFloat: "WhatsApp",
   whatsappFloatLabel: "Chat with PDCA on WhatsApp",
   footer: {
+    label: "Site footer",
     pages: "Pages",
     contact: "Contact",
     follow: "Follow",

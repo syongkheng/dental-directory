@@ -15,7 +15,7 @@ export const dentists = {
     eyebrow: "For Dentists",
     title: "Working with PDCA",
     lead: "For dentists, specialists, institutions and clinic groups.",
-    image: images.labOpen,
+    image: images.labMilling,
     call: `Call ${site.phone.display}`,
     photo: "case box with prescription form",
   },

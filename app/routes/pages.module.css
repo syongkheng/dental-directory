@@ -122,3 +122,13 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+.noBreak {
+  white-space: nowrap;
+}
+
+@media (max-width: 300px) {
+  .noBreak {
+    white-space: normal;
+  }
+}

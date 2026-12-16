@@ -24,6 +24,7 @@ export function SiteFooter() {
   return (
     <footer className={`${styles.footer} no-print`}>
       <div className={`container ${styles.grid}`}>
+        <h2 className="visually-hidden">{ui.footer.label}</h2>
         <div className={styles.brand}>
           <Link to="/" className={styles.logo}>
             <Logo className={styles.mark} />
@@ -33,7 +34,7 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label={ui.footer.pages}>
-          <h2 className={styles.heading}>{ui.footer.pages}</h2>
+          <h3 className={styles.heading}>{ui.footer.pages}</h3>
           <ul role="list" className={styles.list}>
             {mainNav.map((item) => (
               <li key={item.to}>
@@ -44,7 +45,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className={styles.heading}>{ui.footer.contact}</h2>
+          <h3 className={styles.heading}>{ui.footer.contact}</h3>
           <address className={styles.address}>
             <p>{site.address.full}</p>
             <p>
@@ -63,7 +64,7 @@ export function SiteFooter() {
         <div className={styles.more}>
           {social.length > 0 ? (
             <div>
-              <h2 className={styles.heading}>{ui.footer.follow}</h2>
+              <h3 className={styles.heading}>{ui.footer.follow}</h3>
               <ul role="list" className={styles.list}>
                 {social.map((s) => (
                   <li key={s.name}>
@@ -77,7 +78,7 @@ export function SiteFooter() {
             </div>
           ) : null}
           <div>
-            <h2 className={`${styles.heading} ${social.length > 0 ? styles.spaced : ""}`}>{ui.footer.legal}</h2>
+            <h3 className={`${styles.heading} ${social.length > 0 ? styles.spaced : ""}`}>{ui.footer.legal}</h3>
             <ul role="list" className={styles.list}>
               <li>
                 <Link to="/privacy">{ui.footer.privacy}</Link>

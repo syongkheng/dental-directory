@@ -11,13 +11,25 @@ import { Actions, ButtonLink, WhatsAppButton } from "~/components/ui/Button";
 import { Section } from "~/components/ui/Section";
 import styles from "./pages.module.css";
 
+/** The wording is unchanged; `phrase` just never breaks across lines (so "high-" and "quality" stay together). */
+function withNoBreak(text: string, phrase: string) {
+  const [before, after] = text.split(phrase);
+  return (
+    <>
+      {before}
+      <span className={styles.noBreak}>{phrase}</span>
+      {after}
+    </>
+  );
+}
+
 export default function Home() {
   const h = home;
   return (
     <>
       <Seo page={seo.home} path="/" />
       <Hero
-        title={h.hero.title}
+        title={withNoBreak(h.hero.title, "high-quality")}
         lead={h.hero.lead}
         photo={h.hero.photo}
         image={h.hero.image}
