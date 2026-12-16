@@ -27,7 +27,7 @@ export function MapAndDirections({ title, titleId, loc }: { title: string; title
         </address>
         <OpeningHours className={styles.hours} />
         <div className={styles.links} role="group" aria-label={mapCopy.directionsLabel}>
-          <ButtonAnchor href={mapLinks.google} variant="secondary" app="google" loc={loc} newTab>
+          <ButtonAnchor href={mapLinks.google} variant="primary" app="google" loc={loc} newTab>
             {mapCopy.google}
           </ButtonAnchor>
           <ButtonAnchor href={mapLinks.apple} variant="secondary" app="apple" loc={loc} newTab>

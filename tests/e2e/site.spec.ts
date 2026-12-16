@@ -446,17 +446,13 @@ test.describe("footer Back to top", () => {
   });
 
   for (const width of [360, 1440]) {
-    test(`AC-5: does not overlap the WhatsApp button at ${width}px`, async ({ page }) => {
+    test(`AC-5: the floating WhatsApp button steps aside at the footer, so it cannot cover the link at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       for (const path of [...ROUTES, "/no-such-page"]) {
         await openAtBottom(page, path);
         await expect(page.getByTestId("cookie-banner")).toBeHidden();
-        const float = page.locator('a[data-loc="float"]');
-        await expect(float, path).toBeVisible();
-        const a = (await backToTop(page).boundingBox())!;
-        const b = (await float.boundingBox())!;
-        const overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-        expect(overlap, `${path}: link ${JSON.stringify(a)}, button ${JSON.stringify(b)}`).toBe(false);
+        await expect(page.locator('a[data-loc="float"]'), path).toHaveCSS("opacity", "0");
+        await backToTop(page).click({ trial: true });
       }
     });
   }
@@ -543,15 +539,9 @@ test.describe("footer Back to top", () => {
         .toBeLessThan(1);
       const float = page.locator('a[data-loc="float"]');
       await expect(backToTop(page)).toBeInViewport();
-      await expect(float).toBeInViewport();
-      // The button slides down once the banner closes; measure it where it comes to rest.
-      await expect(float).toHaveCSS("bottom", "16px");
-      const a = (await backToTop(page).boundingBox())!;
-      const b = (await float.boundingBox())!;
-      const overlap = a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-      console.log(`AC-5 ${width}px link=${JSON.stringify(a)} whatsapp=${JSON.stringify(b)} overlap=${overlap}`);
+      // At the footer the floating button has stepped aside.
+      await expect(float).toHaveCSS("opacity", "0");
       await page.screenshot({ path: shot(`AC-5-no-overlap-${width}`) });
-      expect(overlap).toBe(false);
       // Nothing covers the link: it can actually be clicked.
       await backToTop(page).click({ trial: true });
     });
@@ -621,5 +611,63 @@ test.describe("brand kit", () => {
     const buf = await (await request.get("/og-default.png")).body();
     expect(buf.readUInt32BE(16)).toBe(1200);
     expect(buf.readUInt32BE(20)).toBe(630);
+  });
+});
+
+test.describe("UX iteration 1", () => {
+  test("floating WhatsApp hides while the hero button is on screen, shows mid-page, and stays keyboard reachable", async ({ page }) => {
+    await dismissConsent(page);
+    await page.goto("/");
+    const float = page.locator('a[data-loc="float"]');
+    await expect(float).toHaveCSS("opacity", "0");
+    await page.evaluate(() => window.scrollTo({ top: 700, behavior: "instant" }));
+    await expect(float).toHaveCSS("opacity", "1");
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(float).toHaveCSS("opacity", "0");
+    await float.focus();
+    await expect(float).toHaveCSS("opacity", "1");
+    await expect(float).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  test("cookie banner is slim on a phone, keeps equal buttons, and pads the footer while open", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.goto("/");
+    const banner = page.getByTestId("cookie-banner");
+    await expect(banner).toBeVisible();
+    expect((await banner.boundingBox())!.height).toBeLessThan(150);
+    const accept = (await page.getByRole("button", { name: "Accept" }).boundingBox())!;
+    const decline = (await page.getByRole("button", { name: "Decline" }).boundingBox())!;
+    expect(Math.abs(accept.width - decline.width)).toBeLessThan(2);
+    // The hero WhatsApp button is clear of the banner on first paint.
+    const cta = (await page.locator('main a[data-loc="hero"][data-wa]').boundingBox())!;
+    expect(cta.y + cta.height).toBeLessThan((await banner.boundingBox())!.y);
+    await expect(page.locator("footer")).toHaveCSS("padding-bottom", /^(?!32px$)\d+(\.\d+)?px$/);
+    await page.getByRole("button", { name: "Decline" }).click();
+    await expect(page.locator("footer")).toHaveCSS("padding-bottom", "32px");
+  });
+
+  test("/dentists hero has a lab photo, a Call link, the hours, and only one filled WhatsApp button above the FAQ", async ({ page }) => {
+    await dismissConsent(page);
+    await page.goto("/dentists");
+    const hero = page.locator("main").first();
+    await expect(hero.locator("img").first()).toHaveAttribute("fetchpriority", "high");
+    const call = hero.getByRole("link", { name: "Call 6842 3371" });
+    await expect(call).toHaveAttribute("href", "tel:+6568423371");
+    await expect(call).toHaveAttribute("data-loc", "hero");
+    await expect(hero).toContainText("Monday to Friday: 8:30 am to 5:30 pm · Saturday: 8:30 am to 12:00 pm");
+    const wa = hero.locator("a[data-wa]");
+    const backgrounds = await wa.evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
+    expect(backgrounds.filter((b) => b !== "rgba(0, 0, 0, 0)")).toHaveLength(1);
+  });
+
+  test("/contact has Send a case and Visit us blocks, WhatsApp first, with a click-to-load map", async ({ page }) => {
+    await dismissConsent(page);
+    await page.goto("/contact");
+    const main = page.locator("main");
+    const h2s = await main.locator("h2").allTextContents();
+    expect(h2s.slice(0, 2)).toEqual(["Send a case", "Visit us"]);
+    await expect(main.locator("section").first().locator("a").first()).toHaveAttribute("data-wa", "general");
+    await expect(main.getByRole("link", { name: "Google Maps" })).toBeVisible();
+    await expect(main.locator("iframe")).toHaveCount(0);
   });
 });

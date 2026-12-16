@@ -121,6 +121,7 @@ Places this build departs from the brief, or fills a gap the brief left open:
 12. **Menu button** shows "Close" while the menu is open. Esc or a click outside closes it and returns focus.
 13. **Enquiry validation.** Required: name, message, consent, and at least one of phone or email. Formats are checked when given.
 14. **Env template** is `env.example` rather than `.env.example`: the tooling used for this build was not allowed to write dotfiles beginning with `.env`. Rename it if you prefer.
+16. **UX iteration 1 (Dec 2026).** Cookie banner is a slim full-width bar on phones (Accept and Decline stay equal) and pads the footer through `--banner-h` while it is open. The floating WhatsApp button fades out (still focusable, and shown on focus) while the page's own hero WhatsApp button or the footer is on screen, using an IntersectionObserver in `M02`. The For Dentists hero has a lab photo, a "Call 6842 3371" link and the hours on one line; only the hero WhatsApp button is filled there, and the card and visit WhatsApp buttons are outlined (same messages). Contact has two headed blocks, "Send a case" (WhatsApp first) and "Visit us" (full-width directions buttons on phones, Google Maps filled), and the map still loads on click.
 15. **JS budget.** Public pages ship about 123 KB of gzipped JS (measured on Home, Dec 2026) (React plus React Router are about 100 KB of that). This is at the edge of the "aim ≤ 120 KB" target. The insights and analytics code is a separate chunk that never loads on public pages.
 
 ## Live TBC list

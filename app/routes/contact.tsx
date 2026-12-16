@@ -20,7 +20,7 @@ export default function Contact() {
         <p className="lead">{c.lead}</p>
       </div>
       <section className="container" aria-labelledby="ways-title">
-        <h2 id="ways-title" className="visually-hidden">
+        <h2 id="ways-title" className={styles.blockTitle}>
           {c.cardsTitle}
         </h2>
         <ContactCards />

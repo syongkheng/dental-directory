@@ -17,3 +17,8 @@ export function OpeningHours({ className }: { className?: string }) {
     </div>
   );
 }
+
+/** All the hours on one line, for places with no room for the list. */
+export function OpeningHoursLine({ className }: { className?: string }) {
+  return <p className={className}>{site.openingHours.rows.map((r) => `${r.days}: ${r.hours}`).join(" · ")}</p>;
+}

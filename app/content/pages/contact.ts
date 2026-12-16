@@ -2,14 +2,14 @@
 export const contact = {
   title: "Contact us",
   lead: "WhatsApp is the quickest way to reach us.",
-  cardsTitle: "Ways to reach us",
+  cardsTitle: "Send a case",
   cards: {
     whatsapp: "WhatsApp",
     call: "Call",
     email: "Email",
   },
   visitOrSend: {
-    title: "Visit or send a case",
+    title: "Visit us",
   },
   arrangeVisit: {
     title: "Arrange a visit",

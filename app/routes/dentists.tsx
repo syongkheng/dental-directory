@@ -1,6 +1,7 @@
 import { dentistFaq } from "~/content/faq";
 import { dentists } from "~/content/pages/dentists";
 import { labels } from "~/content/pages/shared";
+import { site } from "~/content/site";
 import { seo } from "~/content/seo";
 import { Seo } from "~/components/M29-Seo/Seo";
 import { Hero } from "~/components/M07-Hero/Hero";
@@ -9,7 +10,9 @@ import { SendACase } from "~/components/M13-SendACase/SendACase";
 import { RxDownloadButton, rxFormAvailable } from "~/components/M14-RxDownload/RxDownload";
 import { Terms } from "~/components/M15-Terms/Terms";
 import { Faq } from "~/components/M16-Faq/Faq";
-import { Actions, WhatsAppButton } from "~/components/ui/Button";
+import { OpeningHoursLine } from "~/components/OpeningHours/OpeningHours";
+import { Phone } from "~/components/icons";
+import { Actions, ButtonAnchor, WhatsAppButton } from "~/components/ui/Button";
 import { CopyCards } from "~/components/ui/Card";
 import { Section } from "~/components/ui/Section";
 import styles from "./pages.module.css";
@@ -29,14 +32,19 @@ export default function Dentists() {
         title={d.hero.title}
         lead={d.hero.lead}
         photo={d.hero.photo}
+        image={d.hero.image}
         actions={
           <Actions>
             <WhatsAppButton waKey="general" loc="hero">
               {labels.whatsappUs}
             </WhatsAppButton>
+            <ButtonAnchor href={site.phone.href} variant="secondary" loc="hero" icon={<Phone width={20} height={20} />}>
+              {d.hero.call}
+            </ButtonAnchor>
             <RxDownloadButton loc="hero" />
           </Actions>
         }
+        after={<OpeningHoursLine className={styles.hoursLine} />}
       />
 
       <Section id="why-dentists" title={d.reasons.title}>
@@ -63,7 +71,7 @@ export default function Dentists() {
       <Section id="in-person" tone={bandB} title={d.inPerson.title}>
         <CopyCards cards={d.inPerson.cards} loc="in_person" />
         <Actions>
-          <WhatsAppButton waKey="visit" loc="visit">
+          <WhatsAppButton waKey="visit" loc="visit" variant="secondary">
             {labels.whatsappVisit}
           </WhatsAppButton>
         </Actions>

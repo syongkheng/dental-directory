@@ -21,9 +21,17 @@ export function CookieBanner() {
       setBannerHeight(0);
       return;
     }
-    const ro = new ResizeObserver(() => setBannerHeight(el.offsetHeight));
+    // --banner-h pads the footer while the banner is up, so nothing is trapped under it.
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => {
+      setBannerHeight(el.offsetHeight);
+      root.style.setProperty("--banner-h", `${el.offsetHeight}px`);
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--banner-h");
+    };
   }, [bannerOpen, setBannerHeight]);
 
   if (!bannerOpen) return null;

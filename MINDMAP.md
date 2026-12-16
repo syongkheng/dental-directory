@@ -78,6 +78,7 @@ PDCA website (static, pre-rendered, no server)
 
 - **Consent → tracking:** CookieBanner → `writeConsent()` → ConsentProvider → `setTrackingConsent()` → `_site.tsx` sends `page_view` and link-click events via `track()` → qindom `/analytics/collect`. Decline clears the visitor and session IDs.
 - **TBC handling:** unknown facts are `tbc()` values in `app/content`. Dev shows chips; prod shows the fallback or drops the block. Photo slots without a real photo and the Rx download are removed in prod until the real files exist. Real photos and the logo are listed in `app/content/images.ts` (files in `public/images`); opening hours are structured in `site.ts` and rendered by `components/OpeningHours`.
+- **Floating WhatsApp:** `M02` hides itself (opacity 0, still focusable) while the hero WhatsApp button or the footer is in view; the cookie banner sets `--banner-h` so the footer gets bottom padding while it is open.
 - **Insights:** `/insights?period=…&key=…` → clientLoader: `resolvePeriod` → `buildRequest` → `getAdapter().runReport()` → `InsightsDashboard` (+ `VisitorsChart`). "Download PDF" = `window.print()`.
 - **Feature flags:** Our Work, Careers and Testimonials are off by default. Flagged routes are added in `routes.ts` and pre-rendered, but never put in the sitemap.
 

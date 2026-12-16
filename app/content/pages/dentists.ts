@@ -1,4 +1,6 @@
 // For Dentists page copy.
+import { images } from "../images";
+import { site } from "../site";
 import { tbc, type Copy } from "~/lib/tbc";
 import type { WhatsAppKey } from "~/lib/whatsapp";
 
@@ -13,6 +15,8 @@ export const dentists = {
     eyebrow: "For Dentists",
     title: "Working with PDCA",
     lead: "For dentists, specialists, institutions and clinic groups.",
+    image: images.labOpen,
+    call: `Call ${site.phone.display}`,
     photo: "case box with prescription form",
   },
   reasons: {

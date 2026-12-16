@@ -1,7 +1,7 @@
 .footer {
   background: var(--ink);
   color: #e9e2d8;
-  padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+  padding-block: clamp(3rem, 6vw, 4.5rem) calc(2rem + var(--banner-h, 0px));
   font-size: var(--text-sm);
 }
 

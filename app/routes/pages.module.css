@@ -78,3 +78,13 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+.hoursLine {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.blockTitle {
+  margin-bottom: 1.5rem;
+}
