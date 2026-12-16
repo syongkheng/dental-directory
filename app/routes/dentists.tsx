@@ -55,7 +55,7 @@ export default function Dentists() {
       </Section>
 
       {showRx ? (
-        <Section id="rx" title={d.rx.title}>
+        <Section id="rx" compact title={d.rx.title}>
           <p className={styles.muted}>{d.rx.text}</p>
           <Actions>
             <RxDownloadButton loc="rx_section" variant="primary" />

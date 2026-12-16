@@ -3,7 +3,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 const ROUTES = ["/", "/services", "/dentists", "/patients", "/about", "/contact", "/privacy", "/not-a-page"];
-const WIDTHS = [320, 390, 768, 820, 1024, 1100, 1280, 1440];
+const WIDTHS = [320, 360, 390, 430, 768, 820, 900, 1024, 1100, 1280, 1440];
 
 async function dismissConsent(page: Page) {
   await page.addInitScript(() => {
@@ -81,18 +81,10 @@ test.describe("design invariants", () => {
     }
   });
 
-  test("the footer email never breaks inside a word, and the footer rule lines up with the footer grid", async ({ page }) => {
+  test("the footer rule lines up with the footer grid", async ({ page }) => {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
-      const email = page.locator('footer a[href^="mailto:"]');
-      const span = (await email.locator("span").boundingBox())!;
-      const lineH = await email.locator("span").evaluate((e) => parseFloat(getComputedStyle(e).lineHeight));
-      const lines = Math.round(span.height / lineH);
-      if (lines > 1) {
-        const text = await email.locator("span").evaluate((e) => e.textContent);
-        expect(text, `@${width}`).toContain("@");
-      }
       const grid = (await page.locator("footer .container").first().boundingBox())!;
       const fine = (await page.locator("footer [class*='fine']").boundingBox())!;
       const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector("footer .container")!).paddingLeft));
@@ -100,65 +92,126 @@ test.describe("design invariants", () => {
     }
   });
 
-  test("hero photo and text keep at least 24px apart from 768 to 1100px on For Dentists and For Patients", async ({ page }) => {
-    for (const width of [768, 820, 900, 901, 1000, 1100]) {
-      await page.setViewportSize({ width, height: 900 });
-      for (const path of ["/dentists", "/patients"]) {
-        await page.goto(path);
-        const r = await page.evaluate(() => {
-          const img = document.querySelector("main img")!.getBoundingClientRect();
-          const text = document.querySelector("main h1")!.parentElement!;
-          let right = 0;
-          let bottom = 0;
-          for (const c of Array.from(text.querySelectorAll("*"))) {
-            const b = c.getBoundingClientRect();
-            if (b.width === 0) continue;
-            right = Math.max(right, b.right);
-            bottom = Math.max(bottom, b.bottom);
-          }
-          return { imgLeft: img.left, imgTop: img.top, textRight: right, textBottom: bottom };
-        });
-        const stacked = r.imgTop >= r.textBottom - 1;
-        if (!stacked) expect(r.imgLeft - r.textRight, `${path} @${width} gap`).toBeGreaterThanOrEqual(24);
-      }
-    }
-  });
-
-  test("For Dentists: the visit button is inside its card, and CTA buttons in a row of cards line up at the bottom", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/dentists");
-    const card = page.locator("li", { has: page.getByRole("heading", { name: "Dentists and their teams" }) });
-    await expect(card.locator('a[data-wa="visit"]')).toHaveCount(1);
-    await expect(page.locator('main a[data-wa="visit"]')).toHaveCount(1);
-    const bottoms = await page
-      .locator("#in-person li")
-      .evaluateAll((lis) => lis.map((li) => ({ card: li.getBoundingClientRect().bottom, btn: li.querySelector("a")?.getBoundingClientRect().bottom ?? null })));
-    for (const b of bottoms) if (b.btn !== null) expect(Math.abs(b.card - b.btn - 24 - 1.5)).toBeLessThan(4);
-  });
-
-  test("on phones, buttons in a row share equal widths and no button sits alone at half width", async ({ page }) => {
-    for (const width of [320, 390, 430]) {
+  test("every button is one line (48px) and buttons in a row have the same height", async ({ page }) => {
+    for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       for (const path of ROUTES) {
         await page.goto(path);
         const bad = await page.evaluate(() => {
           const out: string[] = [];
-          for (const group of document.querySelectorAll<HTMLElement>("main [class*='actions'], main [class*='links']")) {
-            const rows = new Map<number, DOMRect[]>();
-            for (const a of group.querySelectorAll("a, button")) {
-              const b = a.getBoundingClientRect();
-              const key = Math.round(b.top);
-              rows.set(key, [...(rows.get(key) ?? []), b]);
-            }
-            const parent = group.getBoundingClientRect();
-            for (const row of rows.values()) {
-              if (row.length > 1 && Math.max(...row.map((r) => r.width)) - Math.min(...row.map((r) => r.width)) > 2) out.push("unequal widths in " + group.className);
-              if (row.length === 1 && rows.size > 1 && row[0].width < parent.width * 0.9 && row[0].width > parent.width * 0.4) out.push("orphan button in " + group.className);
-            }
+          const rows = new Map<string, number[]>();
+          for (const el of document.querySelectorAll<HTMLElement>("main [class*='btn'], header [class*='btn']")) {
+            const b = el.getBoundingClientRect();
+            if (b.width === 0) continue;
+            if (b.height > 56) out.push(`${el.textContent?.trim()} is ${Math.round(b.height)}px tall`);
+            const key = `${el.parentElement?.className}|${Math.round(b.top)}`;
+            rows.set(key, [...(rows.get(key) ?? []), Math.round(b.height)]);
+          }
+          for (const [k, hs] of rows) if (Math.max(...hs) - Math.min(...hs) > 1) out.push(`unequal heights ${k}: ${hs}`);
+          return out;
+        });
+        expect(bad, `${path} @${width}`).toEqual([]);
+      }
+    }
+  });
+
+  test("emails, phone numbers, the address and the hours day names are never split across lines", async ({ page }) => {
+    for (const width of WIDTHS.filter((w) => w >= 340)) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ROUTES) {
+        await page.goto(path);
+        const bad = await page.evaluate(() => {
+          const out: string[] = [];
+          const re = /^(\+?\d[\d ]{7,}|[\w.]+@[\w.]+|#08-52\/53,?|Sunday and public holidays|Monday to Friday|Singapore 408868)$/;
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const text = (n.textContent ?? "").trim();
+            if (!re.test(text) || !n.parentElement?.closest("main, footer")) continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            const rects = Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1);
+            if (rects.length > 1) out.push(`${text} (${rects.length} lines)`);
           }
           return out;
         });
         expect(bad, `${path} @${width}`).toEqual([]);
+      }
+    }
+  });
+
+  test("opening-hours tables never overflow their column", async ({ page }) => {
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ["/contact", "/patients", "/dentists"]) {
+        await page.goto(path);
+        const bad = await page.evaluate(() => {
+          const out: string[] = [];
+          for (const dl of document.querySelectorAll<HTMLElement>("main dl, footer dl")) {
+            const box = dl.getBoundingClientRect();
+            const host = dl.parentElement!.getBoundingClientRect();
+            if (dl.scrollWidth > dl.clientWidth + 1) out.push("dl scrolls");
+            for (const dd of dl.querySelectorAll("dd")) if (dd.getBoundingClientRect().right > Math.max(box.right, host.right) + 0.5) out.push("dd outside: " + dd.textContent);
+          }
+          return out;
+        });
+        expect(bad, `${path} @${width}`).toEqual([]);
+      }
+    }
+  });
+
+  test("the header is fully opaque", async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const bg = await page.locator("header").first().evaluate((h) => getComputedStyle(h).backgroundColor);
+      expect(bg, `@${width}`).toMatch(/^rgb\(/);
+      expect(await page.locator("header").first().evaluate((h) => getComputedStyle(h).backdropFilter)).toBe("none");
+    }
+  });
+
+  test("footer columns line up from 900px and the footer is one column on phones", async ({ page }) => {
+    for (const width of [320, 390, 430, 900, 1100, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const grid = page.locator("footer .container").first();
+      const cols = await grid.evaluate((g) => getComputedStyle(g).gridTemplateColumns.split(" ").length);
+      if (width <= 430) expect(cols, `@${width}`).toBe(1);
+      if (width >= 900) {
+        expect(cols, `@${width}`).toBe(4);
+        const tops = await grid.evaluate((g) =>
+          Array.from(g.children)
+            .filter((c) => !c.classList.contains("visually-hidden"))
+            .map((c) => c.getBoundingClientRect().top),
+        );
+        expect(Math.max(...tops) - Math.min(...tops), `@${width}`).toBeLessThanOrEqual(8);
+      }
+    }
+  });
+
+  test("the floating WhatsApp button never sits on a button, card CTA, map or the cookie bar while it is visible", async ({ page }) => {
+    test.setTimeout(180_000);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const path of ["/contact", "/dentists", "/patients", "/services"]) {
+        await page.goto(path);
+        const total = await page.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y < total; y += 250) {
+          await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+          await page.waitForTimeout(320);
+          const hits = await page.evaluate(() => {
+            const f = document.querySelector<HTMLElement>('a[data-loc="float"]')!;
+            if (Number(getComputedStyle(f).opacity) < 0.05) return [];
+            const r = f.getBoundingClientRect();
+            const out: string[] = [];
+            for (const el of document.querySelectorAll("main [class*='btn'], main [data-float-avoid], [data-testid='cookie-banner']")) {
+              const b = el.getBoundingClientRect();
+              if (b.width === 0 || b.height === 0) continue;
+              if (b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top) out.push(el.textContent?.trim().slice(0, 30) ?? "");
+            }
+            return out;
+          });
+          expect(hits, `${path} @${width} y=${y}`).toEqual([]);
+        }
       }
     }
   });

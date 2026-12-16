@@ -49,7 +49,7 @@ export default function Home() {
         }
       />
 
-      <Section id="our-services" title={h.services.title} lead={h.services.lead}>
+      <Section id="our-services" title={h.services.title} lead={withNoBreak(h.services.lead, "tooth-supported")}>
         <ServicesSummary cards={h.services.cards} />
       </Section>
 

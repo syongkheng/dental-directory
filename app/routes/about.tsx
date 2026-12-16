@@ -18,7 +18,7 @@ export default function About() {
       <Seo page={seo.about} path="/about" />
       <Hero slim title={a.hero.title} lead={a.hero.lead} photo={a.hero.photo} image={a.hero.image} after={<CopyBlock value={a.hero.more} />} />
 
-      <Section id="values" tone="sand" title={a.values.title}>
+      <Section id="values" tone="sand" compact title={a.values.title}>
         <ul className={styles.values} role="list">
           {a.values.items.map((v) => (
             <li key={v}>{v}</li>
@@ -26,7 +26,7 @@ export default function About() {
         </ul>
       </Section>
 
-      <Section id="team" title={a.team.title}>
+      <Section id="team" compact title={a.team.title}>
         <Team />
       </Section>
 

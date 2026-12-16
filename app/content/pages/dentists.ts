@@ -8,7 +8,7 @@ import type { WhatsAppKey } from "~/lib/whatsapp";
 export interface CardCopy {
   title: string;
   text: Copy[];
-  whatsapp?: { key: WhatsAppKey; label: string };
+  whatsapp?: { key: WhatsAppKey; label: string; ariaLabel?: string };
 }
 
 export const dentists = {
@@ -80,7 +80,7 @@ export const dentists = {
       {
         title: "Dentists and their teams",
         text: ["Visit the lab to work on a case together, or to see how we fabricate."],
-        whatsapp: { key: "visit", label: labels.whatsappVisit },
+        whatsapp: { key: "visit", label: "Arrange a visit", ariaLabel: labels.whatsappVisit },
       },
       {
         title: "Students and educators",

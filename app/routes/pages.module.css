@@ -9,7 +9,7 @@
 }
 
 .pageHead {
-  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
 }
 
 .pageHead h1 {
@@ -44,17 +44,16 @@
   display: flex;
 }
 
-/* Phones: the chips share two equal columns instead of ragged rows. */
+/* Phones: one column of chips, each label on one line. */
 @media (max-width: 520px) {
   .innav {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .innav a {
     width: 100%;
-    justify-content: center;
-    text-align: center;
+    white-space: nowrap;
   }
 }
 
@@ -104,26 +103,18 @@
 .notFound ul {
   list-style: none;
   padding: 0;
-  margin: var(--space-6) 0 0;
+  margin: var(--space-5) 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-1) var(--space-5);
 }
 
-/* Phones: the page links share two equal columns. */
-@media (max-width: 520px) {
-  .notFound ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .notFound ul a {
-    width: 100%;
-  }
-
-  .notFound ul > li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
+/* Page links are plain text links, lighter than the one filled action. */
+.notFound ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
 }
 
 .hoursLine {

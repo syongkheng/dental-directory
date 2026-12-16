@@ -42,7 +42,7 @@ export default function Services() {
         <Workflows items={workflowsCopy.items} />
       </Section>
 
-      <Section id="discuss" tone="sand" title={s.cta.title}>
+      <Section id="discuss" tone="sand" compact title={s.cta.title}>
         <Actions>
           <WhatsAppButton waKey="general" loc="cta">
             {labels.whatsappUs}

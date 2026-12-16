@@ -5,7 +5,7 @@ import { Seo } from "~/components/M29-Seo/Seo";
 import { labels } from "~/content/pages/shared";
 import { site } from "~/content/site";
 import { Phone } from "~/components/icons";
-import { Actions, ButtonAnchor, buttonClass, WhatsAppButton } from "~/components/ui/Button";
+import { Actions, ButtonAnchor, WhatsAppButton } from "~/components/ui/Button";
 import styles from "./pages.module.css";
 
 export default function NotFound() {
@@ -18,7 +18,7 @@ export default function NotFound() {
         <ul role="list">
           {notFound.links.map((l) => (
             <li key={l.to}>
-              <Link to={l.to} className={buttonClass("secondary")}>
+              <Link to={l.to}>
                 {l.label}
               </Link>
             </li>
