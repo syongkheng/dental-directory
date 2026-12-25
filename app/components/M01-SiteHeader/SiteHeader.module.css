@@ -126,6 +126,13 @@
     z-index: 55;
   }
 
+  /* So it needs no scroll room for the bar either. On a short screen the two scroll paddings can leave none, and
+     bringing a menu link into view then scrolls the page behind the menu. :focus-within, so the room is back the
+     moment focus leaves the header, before the browser scrolls to what it lands on. */
+  :global(html):has(.menuOpen:focus-within) {
+    scroll-padding-bottom: 0;
+  }
+
   .end {
     margin-left: auto;
   }

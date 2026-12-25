@@ -10,6 +10,7 @@ import styles from "./SiteHeader.module.css";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
@@ -21,7 +22,8 @@ export function SiteHeader() {
     setOpen(false);
   }
 
-  // Esc closes the menu and returns focus to the Menu button; clicks outside close it.
+  // Esc closes the menu and returns focus to the Menu button; clicks outside close it. So does focus leaving the header
+  // (Tab past the menu, or Shift+Tab round to the cookie bar), which would otherwise be hidden behind the menu.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -34,16 +36,21 @@ export function SiteHeader() {
       const t = e.target as Node;
       if (!navRef.current?.contains(t) && !buttonRef.current?.contains(t)) setOpen(false);
     };
+    const onFocus = (e: FocusEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
+    document.addEventListener("focusin", onFocus);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
+      document.removeEventListener("focusin", onFocus);
     };
   }, [open]);
 
   return (
-    <header className={[styles.header, open ? styles.menuOpen : ""].join(" ")}>
+    <header ref={headerRef} className={[styles.header, open ? styles.menuOpen : ""].join(" ")}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.logo}>
           <Logo className={styles.mark} />

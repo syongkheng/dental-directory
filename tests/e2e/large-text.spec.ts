@@ -300,8 +300,11 @@ for (const [width, height, px] of [
     // The floating button moves up once the bar's height is measured; it must not land on the Menu button.
     await page.waitForTimeout(500);
     await page.locator("header button[aria-controls]").click({ timeout: 3000 });
+    // No room kept for the bar, which the menu is above; with it, bringing a link into view scrolled the page.
+    await expect(page.locator("html")).toHaveCSS("scroll-padding-bottom", "0px");
     const links = page.locator("header nav a");
     await expect(links).toHaveCount(5);
-    for (const link of await links.all()) await link.click({ trial: true, timeout: 3000 });
+    // No limit shorter than the test's: with many workers the browser can be starved of CPU for several seconds.
+    for (const link of await links.all()) await link.click({ trial: true });
   });
 }

@@ -91,6 +91,40 @@ test.describe("header menu", () => {
     await expect(nav.getByRole("link", { name: "Services" })).toBeHidden();
   });
 
+  test("closes when focus leaves the header, so nothing is focused behind it or behind the cookie bar", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto("/");
+    await expect(page.getByTestId("cookie-banner")).toBeVisible();
+    await expect(page.locator("footer")).not.toHaveCSS("padding-bottom", "32px");
+    const btn = page.locator("header button[aria-controls]");
+
+    // Forward, out of the header into the page: the first stop is clear of the bar.
+    await btn.click();
+    await page.keyboard.press("Tab");
+    await expect(btn).toHaveAttribute("aria-expanded", "false");
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document.querySelector('[data-testid="cookie-banner"]')!.getBoundingClientRect().top -
+            document.activeElement!.getBoundingClientRect().bottom,
+        ),
+      )
+      .toBeGreaterThanOrEqual(0);
+
+    // Back through the header the menu stays open; round to the cookie bar at the end of the page it is closed.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await btn.click();
+    for (let i = 0; i < 7; i++) await page.keyboard.press("Shift+Tab");
+    await expect(btn).toHaveAttribute("aria-expanded", "true");
+    const decline = page.getByTestId("cookie-banner").getByRole("button", { name: "Decline" });
+    for (let i = 0; i < 4 && !(await decline.evaluate((el) => el === document.activeElement)); i++)
+      await page.keyboard.press("Shift+Tab");
+    await expect(decline).toBeFocused();
+    await expect(btn).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("marks the current page", async ({ page }) => {
     await dismissConsent(page);
     await page.goto("/about");
