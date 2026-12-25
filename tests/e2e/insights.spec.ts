@@ -31,6 +31,23 @@ test.describe("/insights", () => {
     await expect(visitors).not.toHaveText(before ?? "");
   });
 
+  test("the wordmark keeps its shape, on screen and in print", async ({ page }) => {
+    for (const media of ["screen", "print"] as const) {
+      await page.emulateMedia({ media });
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto("/insights");
+        const off = () =>
+          page.locator("header img").evaluate((img: HTMLImageElement) => {
+            const box = img.getBoundingClientRect();
+            return Math.abs(box.width / box.height / (img.naturalWidth / img.naturalHeight) - 1);
+          });
+        // Polled: the header is re-rendered once when the client data arrives.
+        await expect.poll(off, { message: `${media} @${width}` }).toBeLessThan(0.02);
+      }
+    }
+  });
+
   test("Download PDF calls window.print", async ({ page }) => {
     await page.addInitScript(() => {
       (window as unknown as { __printed: number }).__printed = 0;

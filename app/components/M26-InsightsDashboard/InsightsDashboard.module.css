@@ -9,10 +9,12 @@
   align-items: center;
   gap: 0.5rem 1.25rem;
   min-height: 4.25rem;
+  padding-block: var(--space-2);
 }
 
 .logo {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
   font-weight: 650;
@@ -21,8 +23,9 @@
 }
 
 .mark {
-  width: 2rem;
+  flex: none;
   height: 2rem;
+  width: auto;
 }
 
 .tag {
