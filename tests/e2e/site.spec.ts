@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { ANALYTICS_HOST, ENQUIRY_URL } from "../../playwright.config";
 
 const ROUTES = ["/", "/services", "/dentists", "/patients", "/about", "/contact", "/privacy"];
@@ -223,6 +223,35 @@ test.describe("contact links", () => {
     await expect(page.getByText("Thanks. We aim to reply the same working day.")).toBeVisible();
     expect(body).toMatchObject({ name: "Dr Tan", email: "tan@example.com", message: "Hello", consent: true, website: "" });
     expect(page.url()).not.toContain("tan@example.com");
+  });
+
+  test("a send with mistakes moves to the first field to fix, on screen with its message", async ({ page }) => {
+    await dismissConsent(page);
+    await page.setViewportSize({ width: 390, height: 700 });
+    let sent = 0;
+    await page.route(ENQUIRY_URL, (route) => {
+      sent++;
+      return route.fulfill({ status: 200, contentType: "application/json", body: '{"code":200}' });
+    });
+    await page.goto("/contact");
+    const send = page.getByRole("button", { name: "Send" });
+    // toBeVisible() also passes for something scrolled off screen, so check the viewport.
+    const expectOnScreen = async (field: Locator) => {
+      await expect(field).toBeFocused();
+      await expect(field).toBeInViewport({ ratio: 1 });
+      await expect(page.locator(`[id="${await field.getAttribute("aria-describedby")}"]`)).toBeInViewport({ ratio: 1 });
+    };
+
+    await send.click();
+    await expectOnScreen(page.getByRole("textbox", { name: "Name" }));
+    await page.getByRole("textbox", { name: "Name" }).fill("Dr Tan");
+    await send.click();
+    await expectOnScreen(page.getByRole("textbox", { name: "Phone" }));
+    await page.getByRole("textbox", { name: "Email" }).fill("tan@example.com");
+    await page.getByRole("textbox", { name: "Message" }).fill("Hello");
+    await send.click();
+    await expectOnScreen(page.getByLabel(/I agree to PDCA/));
+    expect(sent).toBe(0);
   });
 });
 

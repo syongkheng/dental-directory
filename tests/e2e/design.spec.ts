@@ -64,6 +64,16 @@ test.describe("design invariants", () => {
     }
   });
 
+  test("form fields have a border that can be seen (3:1)", async ({ page }) => {
+    const border = "rgb(148, 139, 134)";
+    await page.goto("/contact");
+    const fields = page.locator("form [class*='field'] input, form textarea");
+    await expect(fields).toHaveCount(5);
+    for (const field of await fields.all()) await expect(field).toHaveCSS("border-top-color", border);
+    await page.goto("/insights");
+    await expect(page.getByLabel("Month")).toHaveCSS("border-top-color", border);
+  });
+
   test("the footer address unit and every hours range stay on one line", async ({ page }) => {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });

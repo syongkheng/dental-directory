@@ -1,6 +1,7 @@
 // M21 Enquiry form. Rendered only when VITE_ENQUIRY_ENDPOINT is set (qindom POST /pdca/enquiry).
 // qindom emails admin@pdcadental.com and sends the automatic reply. Personal data never goes in URLs.
 import { useId, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { Link } from "react-router";
 import { ENQUIRY_ENDPOINT, flags } from "~/config/flags";
 import { contact } from "~/content/pages/contact";
@@ -30,10 +31,12 @@ export function EnquiryForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     const found = validateEnquiry(values);
-    setErrors(found);
+    // Render the errors now: the fields have no aria-invalid to find until then.
+    flushSync(() => setErrors(found));
     if (Object.keys(found).length) {
-      const first = e.currentTarget.querySelector<HTMLElement>("[aria-invalid='true']");
+      const first = form.querySelector<HTMLElement>("[aria-invalid='true']");
       first?.focus();
       return;
     }

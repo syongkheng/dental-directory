@@ -25,7 +25,7 @@
   font-size: 16px;
   min-height: 48px;
   padding: 0.7rem 0.9rem;
-  border: 1.5px solid var(--stone);
+  border: 1.5px solid var(--stone-dark);
   border-radius: 12px;
   background: var(--surface);
 }
