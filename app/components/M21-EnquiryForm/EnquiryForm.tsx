@@ -175,6 +175,10 @@ export function EnquiryForm() {
               onChange={(e) => set("message", e.target.value)}
               aria-invalid={errors.message ? true : undefined}
               aria-describedby={errors.message ? errId("message") : undefined}
+              // Tabbing in, the browser only scrolls a text area's caret into view; bring the box above the cookie bar.
+              onKeyUp={(e) => {
+                if (e.key === "Tab") e.currentTarget.scrollIntoView({ block: "nearest" });
+              }}
               required
             />
             {fieldError("message")}

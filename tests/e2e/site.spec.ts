@@ -255,6 +255,59 @@ test.describe("contact links", () => {
   });
 });
 
+test.describe("cookie bar", () => {
+  test("Tab and Shift+Tab never leave the focused element under the bar", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const [width, height, path] of [
+      [390, 800, "/"],
+      [390, 800, "/contact"],
+      [1280, 720, "/contact"],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      for (const key of ["Tab", "Shift+Tab"]) {
+        await page.goto(path);
+        await expect(page.getByTestId("cookie-banner")).toBeVisible();
+        // The page gets its room under the bar a frame or two after the bar appears.
+        await expect(page.locator("footer")).not.toHaveCSS("padding-bottom", "32px");
+        if (key === "Shift+Tab") await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight }));
+        const covered = new Set<string>();
+        // More presses than either page has stops.
+        for (let i = 0; i < 70; i++) {
+          await page.keyboard.press(key);
+          const hidden = await page.evaluate(() => {
+            const el = document.activeElement!;
+            const bar = document.querySelector('[data-testid="cookie-banner"]')!;
+            if (el === document.body || bar.contains(el)) return null;
+            const under = el.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 0.5;
+            return under ? `${el.tagName} ${el.textContent?.trim() || el.getAttribute("name")}` : null;
+          });
+          if (hidden) covered.add(hidden);
+        }
+        expect([...covered], `${key} on ${path} @${width}`).toEqual([]);
+      }
+    }
+  });
+
+  test("its height is kept for the page while it is open, and dropped after a choice", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto("/privacy");
+    const banner = page.getByTestId("cookie-banner");
+    const kept = () => page.evaluate(() => document.documentElement.style.getPropertyValue("--banner-h"));
+    const height = async () => `${await banner.evaluate((b: HTMLElement) => b.offsetHeight)}px`;
+    await expect.poll(kept).toBe(await height());
+
+    // "Cookie settings" while the bar is already open draws it afresh; wait for the new one to be measured.
+    await page.getByRole("contentinfo").getByRole("button", { name: "Cookie settings" }).click();
+    await expect(banner).toBeFocused();
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    expect(await kept()).toBe(await height());
+
+    await banner.getByRole("button", { name: "Decline" }).click();
+    await expect(banner).toBeHidden();
+    await expect.poll(kept).toBe("");
+  });
+});
+
 // Client feedback, Dec 2026 (see README.md, decision 10).
 test.describe("client feedback", () => {
   const GENERAL = "Hi PDCA! I would like to find out more about your services.";

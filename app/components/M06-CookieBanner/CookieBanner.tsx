@@ -32,7 +32,8 @@ export function CookieBanner() {
       ro.disconnect();
       root.style.removeProperty("--banner-h");
     };
-  }, [bannerOpen, setBannerHeight]);
+    // settingsRequest is the section's key: each "Cookie settings" click remounts it, so observe the new node.
+  }, [bannerOpen, settingsRequest, setBannerHeight]);
 
   if (!bannerOpen) return null;
 

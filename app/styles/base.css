@@ -9,6 +9,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);
+  /* Keyboard focus scrolls clear of the cookie bar (--banner-h is set while it is open). */
+  scroll-padding-bottom: calc(var(--banner-h, 0px) + 2rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
