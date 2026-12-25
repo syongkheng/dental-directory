@@ -78,17 +78,18 @@ export function EnquiryForm() {
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      setStatus("success");
-      setValues(EMPTY);
+      flushSync(() => {
+        setStatus("success");
+        setValues(EMPTY);
+      });
       track("generate_lead", { form: "enquiry" });
     } catch {
-      setStatus("error");
+      flushSync(() => setStatus("error"));
     }
-    // Start the status below the header: focus() alone centres a tall one in the space above the cookie bar.
-    requestAnimationFrame(() => {
-      statusRef.current?.focus({ preventScroll: true });
-      statusRef.current?.scrollIntoView({ block: "start" });
-    });
+    // The answer is drawn by now: scrolling to it while still empty lets it push itself off screen as it appears.
+    // It starts below the header; focus() alone would centre a tall one in the space above the cookie bar.
+    statusRef.current?.focus({ preventScroll: true });
+    statusRef.current?.scrollIntoView({ block: "start" });
   }
 
   const fieldError = (k: keyof EnquiryErrors) =>

@@ -212,7 +212,7 @@ const room = (el: Locator) =>
   el.evaluate((e) => {
     const box = e.getBoundingClientRect();
     const header = document.querySelector("header")!.getBoundingClientRect().bottom;
-    const bar = document.querySelector("[data-cookie-bar]")?.getBoundingClientRect().top ?? innerHeight;
+    const bar = document.querySelector("[data-testid='cookie-banner']")?.getBoundingClientRect().top ?? innerHeight;
     return { above: box.top - header, below: bar - box.bottom };
   });
 
@@ -249,10 +249,12 @@ for (const [px, width, height, bar, typed, consent, fix, how] of [
     const from = how === "Send" ? page.getByRole("button", { name: "Send" }) : field;
     // Start from the bottom edge of the free space, where a message below had nowhere to show.
     await from.evaluate((el) => {
-      const edge = document.querySelector("[data-cookie-bar]")?.getBoundingClientRect().top ?? innerHeight;
-      window.scrollBy(0, el.getBoundingClientRect().bottom - edge + 1);
+      (document.activeElement as HTMLElement).blur();
+      const edge = document.querySelector("[data-testid='cookie-banner']")?.getBoundingClientRect().top ?? innerHeight;
+      window.scrollBy(0, el.getBoundingClientRect().bottom - edge + 2);
     });
-    if (how === "Send") await from.click();
+    // Not click(), which first scrolls the button clear of anything over it.
+    if (how === "Send") await from.dispatchEvent("click");
     else await from.press("Enter");
     await expect(field).toBeFocused();
     const id = (await field.getAttribute("aria-describedby"))!.split(" ")[0];
@@ -263,16 +265,25 @@ for (const [px, width, height, bar, typed, consent, fix, how] of [
 }
 
 // The answer to a send starts below the header, however tall it is.
-for (const [px, width, height, bar, status] of [
-  [24, 360, 640, true, 500],
-  [32, 390, 844, true, 500],
-  [32, 390, 844, false, 500],
-  [16, 430, 932, true, 500],
-  [32, 390, 844, true, 200],
+// [text size, width, height, cookie bar open, status, React slow to draw, as on a busy phone]
+for (const [px, width, height, bar, status, slow] of [
+  [24, 360, 640, true, 500, false],
+  [32, 390, 844, true, 500, false],
+  [32, 390, 844, false, 500, false],
+  [32, 430, 932, true, 500, false],
+  [32, 390, 844, true, 200, false],
+  [32, 390, 844, true, 500, true],
 ] as const) {
-  test(`${px}px text at ${width}x${height}, bar ${bar ? "open" : "closed"}: the ${status} answer starts below the header`, async ({
-    page,
-  }) => {
+  const when = `bar ${bar ? "open" : "closed"}${slow ? ", drawn late" : ""}`;
+  test(`${px}px text at ${width}x${height}, ${when}: the ${status} answer starts below the header`, async ({ page }) => {
+    // React schedules its drawing by message: hold those back, so scrolling to the answer before it is drawn shows.
+    if (slow)
+      await page.addInitScript(() => {
+        const post = MessagePort.prototype.postMessage;
+        MessagePort.prototype.postMessage = function (this: MessagePort, message: unknown) {
+          setTimeout(() => post.call(this, message), 100);
+        } as typeof post;
+      });
     await page.route(ENQUIRY_URL, (route) => route.fulfill({ status, contentType: "application/json", body: "{}" }));
     await openForm(page, px, width, height, bar);
     for (const [name, value] of Object.entries({ name: "Dr Tan", phone: "91234567", message: "Hi" }))
@@ -281,6 +292,7 @@ for (const [px, width, height, bar, status] of [
     await page.getByRole("button", { name: "Send" }).click();
     const answer = page.locator("main [aria-live]");
     await expect(answer).toBeFocused();
+    await expect(answer.locator("p").first()).toBeVisible();
     await expect.poll(async () => (await room(answer)).above).toBeGreaterThanOrEqual(0);
   });
 }
