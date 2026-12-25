@@ -208,8 +208,9 @@
   }
 }
 
-/* Phones: the pill is just the WhatsApp icon (its name stays for screen readers), so the wordmark is never squeezed. */
-@media (max-width: 25em) {
+/* Phones: the pill is just the WhatsApp icon (its name stays for screen readers), so the wordmark is never squeezed.
+   400 px stays for smaller browser text, where 25em alone would show a pill that pushes Menu off. */
+@media (max-width: 400px), (max-width: 25em) {
   .end .wa {
     /* No em padding or gap, so the circle and its icon keep their shape when browser text is larger. */
     padding: 0;
@@ -238,8 +239,13 @@
   }
 }
 
-/* Very large text on a phone (or a screen under 305 px): no room for the pill beside the wordmark and Menu. */
-@media (max-width: 19em) {
+/* The icon goes only where it would push Menu off. It needs about 188 px + 7.25 × the browser text size of screen,
+   so each query pairs a width with the text sizes it covers: under 305 px at 16 px text (below any phone),
+   under 333 px at 20 px, 362 px at 24 px and 420 px at 32 px. Sizes in between drop it a little early, never late. */
+@media (max-width: 332px) and (max-width: 19em),
+  (max-width: 361px) and (max-width: 16.6em),
+  (max-width: 419px) and (max-width: 15.05em),
+  (max-width: 13.1em) {
   .end .wa {
     display: none;
   }

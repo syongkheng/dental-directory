@@ -1,5 +1,6 @@
 // Large browser text (the browser's own font size setting at 24 and 32px) and short screens: nothing is cut off
-// or out of reach. The size is set over CDP because `html { font-size }` does not move the em media queries.
+// or out of reach, and the header keeps its WhatsApp icon where it fits. The size is set over CDP because
+// `html { font-size }` does not move the em media queries.
 import { expect, test, type Page } from "@playwright/test";
 
 const ROUTES = ["/", "/services", "/dentists", "/patients", "/about", "/contact", "/privacy", "/not-a-page"];
@@ -126,6 +127,41 @@ test.describe("large browser text", () => {
     }
   }
 });
+
+// The header WhatsApp icon stays wherever it fits beside the wordmark and Menu, and is dropped only where it would
+// push Menu off. Small text is here too: on a phone the icon must not turn into the wider pill.
+for (const [px, width, shown] of [
+  [12, 320, true],
+  [14, 360, true],
+  [16, 320, true],
+  [20, 320, false],
+  [20, 360, true],
+  [24, 360, false],
+  [24, 375, true],
+  [24, 390, true],
+  [32, 390, false],
+  [32, 430, true],
+] as const) {
+  test(`${px}px text at ${width}px wide: the header WhatsApp icon is ${shown ? "shown" : "dropped"}`, async ({ page }) => {
+    await setTextSize(page, px);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveCSS("font-size", `${px}px`);
+    await page.evaluate(() => document.fonts.ready);
+    const icon = page.locator('header a[data-loc="header"]');
+    if (shown) {
+      await expect(icon).toBeVisible();
+      const box = (await icon.boundingBox())!;
+      expect([box.width, box.height], "a round 44px icon").toEqual([44, 44]);
+    } else await expect(icon).toBeHidden();
+    const pastGutter = await page.evaluate(() => {
+      const row = document.querySelector("header .container")!;
+      const edge = document.documentElement.clientWidth - parseFloat(getComputedStyle(row).paddingRight);
+      return document.querySelector("header button[aria-controls]")!.getBoundingClientRect().right - edge;
+    });
+    expect(pastGutter, "Menu stays inside the gutter").toBeLessThanOrEqual(0.5);
+  });
+}
 
 // Short screens, with the cookie bar still open: the menu scrolls within the screen and stays above the bar.
 for (const [width, height, px] of [
