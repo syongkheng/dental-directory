@@ -15,16 +15,22 @@ type Status = "idle" | "sending" | "success" | "error";
 
 const EMPTY: EnquiryValues = { name: "", clinic: "", phone: "", email: "", message: "", consent: false, website: "" };
 
-/** focus() scrolls only the control, and not at all when it is already in view. This brings its message into view too,
-    clear of the header, the cookie bar and an on-screen keyboard, with as much of the field above it as fits. */
-function showMessage(field: Element, message: Element) {
-  const gap = 8;
+/** The part of the screen clear of the header, the cookie bar and an on-screen keyboard. */
+function clearArea() {
   const view = window.visualViewport;
   const viewTop = view?.offsetTop ?? 0;
   const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
   const bar = document.querySelector("[data-cookie-bar]")?.getBoundingClientRect().top ?? Infinity;
-  const top = Math.max(header, viewTop) + gap;
-  const bottom = Math.min(bar, viewTop + (view?.height ?? window.innerHeight)) - gap;
+  return { top: Math.max(header, viewTop), bottom: Math.min(bar, viewTop + (view?.height ?? window.innerHeight)) };
+}
+
+/** focus() scrolls only the control, and not at all when it is already in view. This brings its message into view too,
+    with as much of the field above it as fits. */
+function showMessage(field: Element, message: Element) {
+  const gap = 8;
+  const clear = clearArea();
+  const top = clear.top + gap;
+  const bottom = clear.bottom - gap;
   const box = message.getBoundingClientRect();
   // Down until the message shows, or up until the top of the field does; the message's first line never leaves the top.
   const move = Math.max(box.bottom - bottom, Math.min(0, field.getBoundingClientRect().top - top));
@@ -87,9 +93,14 @@ export function EnquiryForm() {
       flushSync(() => setStatus("error"));
     }
     // The answer is drawn by now: scrolling to it while still empty lets it push itself off screen as it appears.
-    // It starts below the header; focus() alone would centre a tall one in the space above the cookie bar.
-    statusRef.current?.focus({ preventScroll: true });
-    statusRef.current?.scrollIntoView({ block: "start" });
+    const answer = statusRef.current;
+    if (!answer) return;
+    answer.focus({ preventScroll: true });
+    // One that already shows in full stays put. Any other starts below the header; focus() alone would centre a tall one
+    // in the space above the cookie bar.
+    const clear = clearArea();
+    const box = answer.getBoundingClientRect();
+    if (box.top < clear.top || box.bottom > clear.bottom) answer.scrollIntoView({ block: "start" });
   }
 
   const fieldError = (k: keyof EnquiryErrors) =>

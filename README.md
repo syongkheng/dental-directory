@@ -131,8 +131,8 @@ Places this build departs from the brief, or fills a gap the brief left open:
     - Breakpoints that depend on text are in em as well as px. The Menu button shows up to 864 px at normal text size (wider screens with larger text), and card rows and the footer drop to fewer columns sooner.
     - Wordmark heights are in px. The header WhatsApp icon is dropped only where it would push Menu off: under 333 px wide at 20 px text, 362 px at 24 px and 420 px at 32 px (queries in `SiteHeader.module.css`; sizes in between drop it a little early). The pill is that icon alone up to 400 px, or 25em if wider. Headings are capped by screen width so words do not split.
     - The open menu scrolls within the screen, sits above the cookie bar and closes when focus leaves the header. Keyboard focus scrolls clear of the bar (`--banner-h`).
-    - A failed enquiry send moves to the first field to fix and shows its message clear of the header and the cookie bar; the server's answer starts below the header. Form fields have a 3:1 border (`--stone-dark`).
-    - Not covered: the private `/insights` page at large text. At 32 px on very short screens the header and cookie bar cover most of the screen until a cookie choice is made: at 568x320 the bar covers the Menu button, and at 844x390 or 320x568 there is no room for a whole form message.
+    - A failed enquiry send moves to the first field to fix and shows its message clear of the header and the cookie bar; the server's answer stays put if it already shows in full, and otherwise starts below the header. Form fields have a 3:1 border (`--stone-dark`).
+    - Not covered: the private `/insights` page at large text. At 32 px on very short screens the header and cookie bar cover most of the screen until a cookie choice is made: at 568x320 the bar covers the Menu button, at 844x390 there is no room for a form message, and at 320x568 the longer form messages show only in part.
 
 ## Live TBC list
 

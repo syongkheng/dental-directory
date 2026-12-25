@@ -297,6 +297,27 @@ for (const [px, width, height, bar, status, slow] of [
   });
 }
 
+// An answer that already shows in full leaves the page where it is.
+for (const status of [500, 200]) {
+  test(`16px text at 768x1024: a ${status} answer that is already in view does not move the page`, async ({ page }) => {
+    await page.route(ENQUIRY_URL, (route) => route.fulfill({ status, contentType: "application/json", body: "{}" }));
+    await openForm(page, 16, 768, 1024, false);
+    for (const [name, value] of Object.entries({ name: "Dr Tan", phone: "91234567", message: "Hi" }))
+      await page.locator(`form [name="${name}"]`).fill(value);
+    await page.getByLabel(/I agree to PDCA/).check();
+    const send = page.getByRole("button", { name: "Send" });
+    // With Send low on screen, the answer has room above it.
+    await send.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().bottom - innerHeight + 2));
+    const before = await page.evaluate(() => scrollY);
+    await send.dispatchEvent("click");
+    const answer = page.locator("main [aria-live]");
+    await expect(answer).toBeFocused();
+    expect(await page.evaluate(() => scrollY), "the page stays put").toBe(before);
+    const space = await room(answer);
+    expect(Math.min(space.above, space.below), "the answer is in view").toBeGreaterThanOrEqual(0);
+  });
+}
+
 // Short screens, with the cookie bar still open: the menu scrolls within the screen and stays above the bar.
 for (const [width, height, px] of [
   [844, 390, 16],
