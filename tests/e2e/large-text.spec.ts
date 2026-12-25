@@ -1,11 +1,18 @@
-// Large browser text (the browser's own font size setting at 24 and 32px) and short screens: nothing is cut off
-// or out of reach, and the header keeps its WhatsApp icon where it fits. The size is set over CDP because
-// `html { font-size }` does not move the em media queries.
-import { expect, test, type Page } from "@playwright/test";
+// Large browser text (the browser's own font size setting, mostly 24 and 32px) and short screens: nothing is cut off,
+// runs into other text or is out of reach, and the header keeps its WhatsApp icon where it fits. The size is set over
+// CDP because `html { font-size }` does not move the em media queries.
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { ENQUIRY_URL } from "../../playwright.config";
 
 const ROUTES = ["/", "/services", "/dentists", "/patients", "/about", "/contact", "/privacy", "/not-a-page"];
 // 1000px: where card rows are narrowest for their column count.
 const WIDTHS = [320, 360, 390, 834, 1000, 1280, 1440];
+
+async function setConsent(page: Page) {
+  await page.addInitScript(() => {
+    localStorage.setItem("pdca.consent.v1", JSON.stringify({ analytics: "denied", ts: new Date().toISOString() }));
+  });
+}
 
 async function setTextSize(page: Page, px: number) {
   const cdp = await page.context().newCDPSession(page);
@@ -90,11 +97,7 @@ function findProblems(): string[] {
 }
 
 test.describe("large browser text", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.setItem("pdca.consent.v1", JSON.stringify({ analytics: "denied", ts: new Date().toISOString() }));
-    });
-  });
+  test.beforeEach(({ page }) => setConsent(page));
 
   for (const px of [24, 32]) {
     for (const width of WIDTHS) {
@@ -160,6 +163,84 @@ for (const [px, width, shown] of [
       return document.querySelector("header button[aria-controls]")!.getBoundingClientRect().right - edge;
     });
     expect(pastGutter, "Menu stays inside the gutter").toBeLessThanOrEqual(0.5);
+  });
+}
+
+/** The space left around `el`: under the header, and above the cookie bar or the bottom of the screen. */
+const room = (el: Locator) =>
+  el.evaluate((e) => {
+    const box = e.getBoundingClientRect();
+    const header = document.querySelector("header")!.getBoundingClientRect().bottom;
+    const bar = document.querySelector("[data-cookie-bar]")?.getBoundingClientRect().top ?? innerHeight;
+    return { above: box.top - header, below: bar - box.bottom };
+  });
+
+/** The contact page, with reduced motion so scrolling is instant and the cookie bar does not slide in. */
+async function openForm(page: Page, px: number, width: number, height: number, bar: boolean) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await setTextSize(page, px);
+  await page.setViewportSize({ width, height });
+  if (!bar) await setConsent(page);
+  await page.goto("/contact");
+  if (bar) await expect(page.getByTestId("cookie-banner")).toBeVisible();
+}
+
+// A failed send shows the first field to fix with its message, clear of the header and the cookie bar.
+// [text size, width, height, cookie bar open, what is typed, consent ticked, field to fix, sent with]
+for (const [px, width, height, bar, typed, consent, fix, how] of [
+  // Only the message is empty: it sat behind the cookie bar.
+  [16, 844, 390, true, { name: "Dr Tan", phone: "91234567" }, true, "message", "Send"],
+  [16, 667, 375, true, { name: "Dr Tan", phone: "91234567" }, true, "message", "Send"],
+  // Only consent is missing: it was below the screen.
+  [16, 390, 844, false, { name: "Dr Tan", phone: "91234567", message: "Hi" }, false, "consent", "Send"],
+  [16, 430, 932, false, { name: "Dr Tan", phone: "91234567", message: "Hi" }, false, "consent", "Send"],
+  // Enter in the field to fix: the summary that appears above pushed it down, and it was already focused.
+  [16, 390, 844, false, { name: "Dr Tan", message: "Hi", email: "tan@" }, true, "email", "Enter"],
+  // Phone or email: the message sits below the email field.
+  [20, 320, 568, true, { name: "Dr Tan" }, false, "phone", "Send"],
+  [32, 390, 844, true, { name: "Dr Tan" }, false, "phone", "Send"],
+] as const) {
+  test(`${px}px text at ${width}x${height}: ${how} with the ${fix} to fix shows its message`, async ({ page }) => {
+    await openForm(page, px, width, height, bar);
+    for (const [name, value] of Object.entries(typed)) await page.locator(`form [name="${name}"]`).fill(value);
+    if (consent) await page.getByLabel(/I agree to PDCA/).check();
+    const field = page.locator(fix === "consent" ? "form input[type='checkbox']" : `form [name="${fix}"]`);
+    const from = how === "Send" ? page.getByRole("button", { name: "Send" }) : field;
+    // Start from the bottom edge of the free space, where a message below had nowhere to show.
+    await from.evaluate((el) => {
+      const edge = document.querySelector("[data-cookie-bar]")?.getBoundingClientRect().top ?? innerHeight;
+      window.scrollBy(0, el.getBoundingClientRect().bottom - edge + 1);
+    });
+    if (how === "Send") await from.click();
+    else await from.press("Enter");
+    await expect(field).toBeFocused();
+    const id = (await field.getAttribute("aria-describedby"))!.split(" ")[0];
+    const message = await room(page.locator(`[id="${id}"]`));
+    expect(message.above, "message under the header").toBeGreaterThanOrEqual(0);
+    expect(message.below, "message under the bar or off screen").toBeGreaterThanOrEqual(0);
+  });
+}
+
+// The answer to a send starts below the header, however tall it is.
+for (const [px, width, height, bar, status] of [
+  [24, 360, 640, true, 500],
+  [32, 390, 844, true, 500],
+  [32, 390, 844, false, 500],
+  [16, 430, 932, true, 500],
+  [32, 390, 844, true, 200],
+] as const) {
+  test(`${px}px text at ${width}x${height}, bar ${bar ? "open" : "closed"}: the ${status} answer starts below the header`, async ({
+    page,
+  }) => {
+    await page.route(ENQUIRY_URL, (route) => route.fulfill({ status, contentType: "application/json", body: "{}" }));
+    await openForm(page, px, width, height, bar);
+    for (const [name, value] of Object.entries({ name: "Dr Tan", phone: "91234567", message: "Hi" }))
+      await page.locator(`form [name="${name}"]`).fill(value);
+    await page.getByLabel(/I agree to PDCA/).check();
+    await page.getByRole("button", { name: "Send" }).click();
+    const answer = page.locator("main [aria-live]");
+    await expect(answer).toBeFocused();
+    await expect.poll(async () => (await room(answer)).above).toBeGreaterThanOrEqual(0);
   });
 }
 

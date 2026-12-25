@@ -46,6 +46,7 @@ export function CookieBanner() {
       className={[styles.banner, settingsRequest > 0 ? styles.reopened : "", "no-print"].join(" ")}
       aria-label={ui.cookie.label}
       data-testid="cookie-banner"
+      data-cookie-bar
     >
       <p className={styles.text}>
         {ui.cookie.text} <Link to="/privacy">{ui.cookie.privacyLink}</Link>
