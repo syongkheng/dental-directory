@@ -38,9 +38,10 @@
   white-space: nowrap;
 }
 
+/* Heights in px: the wordmark is a picture, so larger browser text must not enlarge it into the controls. */
 .mark {
   flex: none;
-  height: 2.25rem;
+  height: 36px;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -48,7 +49,7 @@
 
 @media (min-width: 1101px) {
   .mark {
-    height: 2.75rem;
+    height: 44px;
   }
 }
 
@@ -97,6 +98,7 @@
 .end .wa {
   min-height: 44px;
   padding-block: 0.55em;
+  white-space: nowrap;
 }
 
 .waShort {
@@ -116,7 +118,14 @@
   cursor: pointer;
 }
 
-@media (max-width: 820px) {
+/* The menu button shows up to 864 px at normal text size, and up to wider screens when browser text is larger (em).
+   820 px stays for smaller browser text, where 54em alone would show a nav that does not fit. */
+@media (max-width: 820px), (max-width: 54em) {
+  /* The open menu is above the cookie bar (z-index 50), so no link sits under it. */
+  .header.menuOpen {
+    z-index: 55;
+  }
+
   .end {
     margin-left: auto;
   }
@@ -137,6 +146,9 @@
     border-top: 1px solid var(--stone);
     border-bottom: 1px solid var(--stone);
     box-shadow: 0 12px 24px rgb(42 36 32 / 0.08);
+    /* Short screens and large text: the menu scrolls within the screen, so every link can be reached. */
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
   }
 
   .nav.open {
@@ -158,6 +170,11 @@
     font-size: var(--text-base);
   }
 
+  /* The scrolling menu would clip a focus ring drawn outside the link. */
+  .link:focus-visible {
+    outline-offset: -3px;
+  }
+
   .waLong {
     display: none;
   }
@@ -167,7 +184,8 @@
   }
 }
 
-@media (max-width: 1359px) {
+/* 1359 px at normal text size. */
+@media (max-width: 84.9375em) {
   /* Too narrow for wordmark, name and nav: the wordmark alone is shown and the name stays as the link's accessible name */
   .full {
     position: absolute;
@@ -191,9 +209,11 @@
 }
 
 /* Phones: the pill is just the WhatsApp icon (its name stays for screen readers), so the wordmark is never squeezed. */
-@media (max-width: 400px) {
+@media (max-width: 25em) {
   .end .wa {
-    padding-inline: 0;
+    /* No em padding or gap, so the circle and its icon keep their shape when browser text is larger. */
+    padding: 0;
+    gap: var(--space-2);
     width: 44px;
   }
 
@@ -207,7 +227,25 @@
   }
 }
 
-/* Extreme zoom (about 600%): the floating button already offers WhatsApp, so the header gives its room to the wordmark and Menu. */
+/* A 320 px screen with very large text: less air, so Menu stays on screen. */
+@media (max-width: 11em) {
+  .inner {
+    gap: var(--space-2);
+  }
+
+  .menuBtn {
+    padding-inline: var(--space-2);
+  }
+}
+
+/* Very large text on a phone (or a screen under 305 px): no room for the pill beside the wordmark and Menu. */
+@media (max-width: 19em) {
+  .end .wa {
+    display: none;
+  }
+}
+
+/* Extreme zoom (about 600%): the wordmark may shrink, so Menu stays on screen. */
 @media (max-width: 260px) {
   .logo {
     min-width: 0;
@@ -219,9 +257,5 @@
     min-width: 0;
     height: auto;
     max-width: 100%;
-  }
-
-  .end .wa {
-    display: none;
   }
 }

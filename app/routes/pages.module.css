@@ -13,7 +13,8 @@
 }
 
 .pageHead h1 {
-  font-size: clamp(2.25rem, 4.6vw, 3.25rem);
+  /* 11vw: a long word still fits a phone when browser text is enlarged. */
+  font-size: min(clamp(2.25rem, 4.6vw, 3.25rem), 11vw);
   margin-bottom: 1rem;
 }
 
@@ -30,7 +31,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 1rem;
+  padding: var(--space-2) 1rem;
   border: 1px solid var(--stone);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -44,7 +45,7 @@
   display: flex;
 }
 
-/* Phones: one column of chips, each label on one line. */
+/* Phones: one column of chips. */
 @media (max-width: 520px) {
   .innav {
     display: grid;
@@ -53,7 +54,6 @@
 
   .innav a {
     width: 100%;
-    white-space: nowrap;
   }
 }
 
@@ -148,11 +148,20 @@
   overflow-wrap: anywhere;
 }
 
+/* Very large text on a phone: less padding, and a word that still cannot fit is hyphenated. */
+@media (max-width: 19em) {
+  .values li {
+    padding-inline: var(--space-3);
+    hyphens: auto;
+  }
+}
+
 .noBreak {
   white-space: nowrap;
 }
 
-@media (max-width: 300px) {
+/* 300 px at normal text size; wider when browser text is larger, so the phrase may break at its hyphen. */
+@media (max-width: 18.75em) {
   .noBreak {
     white-space: normal;
   }

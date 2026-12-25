@@ -3,7 +3,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 const ROUTES = ["/", "/services", "/dentists", "/patients", "/about", "/contact", "/privacy", "/not-a-page"];
-const WIDTHS = [320, 360, 390, 430, 768, 820, 900, 1024, 1100, 1280, 1440];
+const WIDTHS = [320, 360, 390, 430, 768, 820, 834, 900, 1024, 1100, 1280, 1440];
 
 async function dismissConsent(page: Page) {
   await page.addInitScript(() => {
@@ -64,6 +64,24 @@ test.describe("design invariants", () => {
     }
   });
 
+  test("the Menu button shows up to 864px, the company name from 1360px, and the header keeps its gutter", async ({ page }) => {
+    const menu = page.locator("header button[aria-controls]");
+    const nav = page.locator("header nav");
+    const name = page.locator("header").getByText("Patrick Dental Ceramic Arts");
+    for (const width of [821, 834, 864, 865, 1359, 1360]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await expect(menu).toBeVisible({ visible: width <= 864 });
+      await expect(nav).toBeVisible({ visible: width > 864 });
+      expect((await name.boundingBox())!.width > 1, `name @${width}`).toBe(width >= 1360);
+      const room = await page.locator("header .container").evaluate((c) => {
+        const rights = Array.from(c.querySelectorAll("a, button"), (e) => e.getBoundingClientRect().right);
+        return document.documentElement.clientWidth - Math.max(...rights) - parseFloat(getComputedStyle(c).paddingRight);
+      });
+      expect(room, `right gutter @${width}`).toBeGreaterThan(-0.5);
+    }
+  });
+
   test("form fields have a border that can be seen (3:1)", async ({ page }) => {
     const border = "rgb(148, 139, 134)";
     await page.goto("/contact");
@@ -103,7 +121,8 @@ test.describe("design invariants", () => {
   });
 
   test("every button is one line (48px) and buttons in a row have the same height", async ({ page }) => {
-    for (const width of WIDTHS) {
+    // 901 to 1000px: three cards in a row and the map column are at their narrowest.
+    for (const width of [...WIDTHS, 901, 950, 1000]) {
       await page.setViewportSize({ width, height: 900 });
       for (const path of ROUTES) {
         await page.goto(path);

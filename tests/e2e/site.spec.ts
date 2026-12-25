@@ -877,7 +877,7 @@ test.describe("UX iteration 3", () => {
 
   test("header does not wrap from 390 to 1440px, and the wordmark is 44px tall from 1101px, the name shows from 1360px with clear space before the nav", async ({ page }) => {
     await dismissConsent(page);
-    for (const width of [390, 820, 1000, 1100, 1101, 1180, 1280, 1360, 1440]) {
+    for (const width of [390, 820, 834, 865, 1000, 1100, 1101, 1180, 1280, 1360, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/");
       const header = (await page.locator("header").boundingBox())!;

@@ -35,7 +35,8 @@
 }
 
 .section h2 {
-  font-size: var(--text-xl);
+  /* Never bigger than the other section headings, whatever the browser text size. */
+  font-size: min(var(--text-xl), var(--text-2xl));
   margin-bottom: 0.6rem;
 }
 

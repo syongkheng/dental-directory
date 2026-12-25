@@ -61,7 +61,8 @@
   }
 }
 
-@media (max-width: 260px) {
+/* 260 px at normal text size; wider when browser text is larger, so a range wraps rather than leaves the screen. */
+@media (max-width: 16.25em) {
   .row dd {
     white-space: normal;
   }

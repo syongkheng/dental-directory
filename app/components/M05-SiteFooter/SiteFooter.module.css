@@ -38,7 +38,8 @@
 
 /* The wordmark is designed for white, so it sits on a white tile on the dark footer. */
 .mark {
-  height: 2.25rem;
+  /* px, so larger browser text cannot squeeze the wordmark out of shape. */
+  height: 36px;
   width: auto;
   padding: var(--space-2) var(--space-3);
   box-sizing: content-box;
@@ -190,8 +191,8 @@
   }
 }
 
-/* Extreme zoom: a long value may break rather than push the page wider. */
-@media (max-width: 340px) {
+/* Extreme zoom or very large text (340 px at normal text size): a long value may break rather than leave the screen. */
+@media (max-width: 21.25em) {
   .address a,
   .list a {
     overflow-wrap: anywhere;

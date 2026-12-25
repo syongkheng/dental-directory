@@ -43,7 +43,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className={styles.header}>
+    <header className={[styles.header, open ? styles.menuOpen : ""].join(" ")}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.logo}>
           <Logo className={styles.mark} />

@@ -41,14 +41,15 @@
   margin-bottom: 1.25rem;
 }
 
-/* The Home hero headline: about three balanced lines, so it does not stand as a tall ragged tower. */
+/* The Home hero headline: about three balanced lines, so it does not stand as a tall ragged tower.
+   Both hero titles are capped at 11vw, so a long word still fits a phone when browser text is enlarged. */
 .hero:not(.slim) .title {
-  font-size: clamp(2.25rem, 3.6vw, 2.75rem);
+  font-size: min(clamp(2.25rem, 3.6vw, 2.75rem), 11vw);
   text-wrap: balance;
 }
 
 .slim .title {
-  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-size: min(clamp(2rem, 4.2vw, 3rem), 11vw);
 }
 
 .lead {

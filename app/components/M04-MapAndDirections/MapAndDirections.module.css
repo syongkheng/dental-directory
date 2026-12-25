@@ -1,3 +1,7 @@
+.info {
+  container-type: inline-size;
+}
+
 .title {
   margin-bottom: 1.25rem;
 }
@@ -27,9 +31,24 @@
   }
 }
 
+/* The column beside the map is only just wide enough: less side padding, so the labels stay on one line. */
+@media (min-width: 901px) and (max-width: 1023px) {
+  .links a {
+    padding-inline: var(--space-2);
+  }
+}
+
+/* Large browser text on a wide screen: three across would break the words. In rem, so normal text is not affected. */
+@container (max-width: 22rem) {
+  .links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* The map fills the height of the text column beside it. */
 .map {
   position: relative;
+  display: grid;
   align-self: stretch;
   min-height: 18rem;
   border-radius: var(--radius);
@@ -49,9 +68,8 @@
   border: 0;
 }
 
+/* In the flow, so large browser text makes the map taller instead of being clipped. */
 .placeholder {
-  position: absolute;
-  inset: 0;
   display: grid;
   place-content: center;
   justify-items: center;

@@ -16,7 +16,7 @@ export function MapAndDirections({ title, titleId, loc }: { title: string; title
 
   return (
     <Split>
-      <div>
+      <div className={styles.info}>
         <h2 id={titleId} className={styles.title}>
           {title}
         </h2>

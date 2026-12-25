@@ -16,6 +16,8 @@
    in every card of a row whatever the title length. */
 .leveled > .card {
   display: grid;
+  /* A long button label cannot widen the column past the card. */
+  grid-template-columns: minmax(0, 1fr);
   grid-row: span 2;
   grid-template-rows: subgrid;
   row-gap: var(--space-2);
@@ -45,7 +47,8 @@
   }
 }
 
-@media (max-width: 900px) {
+/* The em width is for large browser text: three narrow cards would break words (no effect at normal size). */
+@media (max-width: 900px), (max-width: 40em) {
   .cols3 {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -102,6 +105,15 @@
 
 .cardAction a {
   max-width: 100%;
+}
+
+/* Three narrow cards in a row: the button takes the card's width and less side padding, so the longest label
+   stays on one line. */
+@media (min-width: 901px) and (max-width: 999px) {
+  .cardAction a {
+    width: 100%;
+    padding-inline: var(--space-2);
+  }
 }
 
 @media (max-width: 520px) {

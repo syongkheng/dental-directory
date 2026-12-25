@@ -44,7 +44,8 @@
   color: var(--brand);
 }
 
-@media (max-width: 760px) {
+/* The em width is for large browser text, as for three-card rows. */
+@media (max-width: 760px), (max-width: 40em) {
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }

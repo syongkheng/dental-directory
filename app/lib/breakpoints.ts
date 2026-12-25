@@ -1,6 +1,7 @@
 // Screen buckets sent with each analytics event. Keys must match the `dental-directory` row in
 // qindom's tb_analytic_system registry. Widths follow this site's layout breakpoints:
-//   sm ≤460 (short logo) · md ≤820 (menu button) · lg ≤1024 · xl >1024
+//   sm ≤460 (short logo) · md ≤820 · lg ≤1024 · xl >1024
+// md stays at 820 for the registry, although the menu button now shows up to 864 px (more with larger browser text).
 export type ScreenSize = "small" | "medium" | "large";
 
 export const BUCKETS: { key: string; maxWidth: number | null; size: ScreenSize }[] = [

@@ -35,8 +35,9 @@ export function WhatsAppFloat() {
     };
   }, [pathname]);
 
-  // It also steps aside while it would sit on top of a button, a contact card, the directions block or the map,
-  // and on phones while the cookie bar is open.
+  // It also steps aside while it would sit on top of the header, a button, a contact card, the directions block or
+  // the map (on short screens with large text the cookie bar pushes it up into the header), and on phones while the
+  // cookie bar is open.
   useEffect(() => {
     const self = ref.current;
     if (!self) return;
@@ -48,7 +49,7 @@ export function WhatsAppFloat() {
       let hit = phone && bannerOpen;
       if (!hit) {
         const margin = 8;
-        for (const el of document.querySelectorAll('main [class*="btn"], main [data-float-avoid]')) {
+        for (const el of document.querySelectorAll('header, main [class*="btn"], main [data-float-avoid]')) {
           const b = el.getBoundingClientRect();
           if (b.width === 0) continue;
           if (b.left < r.right + margin && b.right > r.left - margin && b.top < r.bottom + margin && b.bottom > r.top - margin) {

@@ -148,7 +148,8 @@ textarea {
 .skip-link {
   position: absolute;
   left: 1rem;
-  top: -100px;
+  /* Just above the page until focused, however tall large browser text makes it. */
+  bottom: 100%;
   z-index: 100;
   padding: 0.75rem 1rem;
   background: var(--ink);
@@ -160,6 +161,7 @@ textarea {
 
 .skip-link:focus {
   top: 1rem;
+  bottom: auto;
   color: var(--paper);
 }
 

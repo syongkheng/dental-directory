@@ -13,7 +13,9 @@
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
+  /* One line at normal text size; a label may wrap when browser text is enlarged. */
+  white-space: normal;
+  text-align: center;
   max-width: 100%;
   transition:
     background-color 160ms var(--ease),
@@ -28,6 +30,11 @@
 
 .btn svg {
   flex: none;
+}
+
+/* A long value, such as the email address, may wrap inside its button. */
+.btn > span {
+  min-width: 0;
 }
 
 .primary {
@@ -59,11 +66,10 @@
   margin-top: 1.75rem;
 }
 
-/* Labels stay on one line and every button in a row is the same height; only extreme zoom lets a label wrap. */
-@media (max-width: 260px) {
+/* Very large text on a phone: less side padding, so a word such as "WhatsApp" is not broken. */
+@media (max-width: 19em) {
   .btn {
-    white-space: normal;
-    text-align: center;
+    padding-inline: var(--space-3);
   }
 }
 
@@ -78,6 +84,6 @@
 /* Wider: the buttons of a row share one minimum width, so a pair looks equal. */
 @media (min-width: 431px) {
   .actions > .btn {
-    min-width: 12rem;
+    min-width: min(12rem, 100%);
   }
 }
