@@ -166,6 +166,47 @@ for (const [px, width, shown] of [
   });
 }
 
+/** Runs in the page: footer text that leaves its column or lies on other footer text. */
+function footerCollisions(): string[] {
+  const found: string[] = [];
+  const texts: { text: string; box: DOMRect }[] = [];
+  const walker = document.createTreeWalker(document.querySelector("footer")!, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement!;
+    const text = node.textContent!.trim().slice(0, 30);
+    if (!text || el.closest(".visually-hidden")) continue;
+    // The grid's children are the columns.
+    const column = el.closest("footer .container > *")!.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const box of range.getClientRects()) {
+      if (box.left < column.left - 1 || box.right > column.right + 1) found.push(`leaves its column: ${text}`);
+      for (const other of texts) {
+        const x = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
+        const y = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
+        if (x > 1 && y > 1) found.push(`${text} lies on ${other.text}`);
+      }
+      texts.push({ text, box });
+    }
+  }
+  return found;
+}
+
+for (const px of [20, 24, 28, 32]) {
+  test(`${px}px text: the footer columns never run into each other`, async ({ page }) => {
+    await setTextSize(page, px);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveCSS("font-size", `${px}px`);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [700, 768, 834, 900, 1000, 1180, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      // vw lengths (the page gutter) catch up a frame or two after a resize.
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      expect(await page.evaluate(footerCollisions), `${width}px`).toEqual([]);
+    }
+  });
+}
+
 /** The space left around `el`: under the header, and above the cookie bar or the bottom of the screen. */
 const room = (el: Locator) =>
   el.evaluate((e) => {

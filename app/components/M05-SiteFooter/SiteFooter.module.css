@@ -151,8 +151,9 @@
   padding-top: 0.625rem;
 }
 
-/* 700 to 899 px: the brand has its own row, then three balanced columns. */
-@media (max-width: 899px) {
+/* 700 to 899 px: the brand has its own row, then three balanced columns.
+   The em widths here and below are for large browser text, where the columns would run into each other. */
+@media (max-width: 899px), (max-width: 42.5em) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -163,7 +164,7 @@
 }
 
 /* Phones and small tablets: one column. Link lists run in two columns, so the footer is not a long strip of single links. */
-@media (max-width: 699px) {
+@media (max-width: 699px), (max-width: 38.5em) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
