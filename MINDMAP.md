@@ -72,7 +72,7 @@ PDCA website (static, pre-rendered, no server)
     ├── Vitest ───── app/analytics/__tests__ (contract, format, mock) · app/lib/__tests__
     └── Playwright ─ tests/e2e/site.spec.ts (routes, menu, consent + collect, contact links, cookie bar, form focus)
                      tests/e2e/design.spec.ts (layout invariants on every public route and width)
-                     tests/e2e/large-text.spec.ts (24 and 32px browser text, menu on short screens)
+                     tests/e2e/large-text.spec.ts (large browser text, header icon, footer, failed send, menu on short screens)
                      tests/e2e/insights.spec.ts
 ```
 
@@ -81,7 +81,8 @@ PDCA website (static, pre-rendered, no server)
 - **Consent → tracking:** CookieBanner → `writeConsent()` → ConsentProvider → `setTrackingConsent()` → `_site.tsx` sends `page_view` and link-click events via `track()` → qindom `/analytics/collect`. Decline clears the visitor and session IDs.
 - **TBC handling:** unknown facts are `tbc()` values in `app/content`. Dev shows chips; prod shows the fallback or drops the block. Photo slots without a real photo and the Rx download are removed in prod until the real files exist. Real photos and the logo are listed in `app/content/images.ts` (files in `public/images`); opening hours are structured in `site.ts` and rendered by `components/OpeningHours`.
 - **Opening hours:** one `OpeningHours` component (table or stacked variant) used by the footer, Find us and the For Dentists hero.
-- **Floating WhatsApp:** `M02` hides itself (opacity 0, still focusable) while the hero WhatsApp button or the footer is in view, while it overlaps the header, a button, card, directions block, map or service tags, and on phones while the cookie bar is open; the cookie banner sets `--banner-h` so, while it is open, the footer gets bottom padding and keyboard focus scrolls clear of it (`scroll-padding-bottom`).
+- **Floating WhatsApp:** `M02` hides itself (opacity 0, still focusable) while the hero WhatsApp button or the footer is in view, while it overlaps the header, a button, card, directions block, map, service tags or form error, and on phones while the cookie bar is open; the cookie banner sets `--banner-h` so, while it is open, the footer gets bottom padding and keyboard focus scrolls clear of it (`scroll-padding-bottom`).
+- **Failed enquiry send:** `M21` reads where the header and cookie bar are (`data-cookie-bar`) and scrolls the first invalid field's message clear of both.
 - **Footer:** `M05` is four columns on desktop and two on phones (`.more` is `display: contents` there); the DOM and tab order do not change.
 - **Insights:** `/insights?period=…&key=…` → clientLoader: `resolvePeriod` → `buildRequest` → `getAdapter().runReport()` → `InsightsDashboard` (+ `VisitorsChart`). "Download PDF" = `window.print()`.
 - **Feature flags:** Our Work, Careers and Testimonials are off by default. Flagged routes are added in `routes.ts` and pre-rendered, but never put in the sitemap.
